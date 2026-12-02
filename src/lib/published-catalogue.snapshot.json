@@ -25,18 +25,18 @@
       "project_id": "b2222222-2222-4222-8222-222222222222",
       "slug": "toshka-pumping-stations",
       "locale": "en",
-      "title": "Toshka Agricultural Water & Wastewater Stations",
-      "challenge": "Critical desert climate lifting, pumping, and distribution infrastructure to support strategic agricultural reclamation in Toshka, managing extreme ambient temperatures and high hydraulic heads.",
-      "outcome": "Completed mechanical, electrical, and hydraulic stations with heavy-duty pump sets, basket screens, and automated discharge controls.",
+      "title": "Toshka & East Owinat Potable Water & Wastewater Stations (22 + 22)",
+      "challenge": "Remote agricultural settlements, central farm hubs and the strategic 64,000-tonne potato-seed cold-storage complex across Toshka and East Owinat needed decentralized potable water purification and sewage treatment — engineered for extreme desert temperatures and long supply lines.",
+      "outcome": "Turnkey engineering, factory fabrication, desert mobilization, installation and commissioning of 22 potable water purification stations and 22 biological sewage treatment stations — including a dedicated MBBR plant for the cold-storage complex — with laboratory-verified water quality, As-Built documentation and committee acceptance.",
       "created_at": "2026-08-26T12:24:31.449519+00:00"
     },
     {
       "project_id": "b2222222-2222-4222-8222-222222222222",
       "slug": "toshka-pumping-stations",
       "locale": "ar",
-      "title": "محطات المياه والصرف الزراعي بتوشكى",
-      "challenge": "بنية تحتية استراتيجية للرفع والضخ والتوزيع لدعم مشروعات الاستصلاح الزراعي في توشكى تحت ظروف مناخية صحراوية قاسية وفروق مناسيب هيدروليكية عالية.",
-      "outcome": "استكمال وتدشين محطات ميكانيكية وكهربائية ومحطات رفع مع طلمبات الخدمة الشاقة ومصافي حجز الشوائب وأنظمة التحكم الآلي في التصرف.",
+      "title": "محطات مياه الشرب والصرف الصحي — توشكى وشرق العوينات (22 + 22 محطة)",
+      "challenge": "احتاجت التجمعات الزراعية النائية ومراكز المزارع الرئيسية ومجمع تخزين تقاوي البطاطس المبرد بسعة 64,000 طن في توشكى وشرق العوينات إلى محطات لا مركزية لتنقية مياه الشرب ومعالجة الصرف الصحي، مصممة لدرجات الحرارة الصحراوية القاسية وخطوط الإمداد الطويلة.",
+      "outcome": "تنفيذ متكامل يشمل التصميم والتصنيع بالورش والتعبئة الصحراوية والتركيب والتشغيل التجريبي لعدد 22 محطة تنقية مياه شرب و22 محطة معالجة صرف صحي بيولوجية — منها محطة MBBR مخصصة لمجمع التبريد — مع التحقق المعملي من جودة المياه ومستندات As-Built واستلام اللجان.",
       "created_at": "2026-08-26T12:24:31.449519+00:00"
     },
     {
@@ -97,18 +97,18 @@
       "project_id": "f6666666-6666-4666-8666-666666666666",
       "slug": "awlad-el-sheikh-pumping",
       "locale": "en",
-      "title": "Awlad El-Sheikh Potable Water Pumping Station",
-      "challenge": "A village supply network in Sohag required a pumping station sized for peak demand with redundancy for continuous service.",
-      "outcome": "Station built, electromechanically equipped and commissioned with standby capacity and remote monitoring.",
+      "title": "Awlad El-Sheikh 10.4 km Sewage Force Main & Deep Lift Station",
+      "challenge": "Under the national Hayah Karima (Decent Life) rural sanitation programme, Awlad El-Sheikh and the surrounding villages of Dar El-Salam, Sohag, needed a deep sewage lift station and a pressurized force main to carry flows across agricultural corridors and village roads to the regional treatment outfall — built in high-water-table Nile Valley soils.",
+      "outcome": "Executed 10,400 linear metres of pressurized sewage force main — route survey, trench shoring, sand bedding, thrust blocks, air-release and washout chambers, and witnessed hydrostatic testing — together with a deep circular reinforced-concrete lift station caisson built under controlled dewatering with sulphate-resisting concrete, external hot-applied bitumen insulation and internal acid-resistant lining.",
       "created_at": "2026-08-26T15:33:38.416462+00:00"
     },
     {
       "project_id": "f6666666-6666-4666-8666-666666666666",
       "slug": "awlad-el-sheikh-pumping",
       "locale": "ar",
-      "title": "محطة ضخ مياه الشرب — أولاد الشيخ",
-      "challenge": "احتاجت شبكة تغذية قروية بسوهاج إلى محطة ضخ بسعة تغطي الأحمال القصوى مع احتياطي لاستمرار الخدمة.",
-      "outcome": "تم إنشاء المحطة وتجهيزها كهروميكانيكياً وتشغيلها تجريبياً بوجود وحدات احتياطية ومراقبة عن بُعد.",
+      "title": "خط طرد صرف صحي بطول 10.4 كم ومحطة رفع عميقة — أولاد الشيخ",
+      "challenge": "ضمن المبادرة الرئاسية «حياة كريمة» للصرف الصحي الريفي، احتاجت أولاد الشيخ والقرى المحيطة بمركز دار السلام بمحافظة سوهاج إلى محطة رفع صرف صحي عميقة وخط طرد مضغوط ينقل التصرفات عبر الأراضي الزراعية وطرق القرى حتى مخرج المعالجة الإقليمي، وذلك في تربة وادي النيل ذات منسوب المياه الجوفية المرتفع.",
+      "outcome": "تنفيذ 10,400 متر طولي من خط طرد الصرف الصحي المضغوط — من رفع المسار وسند جوانب الحفر والفرشة الرملية وكتل الارتكاز إلى غرف الهواء والغسيل واختبار الضغط الهيدروليكي بحضور الاستشاري — إلى جانب بيارة رفع دائرية عميقة من الخرسانة المسلحة نُفذت تحت نزح مياه منضبط بخرسانة مقاومة للكبريتات وعزل بيتوميني خارجي على الساخن وتبطين داخلي مقاوم للأحماض.",
       "created_at": "2026-08-26T15:33:38.416462+00:00"
     },
     {

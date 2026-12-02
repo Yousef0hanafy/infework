@@ -101,8 +101,8 @@ const SECTOR_BENCHMARKS: Record<string, { en: string; ar: string }> = {
     ar: "محطة معالجة الصرف بالمدينة الغذائية",
   },
   "pumping-wells": {
-    en: "Toshka Multi-Station System (22 Hubs)",
-    ar: "منظومة محطات رفع توشكى (22 محطة)",
+    en: "Toshka & East Owinat Stations (22 + 22)",
+    ar: "محطات توشكى وشرق العوينات (22 + 22)",
   },
   "infrastructure-networks": {
     en: "Arish Airport Regional Trunk Lines",

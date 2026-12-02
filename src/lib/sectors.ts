@@ -312,7 +312,7 @@ export const SECTORS: Sector[] = [
     defAr:
       "محطات الضخ ومعززات الضغط والأنظمة الهيدروليكية مصممة على نقطة التشغيل الفعلية لا على البيانات النظرية.",
     icon: "gauge",
-    metric: { en: "22 stations delivered", ar: "22 محطة منفذة" },
+    metric: { en: "Lift stations & deep wells", ar: "محطات رفع وآبار عميقة" },
     intro: {
       en: "A pump station lives or dies on its hydraulics. We model the system curve, size for the operating envelope rather than the peak on paper, and engineer against surge, cavitation, and dry-run. Civil chambers, manifolds, valve trains, VFD panels, and remote monitoring are delivered as one package, with witnessed performance testing before handover.",
       ar: "نجاح محطة الضخ يتحدد بهيدروليكيتها. نمذجنا لمنحنى النظام ونحدد المقاسات وفق نطاق التشغيل الفعلي لا القيمة القصوى الورقية، ونحصّن التصميم ضد الصدمات والتكهف والتشغيل الجاف. تُسلَّم الغرف المدنية والمجمعات ومجموعات المحابس ولوحات محولات الترددات والمراقبة عن بعد كحزمة واحدة، مع اختبارات أداء موثقة قبل التسليم.",
