@@ -9,16 +9,16 @@
       "locale": "en",
       "title": "Sadat City RO Desalination Plant",
       "challenge": "High-purity food-grade process water required for the Macaroni and Biscuit Factories Complex, transforming brackish groundwater into strict food-contact standard water without production interruption.",
-      "outcome": "Delivered 1,500 m³/day two-pass RO facility with energy recovery, automated CIP, and continuous SCADA monitoring under full operational management.",
+      "outcome": "Delivered a hygienic twin-train brackish-water RO plant — multimedia and activated-carbon pre-treatment, SS304 membrane skids with DOW FilmTec elements, SS316L product storage, dual UV sterilization and automated CIP under PLC monitoring — followed by two years of plant operation and maintenance.",
       "created_at": "2026-08-26T12:24:31.449519+00:00"
     },
     {
       "project_id": "a1111111-1111-4111-8111-111111111111",
       "slug": "sadat-city-ro",
       "locale": "ar",
-      "title": "محطة تحلية مياه البحر بالسادات (1500 م³/يوم)",
+      "title": "محطة تحلية مياه بالتناضح العكسي — مدينة السادات",
       "challenge": "توفير مياه عمليات عالية النقاوة مطابقة للاشتراطات الغذائية لمجمع مصانع المكرونة والبسكويت، من مصدر مياه جوفية قليلة الملوحة دون توقف لخطوط الإنتاج.",
-      "outcome": "تنفيذ وتشغيل محطة تحلية بطاقة 1,500 م³/يوم بنظام التناضح العكسي ثنائي المراحل، مع استرجاع الطاقة والغسيل الكيميائي الآلي والتحكم الإشرافي SCADA.",
+      "outcome": "تنفيذ محطة تحلية صحية بخطين متوازيين للتناضح العكسي — معالجة أولية بمرشحات متعددة الوسائط والكربون النشط، ووحدات أغشية من الصلب SS304 بعناصر DOW FilmTec، وخزانات منتج من الصلب SS316L، وتعقيم مزدوج بالأشعة فوق البنفسجية، وغسيل كيميائي آلي تحت مراقبة PLC — يعقبها عامان من التشغيل والصيانة.",
       "created_at": "2026-08-26T12:24:31.449519+00:00"
     },
     {
@@ -133,7 +133,7 @@
       "project_id": "841fb61a-c5fd-5e49-b54f-8cfef5f8e421",
       "slug": "sisi-city-wastewater",
       "locale": "en",
-      "title": "Al-Sisi City Gravity Sewer & Storm Drainage Network",
+      "title": "Al-Salam City Gravity Sewer & Storm Drainage Network",
       "challenge": "A major urban development in North Sinai required comprehensive underground utility infrastructure, demanding gravity wastewater collection and stormwater drainage networks built under strict depth and soil compaction tolerances.",
       "outcome": "Turnkey supply, trench excavation, pipe laying, manhole construction, and hydrostatic pressure testing delivered in-house with full engineering supervision sign-off.",
       "created_at": "2026-08-30T12:39:27.677616+00:00"
@@ -142,7 +142,7 @@
       "project_id": "841fb61a-c5fd-5e49-b54f-8cfef5f8e421",
       "slug": "sisi-city-wastewater",
       "locale": "ar",
-      "title": "شبكات الصرف الصحي وتصريف الأمطار — مدينة السيسي",
+      "title": "شبكات الصرف الصحي وتصريف الأمطار — مدينة السلام",
       "challenge": "تطلب مشروع التطوير العمراني بشمال سيناء تنفيذ بنية تحتية متكاملة لشبكات الصرف الصحي السطحي والانحداري مع تصريف مياه الأمطار وفق مواصفات هيدروليكية صارمة.",
       "outcome": "تنفيذ أعمال التوريد والحفر وتمديد خطوط الانحدار وبناء غرف التفتيش والمطابق واختبارات الضغط الهيدروليكي بأطقمنا الذاتية وتسليمها لاعتماد الاستشاري.",
       "created_at": "2026-08-30T12:39:27.677616+00:00"
@@ -349,8 +349,8 @@
       "project_id": "ab0c289e-7195-54d0-bc61-7670118cf0cd",
       "slug": "sisi-city-water-supply-network",
       "locale": "en",
-      "title": "Al-Sisi City Strategic Potable Water Supply & Distribution Network",
-      "challenge": "Providing permanent potable water supply across the extensive development zones of Al-Sisi City in North Sinai demanded high-pressure transmission mains, storage reservoir interties, and neighborhood distribution loops under Contract 2025-Water.",
+      "title": "Al-Salam City Strategic Potable Water Supply & Distribution Network",
+      "challenge": "Providing permanent potable water supply across the extensive development zones of Al-Salam City in North Sinai demanded high-pressure transmission mains, storage reservoir interties, and neighborhood distribution loops under Contract 2025-Water.",
       "outcome": "Supplied, laid, and hydrostatically tested high-diameter ductile iron and HDPE water mains with air/gate valve chambers and booster connections.",
       "created_at": "2026-08-30T12:47:24.900278+00:00"
     },
@@ -358,8 +358,8 @@
       "project_id": "ab0c289e-7195-54d0-bc61-7670118cf0cd",
       "slug": "sisi-city-water-supply-network",
       "locale": "ar",
-      "title": "شبكة التغذية بمياه الشرب وخطوط النقل — مدينة السيسي (عقد المياه)",
-      "challenge": "تطلب إمداد مدينة السيسي بشمال سيناء بمياه الشرب تنفيذ خطوط نقل رئيسية وشبكات توزيع فرعية والربط مع الخزانات الاستراتيجية بموجب عقد المياه.",
+      "title": "شبكة التغذية بمياه الشرب وخطوط النقل — مدينة السلام (عقد المياه)",
+      "challenge": "تطلب إمداد مدينة السلام بشمال سيناء بمياه الشرب تنفيذ خطوط نقل رئيسية وشبكات توزيع فرعية والربط مع الخزانات الاستراتيجية بموجب عقد المياه.",
       "outcome": "توريد وتركيب واختبار خطوط مياه الشرب من الزهر المرن وHDPE بأقطار متعددة وإنشاء غرف المحابس والربط مع محطات الضخ.",
       "created_at": "2026-08-30T12:47:24.900278+00:00"
     },

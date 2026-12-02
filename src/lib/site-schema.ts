@@ -21,7 +21,7 @@ export const organizationSchema = {
   contactPoint: [
     {
       "@type": "ContactPoint",
-      telephone: "+20224103130",
+      email: "info@infeworks.com",
       contactType: "customer support",
       availableLanguage: ["Arabic", "English"],
     },

@@ -514,17 +514,6 @@ function CapabilityIndex() {
                   decoding="async"
                 />
               </div>
-              <div
-                className="absolute -bottom-6 -left-6 p-6 border shadow-md"
-                style={{ backgroundColor: "var(--iw-surface)", borderColor: "var(--iw-border)" }}
-              >
-                <div className="display-md text-4xl text-[var(--iw-text-primary)] font-bold">
-                  1,000,000+
-                </div>
-                <div className="label-mono text-xs text-[var(--iw-text-secondary)] mt-1 uppercase">
-                  {t("m³/day Combined Capacity", "م³/يوم إجمالي طاقات التصرف")}
-                </div>
-              </div>
             </div>
           </div>
         </div>

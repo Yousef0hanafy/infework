@@ -31,7 +31,7 @@ export const PROJECT_META: Record<string, ProjectMeta> = {
       "/images/projects/sadat-city-ro/gallery-10.webp",
       "/images/projects/sadat-city-ro/gallery-11.webp",
     ],
-    capacity: { en: "1,500 m³/day", ar: "1,500 م³/يوم" },
+    capacity: { en: "Twin-Train Food-Grade RO", ar: "محطة تناضح عكسي غذائية بخطين" },
     badge: { en: "Industrial RO Desalination", ar: "تحلية مياه بالتناضح العكسي" },
     client: {
       en: "Macaroni & Biscuit Factories Complex — NSPO",
@@ -39,8 +39,8 @@ export const PROJECT_META: Record<string, ProjectMeta> = {
     },
     consultant: { en: "MAST Group", ar: "مجموعة ماست" },
     scope: {
-      en: "Process Design · RO Supply · Skid Assembly · Commissioning · 24/7 O&M",
-      ar: "تصميم العمليات · توريد التناضح العكسي · تجميع الوحدات · تشغيل تجريبي · تشغيل وصيانة",
+      en: "Process Design · RO Supply · Skid Assembly · Commissioning · 2-Year O&M",
+      ar: "تصميم العمليات · توريد التناضح العكسي · تجميع الوحدات · تشغيل تجريبي · تشغيل وصيانة لمدة عامين",
     },
     year: "2021",
     region: { en: "Sadat City, Menoufia", ar: "مدينة السادات، المنوفية" },

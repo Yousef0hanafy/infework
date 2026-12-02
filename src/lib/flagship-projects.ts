@@ -64,14 +64,14 @@ const SEEDS: FlagshipSeed[] = [
     en: {
       title: "Sadat City RO Desalination Plant",
       challenge:
-        "A food-grade production complex needed 1,500 m³/day of consistently potable water from brackish well sources, with no tolerance for quality drift on the production line.",
+        "A food-grade production complex needed a consistent supply of potable process water from brackish well sources, with no tolerance for quality drift on the production line.",
       outcome:
         "Design, supply, installation, commissioning and operation delivered under one contract, with witnessed performance runs and lab-verified product water.",
     },
     ar: {
       title: "محطة تحلية مياه بالتناضح العكسي — مدينة السادات",
       challenge:
-        "مجمع إنتاج غذائي يحتاج 1,500 م³/يوم من مياه صالحة للشرب من آبار مالحة، دون أي انحراف في الجودة على خطوط الإنتاج.",
+        "مجمع إنتاج غذائي يحتاج إمدادًا ثابتًا من مياه صالحة للشرب من آبار مالحة، دون أي انحراف في الجودة على خطوط الإنتاج.",
       outcome:
         "تصميم وتوريد وتركيب وتشغيل تجريبي وتشغيل بعقد واحد، مع تجارب أداء موثقة وتحقق معملي لمياه المنتج.",
     },
