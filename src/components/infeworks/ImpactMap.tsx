@@ -4,7 +4,12 @@ import { useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, MapPin, X } from "lucide-react";
 
-import EgyptStage, { type StageNode } from "@/components/infeworks/EgyptStage";
+import EgyptStage, {
+  PRESENCE_COLOR,
+  type StageNode,
+  type StagePresence,
+} from "@/components/infeworks/EgyptStage";
+import { FOOTPRINT_GOVERNORATE_COUNT, FOOTPRINT_SITES } from "@/lib/footprint";
 import { SECTORS } from "@/lib/sectors";
 import { getProjectMeta } from "@/lib/project-meta";
 import type { PublicProject } from "@/lib/public-types";
@@ -106,6 +111,25 @@ export default function ImpactMap({
     dimmed: !visibleLocations.some((v) => v.id === loc.id),
   }));
 
+  // Field-presence points, hidden while a discipline filter is active and where a
+  // published project marker already sits on the same spot.
+  const presence: StagePresence[] =
+    filter === "all"
+      ? FOOTPRINT_SITES.filter(
+          (s) =>
+            !locations.some(
+              (loc) => Math.abs(loc.lat - s.lat) < 0.12 && Math.abs(loc.lng - s.lng) < 0.12,
+            ),
+        ).map((s) => ({
+          id: s.id,
+          lat: s.lat,
+          lng: s.lng,
+          label: isAr
+            ? `${s.place.ar} — ${s.governorate.ar}`
+            : `${s.place.en} — ${s.governorate.en}`,
+        }))
+      : [];
+
   const pills = [
     {
       key: "all",
@@ -121,6 +145,16 @@ export default function ImpactMap({
 
   return (
     <div className="mt-12">
+      <p
+        className="label-mono mb-6 text-sm font-semibold"
+        style={{ color: "var(--iw-dark-accent)" }}
+      >
+        {t(
+          `${FOOTPRINT_GOVERNORATE_COUNT} Governorates · One Unified Execution Standard`,
+          `${FOOTPRINT_GOVERNORATE_COUNT} محافظة · معيار تنفيذ واحد`,
+        )}
+      </p>
+
       {/* Discipline filter */}
       <div className="flex w-full items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 sm:flex-wrap sm:pb-0">
         {pills.map((p) => {
@@ -172,6 +206,7 @@ export default function ImpactMap({
           <div className="relative p-3 sm:p-6">
             <EgyptStage
               nodes={nodes}
+              presence={presence}
               selectedId={activeLocation?.id ?? null}
               onSelect={(id) => handleSelectLocation(id)}
               onHover={(id, pos) => {
@@ -294,10 +329,25 @@ export default function ImpactMap({
               color: "var(--iw-dark-text-muted)",
             }}
           >
-            {t(
-              "Locations shown at governorate / city level only",
-              "المواقع معروضة على مستوى المحافظة أو المدينة فقط",
-            )}
+            <span className="inline-flex flex-wrap items-center gap-x-4 gap-y-1">
+              <span className="inline-flex items-center gap-1.5">
+                <span
+                  className="inline-block h-2 w-2 rounded-full border"
+                  style={{ borderColor: "#00c8d5", backgroundColor: "#070e1a" }}
+                  aria-hidden="true"
+                />
+                {t("Project dossiers", "ملفات المشروعات")}
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span
+                  className="inline-block h-2 w-2 rounded-full"
+                  style={{ backgroundColor: PRESENCE_COLOR }}
+                  aria-hidden="true"
+                />
+                {t("Field presence", "مواقع التنفيذ")}
+              </span>
+              <span>{t("Governorate / city level only", "على مستوى المحافظة أو المدينة فقط")}</span>
+            </span>
           </p>
         </div>
 

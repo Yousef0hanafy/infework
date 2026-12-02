@@ -13,6 +13,16 @@ export type StageNode = {
   dimmed?: boolean;
 };
 
+/** Field-presence point: drawn quieter than project nodes and not interactive. */
+export type StagePresence = {
+  id: string;
+  lat: number;
+  lng: number;
+  label: string;
+};
+
+export const PRESENCE_COLOR = "#c9a46a";
+
 /* ── projection ───────────────────────────────────────────────────────────── */
 const LON0 = 24;
 const LON1 = 37;
@@ -156,12 +166,14 @@ const CITIES: { lng: number; lat: number; name: string; anchor?: "start" | "end"
 
 export default function EgyptStage({
   nodes = [],
+  presence = [],
   selectedId,
   onSelect,
   onHover,
   ariaLabel = "Map of Infeworks project locations across Egypt",
 }: {
   nodes?: StageNode[];
+  presence?: StagePresence[];
   selectedId?: string | null;
   onSelect?: (id: string) => void;
   /** Reports the hovered node with its position as a percentage of the stage box. */
@@ -312,6 +324,31 @@ export default function EgyptStage({
             </text>
           </g>
         ))}
+      </g>
+
+      {/* field presence (portfolio footprint) */}
+      <g>
+        {presence.map((p) => {
+          const x = px(p.lng);
+          const y = py(p.lat);
+          return (
+            <g key={p.id}>
+              <title>{p.label}</title>
+              <circle cx={x} cy={y} r="9" fill="transparent" />
+              <circle
+                cx={x}
+                cy={y}
+                r="6.5"
+                fill="none"
+                stroke={PRESENCE_COLOR}
+                strokeOpacity="0.7"
+                strokeWidth="1.2"
+                pointerEvents="none"
+              />
+              <circle cx={x} cy={y} r="3" fill={PRESENCE_COLOR} pointerEvents="none" />
+            </g>
+          );
+        })}
       </g>
 
       {/* project nodes */}
