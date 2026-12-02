@@ -95,6 +95,10 @@ export default function ImpactMap({
   }, [locations, filter]);
 
   const activeLocation = visibleLocations.find((l) => l.id === selectedId) ?? null;
+  const activePresence = selectedId?.startsWith("fp:")
+    ? (FOOTPRINT_SITES.find((s) => `fp:${s.id}` === selectedId) ?? null)
+    : null;
+  const publishedSlugs = useMemo(() => new Set(projects.map((p) => p.slug)), [projects]);
 
   const handleSelectLocation = (id: string | null) => {
     setSelectedId(id);
@@ -127,7 +131,7 @@ export default function ImpactMap({
               (loc) => Math.abs(loc.lat - s.lat) < 0.12 && Math.abs(loc.lng - s.lng) < 0.12,
             ),
         ).map((s) => ({
-          id: s.id,
+          id: `fp:${s.id}`,
           lat: s.lat,
           lng: s.lng,
           label: isAr
@@ -213,7 +217,7 @@ export default function ImpactMap({
             <EgyptStage
               nodes={nodes}
               presence={presence}
-              selectedId={activeLocation?.id ?? null}
+              selectedId={activeLocation?.id ?? (activePresence ? selectedId : null)}
               onSelect={(id) => handleSelectLocation(id)}
               onHover={(id, pos) => {
                 if (!id || !pos) return setHover(null);
@@ -491,6 +495,78 @@ export default function ImpactMap({
                     </div>
                   );
                 })}
+              </div>
+            </div>
+          ) : activePresence ? (
+            <div className="flex flex-col h-full">
+              <div
+                className="sticky top-0 z-10 flex items-center justify-between border-b p-4 sm:p-6"
+                style={{
+                  borderColor: "var(--iw-dark-border)",
+                  backgroundColor: "var(--iw-dark-deep)",
+                }}
+              >
+                <div>
+                  <p
+                    className="label-mono inline-flex items-center gap-2 text-xs"
+                    style={{ color: PRESENCE_COLOR }}
+                  >
+                    <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+                    {isAr ? activePresence.place.ar : activePresence.place.en}
+                  </p>
+                  <p className="mt-1 text-sm text-[var(--iw-dark-text-muted)]">
+                    {activePresence.governorate.en !== activePresence.place.en
+                      ? `${isAr ? activePresence.governorate.ar : activePresence.governorate.en} · `
+                      : null}
+                    {t("Field presence", "مواقع التنفيذ")}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setSelectedId(null)}
+                  className="rounded-full p-2 hover:bg-white/5 transition-colors"
+                  aria-label={t("Close selection", "إغلاق التحديد")}
+                >
+                  <X className="h-5 w-5 text-[var(--iw-dark-text-muted)]" />
+                </button>
+              </div>
+
+              <div className="overflow-y-auto p-4 sm:p-6 no-scrollbar flex flex-col gap-6">
+                {activePresence.works.length === 0 ? (
+                  <p className="body-reading text-sm text-[var(--iw-dark-text-muted)]">
+                    {t(
+                      "Field mobilization site for Infeworks execution crews.",
+                      "موقع تعبئة وتنفيذ ميداني لأطقم إنفيوركس.",
+                    )}
+                  </p>
+                ) : (
+                  activePresence.works.map((work) => {
+                    const linked = work.slug && publishedSlugs.has(work.slug) ? work.slug : null;
+                    return (
+                      <div
+                        key={work.en}
+                        className="iw-reveal border-b pb-5 last:border-b-0"
+                        style={{ borderColor: "var(--iw-dark-border)" }}
+                      >
+                        <h3 className="display-md text-base sm:text-lg leading-snug">
+                          {isAr ? work.ar : work.en}
+                        </h3>
+                        {linked ? (
+                          <Link
+                            to="/$locale/work/$slug"
+                            params={{ locale, slug: linked }}
+                            preload={false}
+                            className="label-mono mt-3 inline-flex items-center gap-2 text-xs transition-opacity hover:opacity-80"
+                            style={{ color: "var(--iw-dark-accent)" }}
+                          >
+                            {t("View project", "عرض المشروع")}
+                            <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
+                          </Link>
+                        ) : null}
+                      </div>
+                    );
+                  })
+                )}
               </div>
             </div>
           ) : (

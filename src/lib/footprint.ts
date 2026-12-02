@@ -5,15 +5,160 @@
 
 import type { Bi } from "./sectors";
 
+/** A project the 2026 portfolio lists at this location; slug links to its page when published. */
+export type FootprintWork = Bi & { slug?: string };
+
 export type FootprintSite = {
   id: string;
   lat: number;
   lng: number;
   place: Bi;
   governorate: Bi;
+  works: FootprintWork[];
 };
 
-export const FOOTPRINT_SITES: FootprintSite[] = [
+const W = {
+  qabs: {
+    en: "Qabs Min Noor Mosque & Service Complex",
+    ar: "مسجد ومجمع خدمات قبس من نور",
+    slug: "qabs-min-nour-mosque",
+  },
+  sadatRo: {
+    en: "Pasta & Bakery Complex RO Desalination Plant",
+    ar: "محطة تحلية مجمع المكرونة والمخبوزات",
+    slug: "sadat-city-ro",
+  },
+  dairy: {
+    en: "Dairy Parlor Industrial Effluent Treatment & Reuse",
+    ar: "معالجة وإعادة استخدام صرف محالب الألبان",
+    slug: "dairy-effluent-treatment-network",
+  },
+  uf: {
+    en: "Ultrafiltration & Groundwater Treatment Hub",
+    ar: "محطة ترشيح فائق ومعالجة مياه جوفية",
+    slug: "multi-site-desalination-purification",
+  },
+  shubra: {
+    en: "Shubra Shehab Dairy Industrial Effluent Plant",
+    ar: "محطة معالجة صرف وحدة إنتاج الألبان بشبرا شهاب",
+    slug: "shubra-shahab-industrial-wastewater",
+  },
+  tukh: { en: "Tukh 1,400 m³ Underground RC Reservoir", ar: "خزان أرضي خرساني 1,400 م³ — طوخ" },
+  ameriya: {
+    en: "Ameriya Cold-Storage Complex Utilities & Buildings",
+    ar: "مرافق ومباني مجمع العامرية للتخزين المبرد",
+    slug: "ameriya-cold-storage",
+  },
+  matamir: { en: "Abu El-Matamir Water Purification Plant", ar: "محطة تنقية مياه أبو المطامير" },
+  kafr: {
+    en: "West Kafr El-Sheikh & Regional Booster Stations",
+    ar: "محطات رفع غرب كفر الشيخ والمحطات الإقليمية",
+  },
+  merreikh: { en: "Al-Merreikh Stadium Upgrade", ar: "تطوير استاد المريخ" },
+  coldStores: { en: "Regional Cold-Stores", ar: "ثلاجات تخزين إقليمية" },
+  arish: {
+    en: "El-Arish Airport 9 km Water Main & Booster",
+    ar: "خط مياه مطار العريش 9 كم ومحطة الرفع",
+    slug: "arish-water-supply",
+  },
+  rafah: { en: "New Rafah Networks for 3,000+ Units", ar: "شبكات رفح الجديدة لأكثر من 3,000 وحدة" },
+  salamSewer: {
+    en: "Al-Salam City Gravity Sewerage Network",
+    ar: "شبكة الصرف بالانحدار — مدينة السلام",
+    slug: "sisi-city-wastewater",
+  },
+  salamWater: {
+    en: "Al-Salam City Potable Water Network",
+    ar: "شبكة مياه الشرب — مدينة السلام",
+    slug: "sisi-city-water-supply-network",
+  },
+  marble: {
+    en: "Marble Factory Desalination Plants",
+    ar: "محطات تحلية مصانع الرخام",
+    slug: "marble-factory-desalination-plants",
+  },
+  safaga: {
+    en: "Safaga–Qena Km 5 Regional Water Booster Station",
+    ar: "محطة رفع مياه إقليمية — الكيلو 5 سفاجا–قنا",
+  },
+  qarunNetworks: {
+    en: "Water, Sewer & 16-Bar Fire-Fighting Networks",
+    ar: "شبكات المياه والصرف والحريق 16 بار",
+  },
+  goatFarm: {
+    en: "Boer Goat Farm Infrastructure",
+    ar: "مرافق مزرعة الماعز البور",
+    slug: "qibili-qarun-goat-farm-utilities",
+  },
+  beniSuef: {
+    en: "Beni Suef Municipal Wastewater Treatment Plant",
+    ar: "محطة معالجة صرف صحي — بني سويف",
+    slug: "beni-suef-water-wastewater",
+  },
+  forest: {
+    en: "300-Feddan Forest Reuse Filtration",
+    ar: "ترشيح مياه إعادة الاستخدام لغابة 300 فدان",
+  },
+  azhar: { en: "Al-Azhar Educational Institute", ar: "معهد أزهري تعليمي" },
+  minyaWells: {
+    en: "Deep Wells & Solar Pumping Package",
+    ar: "آبار عميقة ومحطات ضخ بالطاقة الشمسية",
+    slug: "rural-egypt-wells-minya",
+  },
+  awlad: {
+    en: "10.4 km Sewage Force Main & Deep Lift Station",
+    ar: "خط طرد صرف 10.4 كم ومحطة رفع عميقة",
+    slug: "awlad-el-sheikh-pumping",
+  },
+  kilh: { en: "El-Kilh Potable Water Purification Station", ar: "محطة تنقية مياه الشرب بالكلح" },
+  rish: { en: "Abu El-Rish Bahary Potable Water Station", ar: "محطة مياه الشرب بأبو الريش بحري" },
+  toshka: {
+    en: "Potable Water & Wastewater Stations (22 + 22)",
+    ar: "محطات مياه الشرب والصرف الصحي (22 + 22)",
+    slug: "toshka-pumping-stations",
+  },
+  owinatMbbr: {
+    en: "64,000-Tonne Cold-Store MBBR Plant",
+    ar: "محطة MBBR لمجمع التبريد 64,000 طن",
+    slug: "toshka-pumping-stations",
+  },
+  abuMinqar: {
+    en: "Farm Irrigation & Deep Well Systems",
+    ar: "شبكات ري وآبار عميقة للمزارع",
+    slug: "abu-minqar-agricultural-farm-utilities",
+  },
+} satisfies Record<string, FootprintWork>;
+
+const WORKS: Record<string, FootprintWork[]> = {
+  "new-capital": [W.qabs],
+  "el-shorouk": [],
+  "sadat-city": [W.sadatRo, W.dairy],
+  "shubra-shehab-tukh": [W.shubra, W.tukh],
+  ameriya: [W.ameriya],
+  "el-hamam": [W.uf, W.dairy],
+  "wadi-el-natrun": [W.uf, W.dairy],
+  "abu-el-matamir": [W.matamir],
+  "kafr-el-sheikh": [W.kafr],
+  "port-said": [W.merreikh],
+  "el-arish": [W.arish],
+  "new-rafah": [W.rafah],
+  "al-salam-city": [W.salamSewer, W.salamWater],
+  "bir-el-abd": [],
+  "ras-sudr": [W.marble],
+  nuweiba: [],
+  safaga: [W.safaga],
+  "qibli-qarun": [W.qarunNetworks, W.goatFarm, W.uf],
+  "beni-suef": [W.beniSuef, W.forest],
+  minya: [W.azhar, W.minyaWells, W.coldStores],
+  "dar-el-salam": [W.awlad],
+  "nagaa-hammadi": [W.kilh],
+  "abu-el-rish": [W.rish],
+  toshka: [W.toshka],
+  "east-owinat": [W.toshka, W.owinatMbbr, W.coldStores],
+  "abu-minqar": [W.abuMinqar],
+};
+
+const SITES: Omit<FootprintSite, "works">[] = [
   // Cairo, Delta & North Coast
   {
     id: "new-capital",
@@ -200,6 +345,11 @@ export const FOOTPRINT_SITES: FootprintSite[] = [
     governorate: { en: "New Valley", ar: "الوادي الجديد" },
   },
 ];
+
+export const FOOTPRINT_SITES: FootprintSite[] = SITES.map((site) => ({
+  ...site,
+  works: WORKS[site.id] ?? [],
+}));
 
 export const FOOTPRINT_GOVERNORATE_COUNT = new Set(FOOTPRINT_SITES.map((s) => s.governorate.en))
   .size;

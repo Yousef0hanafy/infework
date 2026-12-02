@@ -186,25 +186,25 @@ export default function EgyptStage({
   ariaLabel?: string;
 }) {
   // On phones the whole stage is scaled down, so each marker is only a few pixels
-  // wide. Pick the nearest visible project marker within a finger's reach instead
-  // of requiring a hit on the marker itself.
+  // wide. Pick the nearest visible marker (project or field presence) within a
+  // finger's reach instead of requiring a hit on the marker itself.
   const selectNearest = (e: MouseEvent<SVGSVGElement>) => {
     if (!onSelect) return;
     const ctm = e.currentTarget.getScreenCTM();
     if (!ctm || !ctm.a) return;
     const pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(ctm.inverse());
     const reach = Math.max(TAP_REACH_PX / ctm.a, 24);
-    let best: StageNode | null = null;
+    const candidates = [...nodes.filter((n) => !n.dimmed), ...presence];
+    let bestId: string | null = null;
     let bestDist = Infinity;
-    for (const n of nodes) {
-      if (n.dimmed) continue;
-      const d = Math.hypot(px(n.lng) - pt.x, py(n.lat) - pt.y);
+    for (const c of candidates) {
+      const d = Math.hypot(px(c.lng) - pt.x, py(c.lat) - pt.y);
       if (d < bestDist) {
         bestDist = d;
-        best = n;
+        bestId = c.id;
       }
     }
-    if (best && bestDist <= reach) onSelect(best.id);
+    if (bestId && bestDist <= reach) onSelect(bestId);
   };
 
   return (
@@ -359,8 +359,12 @@ export default function EgyptStage({
         {presence.map((p) => {
           const x = px(p.lng);
           const y = py(p.lat);
+          const on = selectedId === p.id;
           return (
             <g key={p.id}>
+              {on ? (
+                <circle cx={x} cy={y} r="11" fill="none" stroke="#ffffff" strokeWidth="1.6" />
+              ) : null}
               <circle
                 cx={x}
                 cy={y}
