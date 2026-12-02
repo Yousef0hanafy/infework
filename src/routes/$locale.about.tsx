@@ -221,6 +221,21 @@ type TimelineMilestone = {
   }[];
 };
 
+const MISSION_POINTS = [
+  {
+    en: "Integrate in-house process design, civil works, and certified global equipment under single-point accountability.",
+    ar: "دمج التصميم العملياتي الداخلي والأعمال المدنية والمعدات العالمية المعتمدة تحت مسؤولية واحدة شاملة.",
+  },
+  {
+    en: "Deliver water, wastewater, and pipeline assets that meet strict laboratory and hydraulic performance targets on schedule.",
+    ar: "تسليم أصول المياه والصرف الصحي وخطوط المواسير مطابقةً لمستهدفات الأداء المعملية والهيدروليكية الصارمة وفي مواعيدها.",
+  },
+  {
+    en: "Sustain long-term asset reliability through disciplined commissioning, As-Built documentation, and O&M support.",
+    ar: "الحفاظ على موثوقية الأصول على المدى الطويل من خلال تشغيل تجريبي منضبط وتوثيق As-Built ودعم التشغيل والصيانة.",
+  },
+];
+
 const TIMELINE: TimelineMilestone[] = [
   {
     years: "2006",
@@ -280,9 +295,9 @@ const TIMELINE: TimelineMilestone[] = [
     image: "/images/projects/manshiyat-nasser-pumping-station/cover.webp",
     entries: [
       {
-        en: "Awlad El-Sheikh potable water pumping station delivery",
-        ar: "تنفيذ محطة ضخ مياه الشرب المتكاملة — أولاد الشيخ",
-        note: { en: "Municipal Pumping", ar: "محطة ضخ مياه شرب" },
+        en: "Awlad El-Sheikh deep sewage lift station & 10.4 km force main",
+        ar: "محطة رفع صرف صحي عميقة وخط طرد 10.4 كم — أولاد الشيخ",
+        note: { en: "Hayah Karima Sanitation", ar: "صرف صحي — حياة كريمة" },
         slug: "awlad-el-sheikh-pumping",
         slugLabel: { en: "View Awlad El-Sheikh Dossier", ar: "استعراض ملف أولاد الشيخ" },
       },
@@ -399,18 +414,18 @@ const TIMELINE: TimelineMilestone[] = [
   },
   {
     years: "2023",
-    en: "Toshka — 22 Pumping Stations & Long-Term O&M",
-    ar: "توشكى — منظومة 22 محطة رفع وتشغيل وصيانة مستمرة",
+    en: "Toshka & East Owinat — 22 Water + 22 Wastewater Stations",
+    ar: "توشكى وشرق العوينات — 22 محطة مياه شرب و22 محطة صرف صحي",
     detail: {
-      en: "Full turnkey execution of 22 irrigation pumping stations across Toshka's desert footprint, followed by an ongoing long-term operations and maintenance mandate ensuring 100% duty availability.",
-      ar: "التنفيذ الشامل لـ 22 محطة رفع لمياه الري على امتداد مشروع توشكى القومي، يعقبه تكليف تشغيل وصيانة شامل لضمان جاهزية المنظومة على مدار الساعة.",
+      en: "Turnkey engineering, factory fabrication, desert mobilization and commissioning of 22 potable water purification stations and 22 biological sewage treatment stations serving remote settlements, central farm hubs and the 64,000-tonne cold-storage complex.",
+      ar: "تنفيذ متكامل للتصميم والتصنيع والتعبئة الصحراوية والتشغيل لعدد 22 محطة تنقية مياه شرب و22 محطة معالجة صرف صحي بيولوجية تخدم التجمعات النائية ومراكز المزارع ومجمع التبريد بسعة 64,000 طن.",
     },
     meta: "National Programme",
     image: "/images/projects/toshka-farm-potable-water-plant/cover.webp",
     entries: [
       {
-        en: "22 Irrigation pumping stations built & commissioned under 1 contract",
-        ar: "22 محطة رفع ري منجزة ومُشغَّلة بعقد واحد ومسؤولية شاملة",
+        en: "22 potable water + 22 sewage treatment stations commissioned",
+        ar: "22 محطة مياه شرب و22 محطة معالجة صرف منفذة ومُشغَّلة",
         note: { en: "100% In-House Delivery", ar: "تنفيذ ذاتي 100%" },
         slug: "toshka-pumping-stations",
         slugLabel: { en: "View Toshka 22 Stations Dossier", ar: "استعراض ملف منظومة توشكى" },
@@ -644,19 +659,17 @@ function AboutPage() {
                   </span>
                 </div>
 
-                <h3 className="display-md mt-6 text-xl font-bold md:text-2xl text-[var(--iw-text-primary)] leading-snug">
-                  {t(
-                    "We translate complex water requirements into functioning, long-lasting assets.",
-                    "نترجم متطلبات مشاريع المياه والصرف الصحي المعقدة إلى أصول ملموسة تدوم طويلاً.",
-                  )}
-                </h3>
-
-                <p className="body-reading mt-5 text-base leading-relaxed text-[var(--iw-text-secondary)]">
-                  {t(
-                    "By tightly binding process design with mechanical execution, we deliver facilities that operate predictably, bridging the gap between theoretical engineering and on-site reality.",
-                    "من خلال الربط المحكم بين التصميم العملياتي والتنفيذ الميكانيكي، نسد الفجوة بين النظريات الهندسية وتحديات المواقع، لنسلم محطات تعمل باستقرار وموثوقية.",
-                  )}
-                </p>
+                <ul className="mt-6 space-y-4">
+                  {MISSION_POINTS.map((point) => (
+                    <li
+                      key={point.en}
+                      className="body-reading flex gap-3 text-base leading-relaxed text-[var(--iw-text-secondary)]"
+                    >
+                      <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--iw-accent)]" />
+                      <span>{t(point.en, point.ar)}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
 
               <div
@@ -705,17 +718,10 @@ function AboutPage() {
 
                 <h3 className="display-md mt-6 text-xl font-bold md:text-2xl text-[var(--iw-text-primary)] leading-snug">
                   {t(
-                    "To push the boundaries of localized water engineering and infrastructure delivery.",
-                    "تجاوز الأساليب التقليدية للمقاولات، لنتحول إلى مركز هندسي يطور حلولاً هيدروليكية تتكيف مع أصعب البيئات.",
+                    "To be the benchmark engineering contractor for mission-critical water treatment, industrial effluent reuse, and regional infrastructure across Egypt—recognized for technical accountability and dependable execution across all sites.",
+                    "أن نكون المقاول الهندسي المرجعي لمشروعات معالجة المياه الحيوية، وإعادة استخدام الصرف الصناعي، والبنية التحتية الإقليمية في مصر — مشهودًا لنا بالمسؤولية الفنية والتنفيذ الموثوق في جميع المواقع.",
                   )}
                 </h3>
-
-                <p className="body-reading mt-5 text-base leading-relaxed text-[var(--iw-text-secondary)]">
-                  {t(
-                    "We aim to transition from conventional delivery to developing specialized, adaptive hydraulic facilities that answer the region's most unforgiving demands. We strive to be the definitive choice for un-standardized challenges.",
-                    "رؤيتنا لا تتعلق بأن نكون الأكبر حجماً، بل أن نكون الخيار الهندسي الأكثر كفاءة وموثوقية للمشروعات التي لا تتحمل الحلول النمطية الجاهزة.",
-                  )}
-                </p>
               </div>
 
               <div
@@ -735,7 +741,7 @@ function AboutPage() {
         </div>
       </section>
 
-      {/* 3.5. Founder's Address */}
+      {/* 3.5. Chairman's Message */}
       <section
         className="iw-section-dark border-b relative overflow-hidden bg-[#070e1b]"
         style={{ borderColor: "var(--iw-dark-border)" }}
@@ -748,14 +754,11 @@ function AboutPage() {
             <div className="flex items-center gap-3">
               <span className="h-2 w-2 rounded-full bg-[var(--iw-dark-accent)]" />
               <p className="label-mono font-semibold uppercase text-xs tracking-widest text-[var(--iw-dark-accent)]">
-                {t("Founder's Vision", "رؤية المؤسس")}
+                {t("Chairman's Message", "كلمة رئيس مجلس الإدارة")}
               </p>
             </div>
             <h2 className="display-lg mt-3 text-[clamp(1.75rem,4vw,2.75rem)] font-bold text-white max-w-4xl">
-              {t(
-                '"Building infrastructure is about delivering engineered solutions that stand the test of time, adapting to challenges with practical resilience."',
-                "«بناء البنية التحتية يعتمد على تقديم حلول هندسية تصمد أمام الزمن، والتكيف مع تحديات التنفيذ بمرونة وواقعية.»",
-              )}
+              {t("Executive Commitment", "الالتزام التنفيذي")}
             </h2>
           </Reveal>
 
@@ -769,7 +772,10 @@ function AboutPage() {
                 >
                   <img
                     src="/images/about/houssien-derbaze.webp"
-                    alt={t("Houssien Derbaze — Founder", "حسين درباز — المؤسس")}
+                    alt={t(
+                      "Houssien Derbaze — Chairman of the Board",
+                      "حسين درباز — رئيس مجلس الإدارة",
+                    )}
                     width={600}
                     height={800}
                     className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
@@ -783,7 +789,7 @@ function AboutPage() {
                       {t("Houssien Derbaze", "حسين درباز")}
                     </h3>
                     <p className="label-mono text-xs text-[var(--iw-dark-accent)] mt-1 uppercase tracking-wider font-semibold">
-                      {t("Founder", "المؤسس")}
+                      {t("Chairman of the Board", "رئيس مجلس الإدارة")}
                     </p>
                   </div>
                 </div>
@@ -796,30 +802,23 @@ function AboutPage() {
                 <div className="flex items-center gap-3 mb-6 text-[var(--iw-dark-accent)] opacity-80">
                   <Quote className="h-8 w-8" />
                   <span className="label-mono text-xs tracking-widest uppercase text-white/50">
-                    {t("Corporate Philosophy · Founded 2006", "الفلسفة المؤسسية · تأسست عام 2006")}
+                    {t(
+                      "Chairman's Message · Executive Commitment",
+                      "كلمة رئيس مجلس الإدارة · الالتزام التنفيذي",
+                    )}
                   </span>
                 </div>
 
-                <div className="body-reading space-y-5 text-base md:text-lg leading-relaxed text-slate-300">
+                <blockquote
+                  className={`body-reading text-lg md:text-xl leading-relaxed text-slate-200 ${isAr ? "" : "italic"}`}
+                >
                   <p>
                     {t(
-                      "Water infrastructure contracting is rarely straightforward. Ground conditions change, and technical complexities are inevitable.",
-                      "مقاولات البنية التحتية للمياه نادراً ما تخلو من التعقيدات الفنية. فالمتغيرات الهندسية وظروف الموقع تفرض تحديات مستمرة تتطلب واقعية في التعامل.",
+                      "“For twenty years, Infeworks has built its reputation on a straightforward principle: take full ownership of complex water, wastewater, and infrastructure scopes—especially in remote and demanding environments—and stand behind every plant and pipeline long after handover. Our engineers and field teams are the backbone of that commitment.”",
+                      "«على مدار عشرين عامًا، بنت إنفيوركس سمعتها على مبدأ واضح: أن نتحمل المسؤولية الكاملة عن نطاقات المياه والصرف الصحي والبنية التحتية المعقدة — خاصةً في البيئات النائية والصعبة — وأن نقف خلف كل محطة وكل خط مواسير لفترة طويلة بعد التسليم. مهندسونا وفرق مواقعنا هم العمود الفقري لهذا الالتزام.»",
                     )}
                   </p>
-                  <p>
-                    {t(
-                      "At International for Engineering Works, we understand that complex projects require adaptive responses. Our approach is to leverage our in-house engineering and fabrication capabilities to provide practical, reliable solutions.",
-                      "في الشركة الدولية للأعمال الهندسية، ندرك أن المشاريع الكبرى تتطلب استجابة مرنة. منهجيتنا تعتمد على تسخير إمكانياتنا المتكاملة في التصميم والتنفيذ لتقديم حلول فنية مدروسة وقابلة للتطبيق.",
-                    )}
-                  </p>
-                  <p>
-                    {t(
-                      "By combining civil execution with electromechanical assembly, we maintain a clear line of technical accountability. We focus on transparent communication and precise engineering to deliver facilities that operate with long-term stability.",
-                      "من خلال الجمع بين الأعمال المدنية والكهروميكانيكية في مسار تنفيذي واحد، نحافظ على خط واضح من المسؤولية الفنية. نركز على الدقة الهندسية والشفافية التامة لتسليم محطات تعمل بكفاءة واستدامة.",
-                    )}
-                  </p>
-                </div>
+                </blockquote>
 
                 {/* Signature Block */}
                 <div
@@ -832,8 +831,8 @@ function AboutPage() {
                     </span>
                     <span className="label-mono text-xs text-white/60 mt-0.5 block">
                       {t(
-                        "Founder · International for Engineering Works",
-                        "المؤسس · الشركة الدولية للأعمال الهندسية",
+                        "Chairman of the Board · International for Engineering Works",
+                        "رئيس مجلس الإدارة · الشركة الدولية للأعمال الهندسية",
                       )}
                     </span>
                   </div>

@@ -64,7 +64,7 @@ export const Route = createFileRoute("/$locale/contact")({
   component: ContactPage,
 });
 
-const WHATSAPP_URL = "https://wa.me/201006249420";
+const WHATSAPP_URL = "https://wa.me/201044794499";
 const GOOGLE_MAPS_URL = "https://maps.google.com/?q=313+Zahraa+Nasr+City,+Cairo,+Egypt";
 
 type InquiryType = "technical" | "general" | "supplier";
@@ -321,11 +321,11 @@ function ContactPage() {
                         {t("Direct Line", "الهاتف المباشر")}
                       </span>
                       <a
-                        href="tel:+201006249420"
+                        href="tel:+201044794499"
                         dir="ltr"
                         className="mt-0.5 inline-block text-base font-semibold text-[var(--iw-text-primary)] transition-colors hover:text-[var(--iw-accent)]"
                       >
-                        +20 100 624 9420
+                        +20 104 479 4499
                       </a>
                     </div>
                   </div>
@@ -340,7 +340,8 @@ function ContactPage() {
                         {t("Official Inquiries", "البريد الإلكتروني")}
                       </span>
                       <a
-                        href="mailto:info@infeworks.com" onClick={() => trackMetaContact("email")}
+                        href="mailto:info@infeworks.com"
+                        onClick={() => trackMetaContact("email")}
                         className="mt-0.5 block text-base font-medium text-[var(--iw-text-primary)] transition-colors hover:text-[var(--iw-accent)]"
                       >
                         info@infeworks.com
@@ -351,7 +352,8 @@ function ContactPage() {
                   {/* WhatsApp Instant Desk */}
                   <div className="pt-2">
                     <a
-                      href={WHATSAPP_URL} onClick={() => trackMetaContact("whatsapp")}
+                      href={WHATSAPP_URL}
+                      onClick={() => trackMetaContact("whatsapp")}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="group flex w-full items-center justify-center gap-3 rounded-sm px-5 py-3.5 text-sm font-semibold tracking-wide uppercase transition-all duration-300 hover:shadow-md hover:-translate-y-0.5"
@@ -401,8 +403,8 @@ function ContactPage() {
                     <Clock className="size-4 shrink-0 text-[var(--iw-accent)]" />
                     <span>
                       {t(
-                        "Sunday – Thursday: 09:00 AM – 05:00 PM (GMT+2)",
-                        "الأحد – الخميس: 09:00 صباحاً – 05:00 مساءً",
+                        "Sunday – Thursday: 09:00 AM – 04:00 PM (GMT+2)",
+                        "الأحد – الخميس: 09:00 صباحاً – 04:00 مساءً",
                       )}
                     </span>
                   </div>
@@ -927,11 +929,19 @@ function ContactPage() {
                           )}
                         </p>
                         <div className="mt-4 flex flex-wrap gap-4 font-semibold underline underline-offset-4">
-                          <a href="mailto:info@infeworks.com" onClick={() => trackMetaContact("email")}>
+                          <a
+                            href="mailto:info@infeworks.com"
+                            onClick={() => trackMetaContact("email")}
+                          >
                             {t("Email our team", "راسل فريقنا بالبريد")}
                           </a>
-                          <a href="tel:+201006249420">{t("Call our team", "اتصل بفريقنا")}</a>
-                          <a href="https://wa.me/201006249420" onClick={() => trackMetaContact("whatsapp")} target="_blank" rel="noreferrer">
+                          <a href="tel:+201044794499">{t("Call our team", "اتصل بفريقنا")}</a>
+                          <a
+                            href="https://wa.me/201044794499"
+                            onClick={() => trackMetaContact("whatsapp")}
+                            target="_blank"
+                            rel="noreferrer"
+                          >
                             {t("Open WhatsApp", "افتح واتساب")}
                           </a>
                         </div>
