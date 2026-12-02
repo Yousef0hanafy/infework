@@ -19,8 +19,7 @@ import {
 } from "lucide-react";
 
 import BlueprintBackdrop from "@/components/infeworks/BlueprintBackdrop";
-import NetworkFlowBackdrop from "@/components/infeworks/NetworkFlowBackdrop";
-import HeroShowcase from "@/components/infeworks/HeroShowcase";
+import HeroShowcase, { HeroAmbientBackdrop } from "@/components/infeworks/HeroShowcase";
 import Reveal from "@/components/infeworks/Reveal";
 import { useSpotlight } from "@/lib/spotlight";
 import LifecycleFlow from "@/components/infeworks/LifecycleFlow";
@@ -213,7 +212,7 @@ function LocaleHome() {
       />
       {/* SECTION A — HERO */}
       <section className="iw-section-dark relative overflow-hidden">
-        <NetworkFlowBackdrop />
+        <HeroAmbientBackdrop isAr={isAr} />
         <div className="relative mx-auto grid w-full max-w-[1400px] items-center gap-x-14 gap-y-10 px-6 pt-12 pb-14 md:px-10 md:pt-20 md:pb-20 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <p className="iw-tag label-mono">

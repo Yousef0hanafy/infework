@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { ArrowRight, Mail, Menu, MessageCircle, Phone, X } from "lucide-react";
+import { ArrowRight, Mail, Menu, MessageCircle, X } from "lucide-react";
 
 import { catalogueLanguageHref } from "@/lib/catalogue-navigation";
 import { trackMetaContact } from "@/lib/meta-pixel";
@@ -16,7 +16,6 @@ const NAV = [
   { to: "/$locale/contact" as const, en: "Contact", ar: "اتصل بنا" },
 ];
 
-const PHONE_DISPLAY = "+20 104 479 4499";
 const PHONE_DIGITS = "201044794499";
 
 const arabicFont = { fontFamily: "var(--font-arabic)" } as const;
@@ -224,7 +223,7 @@ export function Header() {
               <ArrowRight className="size-4 rtl:rotate-180" aria-hidden="true" />
             </Link>
 
-            <div className="mt-6 grid grid-cols-3 gap-2">
+            <div className="mt-6 grid grid-cols-2 gap-3">
               {[
                 {
                   href: `https://wa.me/${PHONE_DIGITS}`,
@@ -232,13 +231,6 @@ export function Header() {
                   label: t("WhatsApp", "واتساب"),
                   kind: "whatsapp" as const,
                   external: true,
-                },
-                {
-                  href: `tel:+${PHONE_DIGITS}`,
-                  icon: Phone,
-                  label: t("Call", "اتصال"),
-                  kind: "phone" as const,
-                  external: false,
                 },
                 {
                   href: "mailto:info@infeworks.com",
@@ -251,9 +243,7 @@ export function Header() {
                 <a
                   key={c.kind}
                   href={c.href}
-                  onClick={() => {
-                    if (c.kind !== "phone") trackMetaContact(c.kind);
-                  }}
+                  onClick={() => trackMetaContact(c.kind)}
                   {...(c.external ? { target: "_blank", rel: "noreferrer" } : {})}
                   className="flex flex-col items-center gap-1.5 rounded-md border py-3 text-xs text-white/80 transition-colors hover:border-[var(--iw-dark-accent)] hover:text-white"
                   style={{ borderColor: "rgba(255,255,255,0.12)", ...(isAr ? arabicFont : {}) }}
@@ -267,9 +257,6 @@ export function Header() {
                 </a>
               ))}
             </div>
-            <p className="label-mono mt-4 text-center text-xs text-white/50" dir="ltr">
-              {PHONE_DISPLAY}
-            </p>
           </nav>
         ) : null}
       </header>

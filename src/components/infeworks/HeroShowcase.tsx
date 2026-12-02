@@ -1,6 +1,6 @@
 // Infeworks — homepage hero showcase: real site photography from delivered projects,
 // cross-fading with the project name and location, linking to its dossier when published.
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, MapPin } from "lucide-react";
 
@@ -53,6 +53,64 @@ const SLIDES: Slide[] = [
 
 const INTERVAL_MS = 5500;
 
+// The hero backdrop follows the showcase: a tiny shared store, so only these two
+// components re-render when the slide changes (not the whole homepage).
+let currentSlide = 0;
+const slideListeners = new Set<() => void>();
+function publishSlide(i: number) {
+  currentSlide = i;
+  slideListeners.forEach((l) => l());
+}
+function subscribeSlide(l: () => void) {
+  slideListeners.add(l);
+  return () => {
+    slideListeners.delete(l);
+  };
+}
+
+const ambientSrc = (src: string) => src.replace(/\.webp$/, "-ambient.webp");
+
+/**
+ * Hero background tinted by the project photo currently in the showcase: a tiny,
+ * pre-blurred copy of the same photo, cross-fading as the slide changes, under a
+ * dark gradient that keeps the text side legible.
+ */
+export function HeroAmbientBackdrop({ isAr }: { isAr: boolean }) {
+  const index = useSyncExternalStore(
+    subscribeSlide,
+    () => currentSlide,
+    () => 0,
+  );
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+      style={{ backgroundColor: "#070e1a" }}
+    >
+      {SLIDES.map((s, i) => (
+        <img
+          key={s.src}
+          src={ambientSrc(s.src)}
+          alt=""
+          decoding="async"
+          className="absolute inset-0 h-full w-full object-cover transition-opacity duration-[1600ms] ease-out"
+          style={{
+            opacity: i === index ? 1 : 0,
+            transform: "scale(1.2)",
+            filter: "blur(24px) saturate(2.1) contrast(1.15)",
+          }}
+        />
+      ))}
+      <div
+        className="absolute inset-0"
+        style={{
+          background: `linear-gradient(to bottom, rgba(7,14,26,0.55) 0%, rgba(7,14,26,0) 28%, rgba(7,14,26,0) 70%, rgba(7,14,26,0.9) 100%), linear-gradient(${isAr ? "to left" : "to right"}, rgba(7,14,26,0.92) 0%, rgba(7,14,26,0.7) 42%, rgba(7,14,26,0.12) 100%)`,
+        }}
+      />
+    </div>
+  );
+}
+
 export default function HeroShowcase({ locale, isAr }: { locale: string; isAr: boolean }) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -65,6 +123,9 @@ export default function HeroShowcase({ locale, isAr }: { locale: string; isAr: b
     mq.addEventListener("change", onChange);
     return () => mq.removeEventListener("change", onChange);
   }, []);
+
+  useEffect(() => publishSlide(index), [index]);
+  useEffect(() => () => publishSlide(0), []);
 
   useEffect(() => {
     if (paused || reduceMotion) return;
