@@ -179,8 +179,8 @@ const LEADERSHIP: {
     name: { en: "Eslam Tarek", ar: "إسلام طارق" },
     title: { en: "Head of Mechanical Engineering", ar: "رئيس القطاع الميكانيكي" },
     bio: {
-      en: "Oversees workshop steel prefabrication, high-pressure piping manifolds, and pump skid assembly.",
-      ar: "يتولى إدارة التصنيع الميكانيكي بالورش، وتجميع شاسيهات الطلمبات ومجمعات الأنابيب عالية الضغط.",
+      en: "Oversees workshop steel prefabrication, high-pressure piping manifolds, and pump-set installation.",
+      ar: "يتولى إدارة التصنيع الميكانيكي بالورش، ومجمعات الأنابيب عالية الضغط، وتركيب مجموعات الطلمبات.",
     },
     initials: "ET",
     image: "/images/team/islam-tarek-studio.webp",
