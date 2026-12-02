@@ -7,6 +7,7 @@ import {
   Mail,
   MapPin,
   MessageCircle,
+  Phone,
   ShieldCheck,
   Youtube,
 } from "lucide-react";
@@ -258,7 +259,20 @@ export function Footer() {
                 }}
               >
                 <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                +20 104 479 4499
+                <span dir="ltr">+20 104 479 4499</span>
+              </a>
+
+              <a
+                href="tel:+201118660042"
+                className="flex items-center gap-2.5 text-sm transition-opacity hover:opacity-70"
+                style={{ color: "var(--iw-dark-text)" }}
+              >
+                <Phone
+                  className="h-4 w-4 shrink-0"
+                  style={{ color: "var(--iw-dark-accent)" }}
+                  aria-hidden="true"
+                />
+                <span dir="ltr">+20 111 866 0042</span>
               </a>
 
               <a

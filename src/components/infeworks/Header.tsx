@@ -1,9 +1,8 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { ArrowRight, Mail, Menu, MessageCircle, X } from "lucide-react";
+import { ArrowRight, Menu, X } from "lucide-react";
 
 import { catalogueLanguageHref } from "@/lib/catalogue-navigation";
-import { trackMetaContact } from "@/lib/meta-pixel";
 
 import Logo from "@/components/infeworks/Logo";
 
@@ -15,8 +14,6 @@ const NAV = [
   { to: "/$locale/about" as const, en: "About", ar: "من نحن" },
   { to: "/$locale/contact" as const, en: "Contact", ar: "اتصل بنا" },
 ];
-
-const PHONE_DIGITS = "201044794499";
 
 const arabicFont = { fontFamily: "var(--font-arabic)" } as const;
 
@@ -222,41 +219,6 @@ export function Header() {
               {t("Technical Enquiry", "استفسار فني")}
               <ArrowRight className="size-4 rtl:rotate-180" aria-hidden="true" />
             </Link>
-
-            <div className="mt-6 grid grid-cols-2 gap-3">
-              {[
-                {
-                  href: `https://wa.me/${PHONE_DIGITS}`,
-                  icon: MessageCircle,
-                  label: t("WhatsApp", "واتساب"),
-                  kind: "whatsapp" as const,
-                  external: true,
-                },
-                {
-                  href: "mailto:info@infeworks.com",
-                  icon: Mail,
-                  label: t("Email", "إيميل"),
-                  kind: "email" as const,
-                  external: false,
-                },
-              ].map((c) => (
-                <a
-                  key={c.kind}
-                  href={c.href}
-                  onClick={() => trackMetaContact(c.kind)}
-                  {...(c.external ? { target: "_blank", rel: "noreferrer" } : {})}
-                  className="flex flex-col items-center gap-1.5 rounded-md border py-3 text-xs text-white/80 transition-colors hover:border-[var(--iw-dark-accent)] hover:text-white"
-                  style={{ borderColor: "rgba(255,255,255,0.12)", ...(isAr ? arabicFont : {}) }}
-                >
-                  <c.icon
-                    className="size-5"
-                    style={{ color: "var(--iw-dark-accent)" }}
-                    aria-hidden="true"
-                  />
-                  {c.label}
-                </a>
-              ))}
-            </div>
           </nav>
         ) : null}
       </header>
