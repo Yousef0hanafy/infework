@@ -3,6 +3,7 @@ import { safeJsonLd } from "@/lib/safe-json-ld";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ShieldCheck,
+  Building2,
   CheckCircle2,
   Cpu,
   Layers,
@@ -80,30 +81,30 @@ const VERTICAL_CAPABILITIES = [
   },
   {
     icon: Wrench,
-    en: "Equipment Procurement & Skid Fabrication",
-    ar: "التوريد وتصنيع الوحدات المجمعة",
+    en: "Equipment Procurement & Installation",
+    ar: "توريد وتركيب المعدات",
     scopeEn:
-      "In-house pipe prefabrication, modular skid assembly, pressure vessel fabrication, and tier-1 membrane sourcing.",
+      "Certified pumps, membranes, filtration and dosing units sourced from approved OEMs, then installed, piped and tested by our own crews.",
     scopeAr:
-      "تصنيع خطوط المواسير داخلياً، تجميع الوحدات المدمجة على شاسيهات، وتوريد المكونات والأغشية المعتمدة عالمياً.",
+      "توريد المضخات والأغشية ووحدات الترشيح والحقن من موردين معتمدين، وتركيبها وتوصيل مواسيرها واختبارها بأطقمنا.",
   },
   {
-    icon: Cpu,
-    en: "Process Skids & Plant Integration",
-    ar: "تجهيز المحطات وتكامل المعدات",
+    icon: Building2,
+    en: "Civil Works & Reservoirs",
+    ar: "الأعمال المدنية والخزانات",
     scopeEn:
-      "Large pump sets, ATEX-rated power, motor control centres (MCC), variable frequency drives (VFD), and surge protection vessels.",
+      "Reinforced-concrete reservoirs, valve chambers, lift-station caissons, pump halls and slabs, with sulphate-resisting concrete and full waterproofing.",
     scopeAr:
-      "مجموعات الضخ الكبرى، منظومات القوى المقاومة للانفجار، مراكز التحكم بالمحركات (MCC)، ومحابس وخزانات الحماية من الصدمات.",
+      "خزانات من الخرسانة المسلحة، وغرف محابس، وبيارات رفع، ومباني طلمبات وقواعد، بخرسانة مقاومة للكبريتات وعزل كامل.",
   },
   {
     icon: Activity,
-    en: "SCADA & Telemetry Automation",
-    ar: "أنظمة التحكم والسكادا والمراقبة",
+    en: "Pipelines & Utility Networks",
+    ar: "خطوط المواسير وشبكات المرافق",
     scopeEn:
-      "Industrial PLC programming, telemetry data loggers, remote station monitoring, and automated fault interlocks.",
+      "HDPE, UPVC and ductile-iron transmission mains, gravity sewers and force mains, valve chambers, and witnessed hydrostatic testing.",
     scopeAr:
-      "برمجة أجهزة التحكم المنطقي (PLC)، أجهزة تسجيل وتلمتري عن بُعد، وشاشات المراقبة والتحكم الآلي.",
+      "خطوط نقل من HDPE وUPVC والزهر المرن، وشبكات صرف بالانحدار وخطوط طرد، وغرف محابس، واختبارات ضغط بحضور الاستشاري.",
   },
   {
     icon: ShieldCheck,
@@ -596,8 +597,8 @@ function AboutPage() {
             </div>
             <p className="body-reading max-w-3xl text-lg leading-relaxed text-[var(--iw-text-primary)]">
               {t(
-                "Infeworks designs, supplies, fabricates, installs, tests, and operates water and wastewater infrastructure for state, industrial, and agricultural clients in Egypt. Every package is delivered under a single accountable contract — covering process hydraulic design, in-house mechanical prefabrication, electromechanical installations, SCADA automation, statutory testing, and long-term operations & maintenance.",
-                "تقوم إنفيوركس بتصميم وتوريد وتصنيع وتنفيذ واختبار وتشغيل منشآت المياه والصرف الصحي لعملاء القطاع الحكومي والسيادي والصناعي والزراعي في مصر. تُنفَّذ الأعمال تحت عقد واحد مسؤول يغطي التصميم الهيدروليكي، والتصنيع الميكانيكي الداخلي، وتكامل معدات المحطات، وأنظمة التحكم والسكادا، والتشغيل التجريبي ثم التشغيل والصيانة طويلة الأجل.",
+                "Infeworks designs, supplies, installs, tests, and operates water and wastewater infrastructure for state, industrial, and agricultural clients in Egypt. Every package is delivered under a single accountable contract — covering process hydraulic design, civil works, equipment installation, statutory testing, and long-term operations & maintenance.",
+                "تقوم إنفيوركس بتصميم وتوريد وتنفيذ واختبار وتشغيل منشآت المياه والصرف الصحي لعملاء القطاع الحكومي والسيادي والصناعي والزراعي في مصر. تُنفَّذ الأعمال تحت عقد واحد مسؤول يغطي التصميم الهيدروليكي، والأعمال المدنية، وتركيب المعدات، والاختبارات الرسمية، ثم التشغيل والصيانة طويلة الأجل.",
               )}
             </p>
           </div>
@@ -872,8 +873,8 @@ function AboutPage() {
                 style={{ color: "var(--iw-dark-text-muted)" }}
               >
                 {t(
-                  "Single-contract accountability across process design, equipment procurement, workshop fabrication, plant integration, SCADA telemetry, and long-term O&M. One partner holds every milestone — from hydraulic calculation sheets to final handover certificate.",
-                  "مسؤولية موحدة بعقد واحد تغطي التصميم العملياتي، وتوريد المعدات، والتصنيع بالورش الداخلية، وتكامل معدات المحطات، وأنظمة التحكم والسكادا، والتشغيل والصيانة طويلة الأجل. شريك واحد يتحمل كل مرحلة — من الحسابات الهيدروليكية حتى محضر الاستلام النهائي.",
+                  "Single-contract accountability across process design, equipment procurement, civil works, equipment installation, testing, and long-term O&M. One partner holds every milestone — from hydraulic calculation sheets to final handover certificate.",
+                  "مسؤولية موحدة بعقد واحد تغطي التصميم العملياتي، وتوريد المعدات، والأعمال المدنية، وتركيب المعدات، والاختبارات، والتشغيل والصيانة طويلة الأجل. شريك واحد يتحمل كل مرحلة — من الحسابات الهيدروليكية حتى محضر الاستلام النهائي.",
                 )}
               </p>
               <div
@@ -886,8 +887,8 @@ function AboutPage() {
                 }}
               >
                 {t(
-                  "Unlike fragmented multi-contractor delivery, Infeworks eliminates the interface risk. Process, mechanical, electrical, and control disciplines are engineered and built by the same accountable team, ensuring performance guarantees are enforceable and plant commissioning is predictable.",
-                  "على عكس التنفيذ المقسَّم بين عدة مقاولين، تلغي إنفيوركس مخاطر تعارض الواجهات. يتم تصميم وتنفيذ الأعمال العملياتية والميكانيكية والكهربائية وأنظمة التحكم من قِبل نفس الفريق المسؤول، مما يجعل ضمانات الأداء ملزمة ومؤكدة والتشغيل التجريبي دقيقاً وموثوقاً.",
+                  "Unlike fragmented multi-contractor delivery, Infeworks eliminates the interface risk. Process design, civil works, and equipment installation are managed by the same accountable team, ensuring performance guarantees are enforceable and plant commissioning is predictable.",
+                  "على عكس التنفيذ المقسَّم بين عدة مقاولين، تلغي إنفيوركس مخاطر تعارض الواجهات. يدير نفس الفريق المسؤول التصميم العملياتي والأعمال المدنية وتركيب المعدات، مما يجعل ضمانات الأداء ملزمة ومؤكدة والتشغيل التجريبي دقيقاً وموثوقاً.",
                 )}
               </div>
             </div>

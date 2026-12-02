@@ -880,8 +880,8 @@ function LocaleHome() {
               style={{ color: "var(--iw-text-secondary)" }}
             >
               {t(
-                "Direct partnerships with world-class international manufacturers for high-pressure pumps, RO membranes, valves, electrical panels, and SCADA automation.",
-                "شراكات مباشرة مع كبرى المصانع العالمية المعتمدة لمضخات الضغط العالي، أغشية التناضح العكسي، المحابس، اللوحات الكهربائية، وأنظمة التحكم والسكادا.",
+                "Direct partnerships with world-class international manufacturers for high-pressure pumps, RO membranes, valves, electrical panels, and instrumentation.",
+                "شراكات مباشرة مع كبرى المصانع العالمية المعتمدة لمضخات الضغط العالي، أغشية التناضح العكسي، المحابس، اللوحات الكهربائية، وأجهزة القياس.",
               )}
             </p>
           </Reveal>

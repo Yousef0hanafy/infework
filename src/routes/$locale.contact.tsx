@@ -131,8 +131,8 @@ const SUPPLIER_CATEGORIES = [
   },
   {
     value: "automation",
-    en: "SCADA, PLC & Instrumentation",
-    ar: "أنظمة سكادا وأجهزة القياس والتحكم",
+    en: "Instrumentation & Control Panels",
+    ar: "أجهزة القياس ولوحات التحكم",
   },
   {
     value: "chemicals",

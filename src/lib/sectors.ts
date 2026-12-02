@@ -180,10 +180,10 @@ export const SECTORS: Sector[] = [
         },
       },
       {
-        category: { en: "SCADA & Controls", ar: "التحكم والسكادا" },
+        category: { en: "Controls & Instrumentation", ar: "التحكم وأجهزة القياس" },
         items: {
-          en: "PLC panels, MCC, instrumentation (pH, EC, turbidity, flow), HMI trending and alarms",
-          ar: "لوحات PLC ولوحات MCC وأجهزة القياس (pH، الموصلية، العكارة، التدفق) وشاشات المتابعة والإنذارات",
+          en: "Control panels and MCC, instrumentation (pH, EC, turbidity, flow), and alarms",
+          ar: "لوحات التحكم ولوحات MCC وأجهزة القياس (pH، الموصلية، العكارة، التدفق) والإنذارات",
         },
       },
       {
@@ -308,7 +308,7 @@ export const SECTORS: Sector[] = [
         },
       },
       {
-        category: { en: "SCADA & Controls", ar: "التحكم والسكادا" },
+        category: { en: "Controls & Instrumentation", ar: "التحكم وأجهزة القياس" },
         items: {
           en: "DO / pH / level instrumentation, blower VFD control, alarm and trend logging",
           ar: "قياس الأكسجين المذاب والحموضة والمناسيب، والتحكم في النافخات، وتسجيل الإنذارات",

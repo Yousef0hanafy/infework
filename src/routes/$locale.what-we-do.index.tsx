@@ -751,14 +751,14 @@ function CapabilityIndex() {
               className="border p-8"
               style={{ borderColor: "var(--iw-border)", backgroundColor: "var(--iw-surface)" }}
             >
-              <Cpu className="h-8 w-8 mb-4" style={{ color: "var(--iw-accent)" }} />
+              <FileCheck2 className="h-8 w-8 mb-4" style={{ color: "var(--iw-accent)" }} />
               <h3 className="display-md text-lg text-[var(--iw-text-primary)]">
-                {t("Factory Acceptance Tests (FAT)", "اختبارات القبول بالمصنع للوحات التحكم")}
+                {t("Accredited Laboratory Validation", "التحقق المعملي المعتمد")}
               </h3>
               <p className="body-reading mt-2 text-sm text-[var(--iw-text-secondary)] leading-relaxed">
                 {t(
-                  "Every MCC and PLC automation panel is assembled in-house with full point-to-point wiring checks, thermographic inspection, and interlock simulations.",
-                  "يتم تجميع لوحات MCC وPLC داخلياً مع إجراء فحص كامل للأسلاك، واختبارات حرارية، ومحاكاة دقيقة لبرمجيات التعاشق والحماية قبل التوريد للموقع.",
+                  "Raw water, permeate, and treated effluent are tested by accredited laboratories before committee handover, with results filed in the As-Built dossier.",
+                  "يتم تحليل المياه الخام ومياه المنتج والصرف المعالج في معامل معتمدة قبل الاستلام بواسطة اللجان، وتُحفظ النتائج ضمن ملف As-Built.",
                 )}
               </p>
             </div>

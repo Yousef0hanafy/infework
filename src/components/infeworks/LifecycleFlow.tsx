@@ -64,8 +64,8 @@ const STAGES: Stage[] = [
     icon: Hammer,
     name: { en: "Supply & In-House Construction", ar: "التوريد والتنفيذ الذاتي" },
     summary: {
-      en: "Fabrication, civil works, and process skid and equipment installation carried out by our own crews under one contract.",
-      ar: "التصنيع والأعمال المدنية وتركيب الوحدات والمعدات بأطقم العمل التابعة لنا تحت عقد واحد.",
+      en: "Civil works, piping, and equipment installation carried out by our own crews under one contract.",
+      ar: "الأعمال المدنية والمواسير وتركيب المعدات بأطقم العمل التابعة لنا تحت عقد واحد.",
     },
     deliverables: [
       { en: "Skid and manifold fabrication", ar: "تصنيع الوحدات المجمعة والمجمعات" },

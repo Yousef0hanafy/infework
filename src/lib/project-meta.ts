@@ -448,8 +448,8 @@ export const PROJECT_META: Record<string, ProjectMeta> = {
     },
     consultant: { en: "Al-Amar Group", ar: "مجموعة العمار" },
     scope: {
-      en: "Station Civil Works · Heavy Pump Sets · Trash Screens · SCADA Integration",
-      ar: "أعمال مدنية للمحطات · طلمبات خدمة شاقة · مصافي شوائب · تحكم سكادا",
+      en: "Station Civil Works · Heavy Pump Sets · Trash Screens · Control Panels",
+      ar: "أعمال مدنية للمحطات · طلمبات خدمة شاقة · مصافي شوائب · لوحات التحكم",
     },
     year: "2022",
     region: { en: "Toshka, Aswan", ar: "توشكى، أسوان" },
@@ -711,7 +711,7 @@ export const PROJECT_META: Record<string, ProjectMeta> = {
       ar: "إدارة المشروعات الهندسية للتطوير الحضري",
     },
     scope: {
-      en: "Deep Wet Well · Non-Clog Submersibles · Valve Chambers · Ultrasonic Telemetry",
+      en: "Deep Wet Well · Non-Clog Submersibles · Valve Chambers · Ultrasonic Level Control",
       ar: "بيارة عميقة · طلمبات غاطسة · غرف محابس · تحكم بالموجات فوق الصوتية",
     },
     year: "2024",
