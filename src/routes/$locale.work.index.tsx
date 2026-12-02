@@ -134,7 +134,6 @@ function WorkIndex() {
     const order = [
       "water-treatment",
       "wastewater",
-      "pumping-wells",
       "infrastructure-networks",
       "civil-buildings",
       "industrial-mep",

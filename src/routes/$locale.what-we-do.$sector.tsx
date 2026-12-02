@@ -3,7 +3,7 @@ import { responsiveImage, catalogueImageSizes } from "@/lib/responsive-image";
 import { getProjectTitle } from "@/lib/project-title";
 import CatalogueSnapshotNotice from "@/components/infeworks/CatalogueSnapshotNotice";
 import { safeJsonLd } from "@/lib/safe-json-ld";
-import { Link, createFileRoute, notFound } from "@tanstack/react-router";
+import { Link, createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import {
   ArrowLeft,
   ArrowRight,
@@ -19,7 +19,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-import { getSector } from "@/lib/sectors";
+import { getSector, RETIRED_SECTORS } from "@/lib/sectors";
 import { getProjectMeta } from "@/lib/project-meta";
 import { getPublicProjects } from "@/lib/public.functions";
 import ProjectSchematic from "@/components/infeworks/ProjectSchematic";
@@ -27,6 +27,14 @@ import { PROJECT_SCHEMAS } from "@/lib/project-schemas";
 
 export const Route = createFileRoute("/$locale/what-we-do/$sector")({
   loader: async ({ params }) => {
+    const retiredTarget = RETIRED_SECTORS[params.sector];
+    if (retiredTarget) {
+      throw redirect({
+        to: "/$locale/what-we-do/$sector",
+        params: { locale: params.locale, sector: retiredTarget },
+        statusCode: 301,
+      });
+    }
     const sector = getSector(params.sector);
     if (!sector) throw notFound();
     const published = await getPublicProjects({ data: { locale: params.locale } });
@@ -95,13 +103,11 @@ function SectorPage() {
       ? "sadat-city-ro"
       : slug === "wastewater"
         ? "shubra-shahab-industrial-wastewater"
-        : slug === "pumping-wells"
-          ? "toshka-pumping-stations"
-          : slug === "infrastructure-networks"
-            ? "arish-water-supply"
-            : slug === "industrial-mep"
-              ? "ameriya-cold-storage"
-              : undefined);
+        : slug === "infrastructure-networks"
+          ? "arish-water-supply"
+          : slug === "industrial-mep"
+            ? "ameriya-cold-storage"
+            : undefined);
   const sectorSchematicSteps = representativeSlug ? PROJECT_SCHEMAS[representativeSlug] : undefined;
 
   const SectorIcon = ICONS[sector.icon] ?? Droplets;

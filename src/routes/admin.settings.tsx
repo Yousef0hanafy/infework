@@ -80,7 +80,6 @@ const GROUPS: Group[] = [
     fields: [
       { key: "capability_label_water_treatment", label: "Water Treatment label" },
       { key: "capability_label_wastewater", label: "Wastewater & Effluent label" },
-      { key: "capability_label_pumping_wells", label: "Pumping & Deep Wells label" },
       { key: "capability_label_infrastructure_networks", label: "Infrastructure Networks label" },
       { key: "capability_label_civil_buildings", label: "Civil & Institutional Buildings label" },
       { key: "capability_label_industrial_mep", label: "Industrial & Electromechanical label" },

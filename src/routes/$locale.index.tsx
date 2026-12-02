@@ -10,6 +10,7 @@ import {
   Download,
   Building2,
   Droplets,
+  Factory,
   Gauge,
   Recycle,
   ShieldCheck,
@@ -100,10 +101,6 @@ const SECTOR_BENCHMARKS: Record<string, { en: string; ar: string }> = {
     en: "Food City Industrial Wastewater",
     ar: "محطة معالجة الصرف بالمدينة الغذائية",
   },
-  "pumping-wells": {
-    en: "Toshka & East Owinat Stations (22 + 22)",
-    ar: "محطات توشكى وشرق العوينات (22 + 22)",
-  },
   "infrastructure-networks": {
     en: "Arish Airport Regional Trunk Lines",
     ar: "خطوط نقل مياه مطار العريش الإقليمية",
@@ -120,8 +117,8 @@ const SECTOR_BENCHMARKS: Record<string, { en: string; ar: string }> = {
 
 const PROJECT_SECTORS: Record<string, { en: string; ar: string }> = {
   "sadat-city-ro": { en: "Water & Desalination", ar: "المياه والتحلية" },
-  "multi-site-desalination-purification": { en: "Pumping & Deep Wells", ar: "محطات الرفع والآبار" },
-  "toshka-pumping-stations": { en: "Wastewater Treatment", ar: "معالجة مياه الصرف" },
+  "multi-site-desalination-purification": { en: "Water & Desalination", ar: "المياه والتحلية" },
+  "toshka-pumping-stations": { en: "Water & Wastewater", ar: "المياه والصرف الصحي" },
   "shubra-shahab-industrial-wastewater": { en: "Industrial & MEP", ar: "الصناعة والكهروميكانيك" },
   "food-city-treatment": { en: "Wastewater Treatment", ar: "معالجة مياه الصرف" },
   "arish-water-supply": { en: "Infrastructure Networks", ar: "شبكات المرافق والبنية التحتية" },
@@ -163,11 +160,11 @@ const TELEMETRY = [
     subAr: "محطات معالجة وتحلية وشبكات ري زراعي واستصلاح أراضي",
   },
   {
-    icon: Zap,
-    en: "Electromechanical",
-    ar: "كهروميكانيكا",
-    subEn: "Large-scale pumping hubs & automation systems",
-    subAr: "محطات رفع كبرى وأنظمة تحكم آلي متكاملة",
+    icon: Factory,
+    en: "Industrial Effluent Treatment",
+    ar: "معالجة الصرف الصناعي",
+    subEn: "DAF, biological & reuse plants for food and dairy industries",
+    subAr: "وحدات DAF ومعالجة بيولوجية وإعادة استخدام لصناعات الأغذية والألبان",
   },
 ];
 

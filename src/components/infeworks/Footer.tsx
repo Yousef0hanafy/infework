@@ -43,7 +43,6 @@ function FacebookIcon({
 const SECTORS = [
   { slug: "water-treatment", en: "Water Treatment", ar: "معالجة المياه والتحلية" },
   { slug: "wastewater", en: "Wastewater & Effluent", ar: "الصرف الصحي والصناعي" },
-  { slug: "pumping-wells", en: "Pumping & Deep Wells", ar: "محطات الرفع والآبار العميقة" },
   {
     slug: "infrastructure-networks",
     en: "Infrastructure Networks",

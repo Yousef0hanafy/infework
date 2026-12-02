@@ -143,7 +143,7 @@ const SEEDS: FlagshipSeed[] = [
       outcome:
         "تنفيذ متكامل يشمل التصميم والتصنيع بالورش والتعبئة الصحراوية والتركيب والتشغيل التجريبي لعدد 22 محطة تنقية مياه شرب و22 محطة معالجة صرف صحي بيولوجية — منها محطة MBBR مخصصة لمجمع التبريد — مع التحقق المعملي من جودة المياه ومستندات As-Built واستلام اللجان.",
     },
-    capability_slugs: ["wastewater", "infrastructure-networks"],
+    capability_slugs: ["water-treatment", "wastewater"],
     location: {
       lat: 22.6833,
       lng: 31.7167,
@@ -338,7 +338,7 @@ const SEEDS: FlagshipSeed[] = [
         "أعمال تنمية بسيناء تتطلب خطوط تغذية رئيسية وخزانات وقدرة ضخ تحت إشراف الهيئة الهندسية.",
       outcome: "خطوط تغذية وخزانات تكديس ومحطات ضخ تم تنفيذها وتسليمها كحزمة واحدة بمسؤولية كاملة.",
     },
-    capability_slugs: ["infrastructure-networks", "pumping-wells"],
+    capability_slugs: ["infrastructure-networks"],
     location: { lat: 31.1313, lng: 33.8031, en: "Arish, North Sinai", ar: "العريش، شمال سيناء" },
   },
   {
@@ -393,7 +393,7 @@ const SEEDS: FlagshipSeed[] = [
         "مجمع تخزين مبرد يحتاج تبريد عمليات وشبكة توزيع قادرة على ثبات درجات الحرارة تحت تحميل مستمر.",
       outcome: "دوائر تبريد العمليات وشبكة التوزيع والأعمال الكهروميكانيكية تم تشغيلها وتسليمها.",
     },
-    capability_slugs: ["industrial-mep", "pumping-wells"],
+    capability_slugs: ["industrial-mep"],
     location: { lat: 31.0, lng: 29.8, en: "Ameriya, Alexandria", ar: "العامرية، الإسكندرية" },
   },
   {
@@ -456,7 +456,7 @@ const SEEDS: FlagshipSeed[] = [
       outcome:
         "تنفيذ 10,400 متر طولي من خط طرد الصرف الصحي المضغوط — من رفع المسار وسند جوانب الحفر والفرشة الرملية وكتل الارتكاز إلى غرف الهواء والغسيل واختبار الضغط الهيدروليكي بحضور الاستشاري — إلى جانب بيارة رفع دائرية عميقة من الخرسانة المسلحة نُفذت تحت نزح مياه منضبط بخرسانة مقاومة للكبريتات وعزل بيتوميني خارجي على الساخن وتبطين داخلي مقاوم للأحماض.",
     },
-    capability_slugs: ["pumping-wells", "industrial-mep"],
+    capability_slugs: ["infrastructure-networks"],
     location: {
       lat: 26.5569,
       lng: 31.6948,

@@ -3,7 +3,6 @@
 export type SectorSlug =
   | "water-treatment"
   | "wastewater"
-  | "pumping-wells"
   | "infrastructure-networks"
   | "civil-buildings"
   | "industrial-mep";
@@ -34,6 +33,26 @@ export type Sector = {
   process: ProcessStage[];
   equipment: EquipmentRow[];
 };
+
+/** Sectors removed from the public site, mapped to where their content now lives. */
+export const RETIRED_SECTORS: Record<string, SectorSlug> = {
+  "pumping-wells": "infrastructure-networks",
+};
+
+/** Where projects formerly filed under a retired sector are now listed. */
+export const RETIRED_SECTOR_PROJECTS: Record<string, SectorSlug[]> = {
+  "toshka-pumping-stations": ["water-treatment", "wastewater"],
+};
+
+/** Moves projects off retired sectors so they never point at a removed page. */
+export function remapRetiredSectors(slug: string, capabilitySlugs: string[]): string[] {
+  if (!capabilitySlugs.some((c) => c in RETIRED_SECTORS)) return capabilitySlugs;
+  const kept = capabilitySlugs.filter((c) => !(c in RETIRED_SECTORS));
+  const moved =
+    RETIRED_SECTOR_PROJECTS[slug] ??
+    capabilitySlugs.filter((c) => c in RETIRED_SECTORS).map((c) => RETIRED_SECTORS[c]!);
+  return [...new Set([...kept, ...moved])];
+}
 
 export const SECTORS: Sector[] = [
   {
@@ -299,134 +318,6 @@ export const SECTORS: Sector[] = [
         items: {
           en: "Biology tuning, chemical supply, sludge disposal logistics, compliance reporting",
           ar: "ضبط الأحياء وتوريد الكيماويات ولوجستيات التخلص من الحمأة وتقارير الامتثال",
-        },
-      },
-    ],
-  },
-  {
-    slug: "pumping-wells",
-    en: "Pumping & Deep Wells",
-    ar: "محطات الرفع والآبار العميقة",
-    defEn:
-      "Pump stations, boosters, and hydraulic systems sized to the real duty point — not to the nameplate.",
-    defAr:
-      "محطات الضخ ومعززات الضغط والأنظمة الهيدروليكية مصممة على نقطة التشغيل الفعلية لا على البيانات النظرية.",
-    icon: "gauge",
-    metric: { en: "Lift stations & deep wells", ar: "محطات رفع وآبار عميقة" },
-    intro: {
-      en: "A pump station lives or dies on its hydraulics. We model the system curve, size for the operating envelope rather than the peak on paper, and engineer against surge, cavitation, and dry-run. Civil chambers, manifolds, valve trains, VFD panels, and remote monitoring are delivered as one package, with witnessed performance testing before handover.",
-      ar: "نجاح محطة الضخ يتحدد بهيدروليكيتها. نمذجنا لمنحنى النظام ونحدد المقاسات وفق نطاق التشغيل الفعلي لا القيمة القصوى الورقية، ونحصّن التصميم ضد الصدمات والتكهف والتشغيل الجاف. تُسلَّم الغرف المدنية والمجمعات ومجموعات المحابس ولوحات محولات الترددات والمراقبة عن بعد كحزمة واحدة، مع اختبارات أداء موثقة قبل التسليم.",
-    },
-    process: [
-      {
-        key: "hydraulics",
-        name: { en: "Hydraulic Study", ar: "الدراسة الهيدروليكية" },
-        detail: {
-          en: "System curve, head loss, and duty point definition across the full operating range.",
-          ar: "منحنى النظام وفواقد الضغط وتحديد نقطة التشغيل على كامل نطاق العمل.",
-        },
-        steps: [
-          { en: "Topographic survey and static head", ar: "الرفع المساحي والضغط الاستاتيكي" },
-          { en: "Friction and fitting loss calculation", ar: "حساب فواقد الاحتكاك والمركبات" },
-          { en: "Surge and water-hammer analysis", ar: "تحليل الصدمات والمطرقة المائية" },
-        ],
-      },
-      {
-        key: "selection",
-        name: { en: "Equipment Selection", ar: "اختيار المعدات" },
-        detail: {
-          en: "Pump, motor, and drive selection with efficiency and NPSH margin held explicitly.",
-          ar: "اختيار المضخة والمحرك والقيادة مع هوامش صريحة للكفاءة والضغط الشفطي المتاح.",
-        },
-        steps: [
-          { en: "Pump curve matching and staging", ar: "مطابقة منحنى المضخة وترتيب المراحل" },
-          { en: "NPSH margin and cavitation check", ar: "هامش الشفط وفحص التكهف" },
-          {
-            en: "Motor, VFD, and standby duty split",
-            ar: "المحرك ومحول الترددات وتوزيع الاحتياطي",
-          },
-        ],
-      },
-      {
-        key: "build",
-        name: { en: "Station Construction", ar: "إنشاء المحطة" },
-        detail: {
-          en: "Civil chamber, mechanical manifold, and valve train fabricated and installed in-house.",
-          ar: "الغرفة المدنية والمجمع الميكانيكي ومجموعة المحابس بالتصنيع والتركيب الذاتي.",
-        },
-        steps: [
-          {
-            en: "Wet well / dry chamber civil works",
-            ar: "الأعمال المدنية للبئر الرطب والغرفة الجافة",
-          },
-          { en: "Manifold fabrication and alignment", ar: "تصنيع المجمعات وضبط الاستقامة" },
-          { en: "Valves, NRVs, and pressure protection", ar: "المحابس ومنع الرجوع وحماية الضغط" },
-        ],
-      },
-      {
-        key: "testing",
-        name: { en: "Testing & Commissioning", ar: "الاختبار والتشغيل التجريبي" },
-        detail: {
-          en: "Pressure testing, witnessed performance runs, and vibration baselines.",
-          ar: "اختبارات الضغط وتجارب الأداء الموثقة وقياسات الاهتزاز المرجعية.",
-        },
-        steps: [
-          { en: "Hydrostatic pressure test of lines", ar: "اختبار الضغط الهيدروستاتيكي للخطوط" },
-          {
-            en: "Flow / head verification against curve",
-            ar: "التحقق من التدفق والضغط مقابل المنحنى",
-          },
-          { en: "Vibration and temperature baseline", ar: "قياس مرجعي للاهتزاز والحرارة" },
-        ],
-      },
-      {
-        key: "om",
-        name: { en: "Operation & Monitoring", ar: "التشغيل والمراقبة" },
-        detail: {
-          en: "Remote monitoring, spare strategy, and preventive maintenance intervals.",
-          ar: "مراقبة عن بعد واستراتيجية قطع غيار وفترات صيانة وقائية.",
-        },
-        steps: [
-          { en: "Telemetry and alarm escalation", ar: "القياس عن بعد وتصعيد الإنذارات" },
-          { en: "Critical spares held on site", ar: "قطع الغيار الحرجة متاحة بالموقع" },
-          { en: "Bearing and seal replacement plan", ar: "خطة استبدال الكراسي والحلقات المانعة" },
-        ],
-      },
-    ],
-    equipment: [
-      {
-        category: { en: "Intake", ar: "المأخذ" },
-        items: {
-          en: "Wet wells, suction manifolds, foot valves, strainers, level instrumentation",
-          ar: "الآبار الرطبة ومجمعات السحب ومحابس القدم والمصافي وأجهزة قياس المنسوب",
-        },
-      },
-      {
-        category: { en: "Treatment Train", ar: "خط المعالجة" },
-        items: {
-          en: "Inline filtration, air release, sediment separation upstream of pumps",
-          ar: "الترشيح الخطي وتصريف الهواء وفصل الرواسب قبل المضخات",
-        },
-      },
-      {
-        category: { en: "Pumping Skids", ar: "وحدات الضخ" },
-        items: {
-          en: "Horizontal / vertical multistage pumps, submersibles, boosters, surge vessels",
-          ar: "مضخات أفقية ورأسية متعددة المراحل وغاطسة ومعززة وأوعية الصدمات",
-        },
-      },
-      {
-        category: { en: "SCADA & Controls", ar: "التحكم والسكادا" },
-        items: {
-          en: "VFD panels, soft starters, dry-run protection, pressure transmitters, telemetry",
-          ar: "لوحات محولات الترددات وبادئات ناعمة وحماية التشغيل الجاف وناقلات الضغط والقياس عن بعد",
-        },
-      },
-      {
-        category: { en: "O&M", ar: "التشغيل والصيانة" },
-        items: {
-          en: "Vibration monitoring, alignment checks, seal and bearing programme, standby rotation",
-          ar: "مراقبة الاهتزاز وفحص الاستقامة وبرنامج الحلقات والكراسي وتبديل الاحتياطي",
         },
       },
     ],
