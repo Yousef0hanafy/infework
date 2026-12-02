@@ -421,8 +421,8 @@
     "sisi-city-wastewater": ["infrastructure-networks"],
     "qabs-min-nour-mosque": ["civil-buildings"],
     "rafah-bedouin-housing": ["civil-buildings"],
-    "qibili-qarun-goat-farm-utilities": ["industrial-mep"],
-    "ameriya-cold-storage": ["industrial-mep"]
+    "qibili-qarun-goat-farm-utilities": ["civil-buildings"],
+    "ameriya-cold-storage": ["civil-buildings"]
   },
   "locations": {
     "shubra-shahab-industrial-wastewater": {

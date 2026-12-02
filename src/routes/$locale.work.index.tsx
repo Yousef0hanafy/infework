@@ -131,13 +131,7 @@ function WorkIndex() {
   const projects = published;
 
   const filters = useMemo(() => {
-    const order = [
-      "water-treatment",
-      "wastewater",
-      "infrastructure-networks",
-      "civil-buildings",
-      "industrial-mep",
-    ];
+    const order = ["water-treatment", "wastewater", "infrastructure-networks", "civil-buildings"];
 
     const sortedCaps = [...capabilities].sort((a, b) => {
       const idxA = order.indexOf(a.slug);
@@ -230,8 +224,8 @@ function WorkIndex() {
             style={{ color: "var(--iw-dark-text-muted)" }}
           >
             {t(
-              "An authoritative record of 50+ delivered projects across water treatment, utility networks, heavy electromechanical facilities, and civil infrastructure throughout Egypt.",
-              "سجل موثق يضم أكثر من 50 مشروعاً منجزاً في معالجة المياه، شبكات المرافق، المحطات الكهروميكانيكية الكبرى، والأعمال المدنية في مختلف محافظات مصر.",
+              "An authoritative record of 50+ delivered projects across water treatment, wastewater treatment, utility networks, and turnkey civil works throughout Egypt.",
+              "سجل موثق يضم أكثر من 50 مشروعاً منجزاً في معالجة المياه، معالجة الصرف، شبكات المرافق، والأعمال المدنية المتكاملة في مختلف محافظات مصر.",
             )}
           </p>
 

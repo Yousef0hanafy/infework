@@ -208,8 +208,8 @@ export const CLIENTS: Client[] = [
     category: "contractors",
     categoryLabel: { en: "Industrial Group", ar: "مجموعة صناعية" },
     projectHighlight: {
-      en: "Industrial & Electromechanical Packages",
-      ar: "حزم الأعمال الكهروميكانيكية والمنشآت",
+      en: "Industrial Plant & Utility Packages",
+      ar: "حزم أعمال المحطات والمرافق الصناعية",
     },
   },
   {

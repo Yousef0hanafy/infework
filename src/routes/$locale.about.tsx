@@ -89,8 +89,8 @@ const VERTICAL_CAPABILITIES = [
   },
   {
     icon: Cpu,
-    en: "Heavy Electromechanical Installations",
-    ar: "الأعمال الكهروميكانيكية التخصصية",
+    en: "Process Skids & Plant Integration",
+    ar: "تجهيز المحطات وتكامل المعدات",
     scopeEn:
       "Large pump sets, ATEX-rated power, motor control centres (MCC), variable frequency drives (VFD), and surge protection vessels.",
     scopeAr:
@@ -183,7 +183,7 @@ const LEADERSHIP: {
     name: { en: "Eslam Tarek", ar: "إسلام طارق" },
     title: { en: "Head of Mechanical Engineering", ar: "رئيس القطاع الميكانيكي" },
     bio: {
-      en: "Oversees workshop steel prefabrication, high-pressure piping manifolds, and electromechanical pump skid assembly.",
+      en: "Oversees workshop steel prefabrication, high-pressure piping manifolds, and pump skid assembly.",
       ar: "يتولى إدارة التصنيع الميكانيكي بالورش، وتجميع شاسيهات الطلمبات ومجمعات الأنابيب عالية الضغط.",
     },
     initials: "ET",
@@ -288,8 +288,8 @@ const TIMELINE: TimelineMilestone[] = [
     en: "Regional Potable Pumping Infrastructure",
     ar: "محطات وشبكات ضخ مياه الشرب الإقليمية",
     detail: {
-      en: "Expansion into regional potable water booster stations with in-house electromechanical installation, LV motor control centers (MCC), and surge protection systems.",
-      ar: "التوسع في محطات الرفع والضخ الإقليمية بتنفيذ كهروميكانيكي داخلي متكامل، وتصنيع لوحات الجهد المنخفض وغرف الحماية من المطرقة المائية.",
+      en: "Expansion into regional potable water booster stations with in-house equipment installation, LV motor control centers (MCC), and surge protection systems.",
+      ar: "التوسع في محطات الرفع والضخ الإقليمية بتركيب داخلي متكامل للمعدات، وتصنيع لوحات الجهد المنخفض وغرف الحماية من المطرقة المائية.",
     },
     meta: "Pumping Stations",
     image: "/images/projects/manshiyat-nasser-pumping-station/cover.webp",
@@ -304,7 +304,7 @@ const TIMELINE: TimelineMilestone[] = [
       {
         en: "In-house LV switchgear and motor control panel assembly",
         ar: "تصنيع وتجميع لوحات الجهد المنخفض ومراكز التحكم بالمحركات",
-        note: { en: "Electromechanical", ar: "كهروميكانيك" },
+        note: { en: "Panels & Controls", ar: "اللوحات والتحكم" },
       },
     ],
   },
@@ -597,7 +597,7 @@ function AboutPage() {
             <p className="body-reading max-w-3xl text-lg leading-relaxed text-[var(--iw-text-primary)]">
               {t(
                 "Infeworks designs, supplies, fabricates, installs, tests, and operates water and wastewater infrastructure for state, industrial, and agricultural clients in Egypt. Every package is delivered under a single accountable contract — covering process hydraulic design, in-house mechanical prefabrication, electromechanical installations, SCADA automation, statutory testing, and long-term operations & maintenance.",
-                "تقوم إنفيوركس بتصميم وتوريد وتصنيع وتنفيذ واختبار وتشغيل منشآت المياه والصرف الصحي لعملاء القطاع الحكومي والسيادي والصناعي والزراعي في مصر. تُنفَّذ الأعمال تحت عقد واحد مسؤول يغطي التصميم الهيدروليكي، والتصنيع الميكانيكي الداخلي، والأعمال الكهروميكانيكية، وأنظمة التحكم والسكادا، والتشغيل التجريبي ثم التشغيل والصيانة طويلة الأجل.",
+                "تقوم إنفيوركس بتصميم وتوريد وتصنيع وتنفيذ واختبار وتشغيل منشآت المياه والصرف الصحي لعملاء القطاع الحكومي والسيادي والصناعي والزراعي في مصر. تُنفَّذ الأعمال تحت عقد واحد مسؤول يغطي التصميم الهيدروليكي، والتصنيع الميكانيكي الداخلي، وتكامل معدات المحطات، وأنظمة التحكم والسكادا، والتشغيل التجريبي ثم التشغيل والصيانة طويلة الأجل.",
               )}
             </p>
           </div>
@@ -872,8 +872,8 @@ function AboutPage() {
                 style={{ color: "var(--iw-dark-text-muted)" }}
               >
                 {t(
-                  "Single-contract accountability across process design, equipment procurement, workshop fabrication, electromechanical installation, SCADA telemetry, and long-term O&M. One partner holds every milestone — from hydraulic calculation sheets to final handover certificate.",
-                  "مسؤولية موحدة بعقد واحد تغطي التصميم العملياتي، وتوريد المعدات، والتصنيع بالورش الداخلية، والأعمال الكهروميكانيكية، وأنظمة التحكم والسكادا، والتشغيل والصيانة طويلة الأجل. شريك واحد يتحمل كل مرحلة — من الحسابات الهيدروليكية حتى محضر الاستلام النهائي.",
+                  "Single-contract accountability across process design, equipment procurement, workshop fabrication, plant integration, SCADA telemetry, and long-term O&M. One partner holds every milestone — from hydraulic calculation sheets to final handover certificate.",
+                  "مسؤولية موحدة بعقد واحد تغطي التصميم العملياتي، وتوريد المعدات، والتصنيع بالورش الداخلية، وتكامل معدات المحطات، وأنظمة التحكم والسكادا، والتشغيل والصيانة طويلة الأجل. شريك واحد يتحمل كل مرحلة — من الحسابات الهيدروليكية حتى محضر الاستلام النهائي.",
                 )}
               </p>
               <div

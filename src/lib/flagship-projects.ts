@@ -75,7 +75,7 @@ const SEEDS: FlagshipSeed[] = [
       outcome:
         "تصميم وتوريد وتركيب وتشغيل تجريبي وتشغيل بعقد واحد، مع تجارب أداء موثقة وتحقق معملي لمياه المنتج.",
     },
-    capability_slugs: ["water-treatment", "industrial-mep"],
+    capability_slugs: ["water-treatment"],
     location: {
       lat: 30.3639,
       lng: 30.5236,
@@ -211,7 +211,7 @@ const SEEDS: FlagshipSeed[] = [
       outcome:
         "أحواض خرسانية، ووحدات تعويم بالهواء المذاب (DAF)، وحقن كيميائي، وخط معالجة بيولوجية تم تصنيعها وتركيبها وتشغيلها بنجاح.",
     },
-    capability_slugs: ["industrial-mep", "wastewater"],
+    capability_slugs: ["wastewater"],
     location: {
       lat: 30.2833,
       lng: 31.2167,
@@ -278,7 +278,7 @@ const SEEDS: FlagshipSeed[] = [
         "مجمع غذائي صناعي يصرف مخلفات عالية التحميل يجب أن تطابق حدود الصرف البلدية قبل التخلص منها.",
       outcome: "وحدة معالجة 50 م³/يوم تم تصميمها وتصنيعها وتركيبها واختبار مطابقتها لحدود الصرف.",
     },
-    capability_slugs: ["wastewater", "industrial-mep"],
+    capability_slugs: ["wastewater"],
     location: {
       lat: 30.3729,
       lng: 30.5401,
@@ -393,7 +393,7 @@ const SEEDS: FlagshipSeed[] = [
         "مجمع تخزين مبرد يحتاج تبريد عمليات وشبكة توزيع قادرة على ثبات درجات الحرارة تحت تحميل مستمر.",
       outcome: "دوائر تبريد العمليات وشبكة التوزيع والأعمال الكهروميكانيكية تم تشغيلها وتسليمها.",
     },
-    capability_slugs: ["industrial-mep"],
+    capability_slugs: ["civil-buildings"],
     location: { lat: 31.0, lng: 29.8, en: "Ameriya, Alexandria", ar: "العامرية، الإسكندرية" },
   },
   {

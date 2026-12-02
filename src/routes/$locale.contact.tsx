@@ -100,8 +100,8 @@ const SCOPE_TYPES = [
   },
   {
     value: "mep",
-    en: "Electromechanical & SCADA Automation",
-    ar: "أعمال كهروميكانيكية وتحكم سكادا",
+    en: "Process Equipment, Panels & Controls",
+    ar: "معدات المحطات واللوحات وأنظمة التحكم",
   },
   { value: "om", en: "Operation & Maintenance (O&M)", ar: "عقود التشغيل والصيانة المتخصصة" },
   {

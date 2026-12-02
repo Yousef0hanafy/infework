@@ -173,10 +173,9 @@ describe("published catalogue recovery", () => {
     await expect(fetchPublicProjectBySlug("qabs-min-nour-mosque", "en")).rejects.toThrow();
   });
 
-  it("retains the five public sector filters during an outage", async () => {
+  it("retains the four public sector filters during an outage", async () => {
     expect((await fetchCapabilities()).map((c) => c.slug).sort()).toEqual([
       "civil-buildings",
-      "industrial-mep",
       "infrastructure-networks",
       "wastewater",
       "water-treatment",

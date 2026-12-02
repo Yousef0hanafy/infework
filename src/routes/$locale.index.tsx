@@ -109,20 +109,19 @@ const SECTOR_BENCHMARKS: Record<string, { en: string; ar: string }> = {
     en: "Qabs Min Nour Grand Mosque",
     ar: "جامع ومجمع قبس من نور",
   },
-  "industrial-mep": {
-    en: "Shubra Shahab Industrial Agro-Effluent Plant",
-    ar: "محطة معالجة الصرف الصناعي بشبرا شهاب",
-  },
 };
 
 const PROJECT_SECTORS: Record<string, { en: string; ar: string }> = {
   "sadat-city-ro": { en: "Water & Desalination", ar: "المياه والتحلية" },
   "multi-site-desalination-purification": { en: "Water & Desalination", ar: "المياه والتحلية" },
   "toshka-pumping-stations": { en: "Water & Wastewater", ar: "المياه والصرف الصحي" },
-  "shubra-shahab-industrial-wastewater": { en: "Industrial & MEP", ar: "الصناعة والكهروميكانيك" },
+  "shubra-shahab-industrial-wastewater": {
+    en: "Industrial Wastewater",
+    ar: "معالجة الصرف الصناعي",
+  },
   "food-city-treatment": { en: "Wastewater Treatment", ar: "معالجة مياه الصرف" },
   "arish-water-supply": { en: "Infrastructure Networks", ar: "شبكات المرافق والبنية التحتية" },
-  "ameriya-cold-storage": { en: "Industrial & MEP", ar: "الصناعة والكهروميكانيك" },
+  "ameriya-cold-storage": { en: "Civil & Buildings", ar: "الإنشاءات المدنية والمعمارية" },
   "qabs-min-nour-mosque": { en: "Civil & Buildings", ar: "الإنشاءات المدنية والمعمارية" },
 };
 
@@ -237,7 +236,7 @@ function LocaleHome() {
     inLanguage: isAr ? "ar-EG" : "en-EG",
     description: isAr
       ? "المقاول الهندسي المتكامل لتنفيذ محطات معالجة المياه والصرف والشبكات في مصر"
-      : "Turnkey EPC contractor for water, wastewater, civil infrastructure, and electromechanical engineering in Egypt.",
+      : "Turnkey EPC contractor for water, wastewater, infrastructure networks, and turnkey civil works in Egypt.",
   };
 
   return (
@@ -258,7 +257,7 @@ function LocaleHome() {
           <h1 className="display-xl mt-8 max-w-5xl text-[clamp(2.25rem,6.4vw,5.5rem)]">
             {t(
               "Engineering & Constructing Egypt's Critical Water Infrastructure.",
-              "هندسة وتشييد البنية التحتية القومية للمياه والمشروعات الكهروميكانيكية.",
+              "هندسة وتشييد البنية التحتية القومية للمياه والصرف الصحي.",
             )}
           </h1>
           <p
@@ -266,8 +265,8 @@ function LocaleHome() {
             style={{ color: "var(--iw-dark-text-muted)" }}
           >
             {t(
-              "Turnkey EPC contractor delivering Large-scale water treatment, wastewater treatment, civil infrastructure, and industrial electromechanical infrastructure across Egypt.",
-              "المقاول العام لتنفيذ محطات معالجة وتنقية المياه، شبكات المرافق والأعمال المدنية، ومحطات الرفع الكبرى والأنظمة الكهروميكانيكية في مصر منذ عام 2006.",
+              "Turnkey EPC contractor delivering large-scale water treatment, municipal and industrial wastewater treatment, infrastructure networks, and turnkey civil works across Egypt.",
+              "المقاول العام لتنفيذ محطات معالجة وتنقية المياه، ومعالجة الصرف الصحي والصناعي، وشبكات المرافق، والأعمال المدنية المتكاملة في مصر منذ عام 2006.",
             )}
           </p>
 
@@ -443,7 +442,7 @@ function LocaleHome() {
             />
           </Reveal>
           <div
-            className="mt-16 grid grid-cols-1 gap-8 border-t-0 border-s-0 sm:gap-0 sm:border-t sm:border-s sm:grid-cols-2 lg:grid-cols-3"
+            className="mt-16 grid grid-cols-1 gap-8 border-t-0 border-s-0 sm:gap-0 sm:border-t sm:border-s sm:grid-cols-2 lg:grid-cols-4"
             style={{ borderColor: "var(--iw-border)" }}
           >
             {SECTORS.map((s) => {

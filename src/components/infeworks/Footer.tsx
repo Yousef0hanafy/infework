@@ -49,11 +49,6 @@ const SECTORS = [
     ar: "شبكات المرافق وخطوط النقل",
   },
   { slug: "civil-buildings", en: "Civil & Institutional", ar: "الأعمال المدنية والمباني الخدمية" },
-  {
-    slug: "industrial-mep",
-    en: "Industrial & Electromechanical",
-    ar: "الأنظمة الصناعية والكهروميكانيكية",
-  },
 ] as const;
 
 const NAV = [

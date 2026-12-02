@@ -11,7 +11,7 @@ export const organizationSchema = {
   logo: "https://www.infeworks.com/logo.png",
   foundingDate: "2006",
   description:
-    "Turnkey EPC contractor for water, wastewater, civil infrastructure, and electromechanical engineering in Egypt.",
+    "Turnkey EPC contractor for water, wastewater, infrastructure networks, and turnkey civil works in Egypt.",
   address: {
     "@type": "PostalAddress",
     streetAddress: "313 Zahraa Nasr City",

@@ -82,7 +82,6 @@ const GROUPS: Group[] = [
       { key: "capability_label_wastewater", label: "Wastewater & Effluent label" },
       { key: "capability_label_infrastructure_networks", label: "Infrastructure Networks label" },
       { key: "capability_label_civil_buildings", label: "Civil & Institutional Buildings label" },
-      { key: "capability_label_industrial_mep", label: "Industrial & Electromechanical label" },
       { key: "capability_order", label: "Display order", hint: "Comma-separated slugs" },
     ],
   },

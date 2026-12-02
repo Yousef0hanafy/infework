@@ -31,10 +31,10 @@ import { getCapabilities } from "@/lib/public.functions";
 
 const TITLE = "What We Do — Engineering & EPC Capabilities | Infeworks";
 const DESC =
-  "Institutional EPC contractor delivering national water infrastructure, pump stations, treatment plants, pipelines, and industrial electromechanical systems across Egypt.";
+  "Institutional EPC contractor delivering national water infrastructure, treatment plants, wastewater systems, pipelines, and turnkey civil works across Egypt.";
 const TITLE_AR = "ما نقوم به — القدرات والمجالات الهندسية ومقاولات EPC | إنفيوركس";
 const DESC_AR =
-  "المقاول الهندسي المتكامل لتنفيذ مشروعات البنية التحتية القومية للمياه، محطات الرفع والضخ، محطات المعالجة والتحلية، شبكات خطوط الأنابيب، والأنظمة الكهروميكانيكية في مصر.";
+  "المقاول الهندسي المتكامل لتنفيذ مشروعات البنية التحتية القومية للمياه، محطات المعالجة والتحلية، معالجة الصرف الصحي والصناعي، شبكات خطوط الأنابيب، والأعمال المدنية المتكاملة في مصر.";
 
 export const Route = createFileRoute("/$locale/what-we-do/")({
   loader: async () => ({ capabilities: await getCapabilities() }),
@@ -73,7 +73,6 @@ const ICONS: Record<string, LucideIcon> = {
 const SECTOR_IMAGES: Record<string, string> = {
   "water-treatment": "/images/projects/sadat-city-ro/cover.webp",
   wastewater: "/images/projects/shubra-shahab-industrial-wastewater/cover.jpg",
-  "industrial-mep": "/hero/ameriya-cold-storage/00-cover.webp",
   "infrastructure-networks": "/images/projects/capital-island-infrastructure/cover.webp",
   "civil-buildings": "/images/projects/qabs-min-nour-mosque/cover.webp",
 };
@@ -154,7 +153,7 @@ function CapabilityIndex() {
             >
               {t(
                 "Infeworks delivers critical national and industrial infrastructure across Egypt. We operate as an integrated general and EPC contractor — taking complete ownership of engineering design, procurement, fabrication, civil execution, testing, and multi-year operations.",
-                "تتولى شركة إنفيوركس تنفيذ مشروعات البنية التحتية القومية والصناعية الكبرى في مصر. نعمل كمقاول عام ومقاول تسليم متكامل (EPC) — نتحمل المسؤولية الكاملة عن التصميم الهندسي، والتوريد، والتصنيع، والأعمال المدنية والكهروميكانيكية، والاختبار والتشغيل.",
+                "تتولى شركة إنفيوركس تنفيذ مشروعات البنية التحتية القومية والصناعية الكبرى في مصر. نعمل كمقاول عام ومقاول تسليم متكامل (EPC) — نتحمل المسؤولية الكاملة عن التصميم الهندسي، والتوريد، والتصنيع، والأعمال المدنية وتركيب المعدات، والاختبار والتشغيل.",
               )}
             </p>
           </div>

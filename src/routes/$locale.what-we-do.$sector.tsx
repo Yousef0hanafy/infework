@@ -105,9 +105,7 @@ function SectorPage() {
         ? "shubra-shahab-industrial-wastewater"
         : slug === "infrastructure-networks"
           ? "arish-water-supply"
-          : slug === "industrial-mep"
-            ? "ameriya-cold-storage"
-            : undefined);
+          : undefined);
   const sectorSchematicSteps = representativeSlug ? PROJECT_SCHEMAS[representativeSlug] : undefined;
 
   const SectorIcon = ICONS[sector.icon] ?? Droplets;

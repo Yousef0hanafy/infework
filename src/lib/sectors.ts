@@ -1,11 +1,7 @@
 // Infeworks — capability sectors: bilingual technical content
 
 export type SectorSlug =
-  | "water-treatment"
-  | "wastewater"
-  | "infrastructure-networks"
-  | "civil-buildings"
-  | "industrial-mep";
+  "water-treatment" | "wastewater" | "infrastructure-networks" | "civil-buildings";
 
 export type Bi = { en: string; ar: string };
 
@@ -37,11 +33,14 @@ export type Sector = {
 /** Sectors removed from the public site, mapped to where their content now lives. */
 export const RETIRED_SECTORS: Record<string, SectorSlug> = {
   "pumping-wells": "infrastructure-networks",
+  "industrial-mep": "civil-buildings",
 };
 
 /** Where projects formerly filed under a retired sector are now listed. */
 export const RETIRED_SECTOR_PROJECTS: Record<string, SectorSlug[]> = {
   "toshka-pumping-stations": ["water-treatment", "wastewater"],
+  "ameriya-cold-storage": ["civil-buildings"],
+  "qibili-qarun-goat-farm-utilities": ["civil-buildings"],
 };
 
 /** Moves projects off retired sectors so they never point at a removed page. */
@@ -50,7 +49,9 @@ export function remapRetiredSectors(slug: string, capabilitySlugs: string[]): st
   const kept = capabilitySlugs.filter((c) => !(c in RETIRED_SECTORS));
   const moved =
     RETIRED_SECTOR_PROJECTS[slug] ??
-    capabilitySlugs.filter((c) => c in RETIRED_SECTORS).map((c) => RETIRED_SECTORS[c]!);
+    (kept.length > 0
+      ? []
+      : capabilitySlugs.filter((c) => c in RETIRED_SECTORS).map((c) => RETIRED_SECTORS[c]!));
   return [...new Set([...kept, ...moved])];
 }
 
@@ -323,130 +324,6 @@ export const SECTORS: Sector[] = [
     ],
   },
   {
-    slug: "industrial-mep",
-    en: "Industrial & Electromechanical",
-    ar: "الأنظمة الصناعية والكهروميكانيكية",
-    defEn:
-      "Agro-industrial cold storage MEP, cooling loops, hazardous area electrical infrastructure (ATEX), and SCADA control panels.",
-    defAr: "مرافق المشروعات الزراعية والصناعية والتبريد والبنية التحتية الكهربائية ولوحات سكادا.",
-    icon: "zap",
-    metric: { en: "PLC & SCADA in-house", ar: "برمجة PLC وSCADA داخليًا" },
-    intro: {
-      en: "Electrical and control work is where turnkey promises usually break. We build our own panels, write our own PLC logic, and commission against a written interlock matrix — so the plant protects itself when a pump fails, a level trips, or a phase drops. Every plant hands over with as-built drawings, an I/O list, and a trend-capable HMI.",
-      ar: "أعمال الكهرباء والتحكم هي المرحلة التي تنكسر فيها وعود التسليم المتكامل عادة. نصنع لوحاتنا ونبرمج PLC بأنفسنا ونشغل وفق مصفوفة تعاشق مكتوبة — لتحمي المحطة نفسها عند تعطل مضخة أو تجاوز منسوب أو فقد طور. ويُسلَّم كل مشروع برسومات تنفيذية فعلية وقائمة مداخل ومخارج وشاشة تحكم قادرة على تسجيل الاتجاهات.",
-    },
-    process: [
-      {
-        key: "power",
-        name: { en: "Power & Distribution", ar: "القدرة والتوزيع" },
-        detail: {
-          en: "Load schedule, cable sizing, protection coordination, and earthing design.",
-          ar: "جدول الأحمال ومقاسات الكابلات وتنسيق الحماية وتصميم التأريض.",
-        },
-        steps: [
-          { en: "Load schedule and diversity study", ar: "جدول الأحمال ودراسة التنوع" },
-          { en: "LV distribution and protection settings", ar: "توزيع الجهد المنخفض وضبط الحماية" },
-          { en: "Earthing and lightning protection", ar: "التأريض والحماية من الصواعق" },
-        ],
-      },
-      {
-        key: "panels",
-        name: { en: "Panel Fabrication", ar: "تصنيع اللوحات" },
-        detail: {
-          en: "MCC and VFD panels assembled, wire-numbered, and factory-tested in our workshop.",
-          ar: "تجميع لوحات MCC ومحولات الترددات وترقيم الأسلاك واختبارها بالورشة.",
-        },
-        steps: [
-          { en: "MCC and starter panel assembly", ar: "تجميع لوحات MCC والبادئات" },
-          { en: "VFD integration and harmonics check", ar: "دمج محولات الترددات وفحص التوافقيات" },
-          { en: "Factory acceptance testing", ar: "اختبار القبول بالمصنع" },
-        ],
-      },
-      {
-        key: "automation",
-        name: { en: "PLC & Interlocks", ar: "البرمجة والتعاشق" },
-        detail: {
-          en: "Control logic written against an explicit interlock and alarm matrix.",
-          ar: "منطق التحكم مكتوب وفق مصفوفة تعاشق وإنذارات صريحة.",
-        },
-        steps: [
-          { en: "I/O list and interlock matrix", ar: "قائمة المداخل والمخارج ومصفوفة التعاشق" },
-          { en: "PLC programming and simulation", ar: "برمجة PLC والمحاكاة" },
-          {
-            en: "Dry-run, level, and phase protection",
-            ar: "حماية التشغيل الجاف والمنسوب والأطوار",
-          },
-        ],
-      },
-      {
-        key: "scada",
-        name: { en: "SCADA & Instrumentation", ar: "السكادا وأجهزة القياس" },
-        detail: {
-          en: "Field instruments, HMI screens, and historical trending operators actually use.",
-          ar: "أجهزة القياس الحقلية وشاشات التحكم وسجلات الاتجاه التي يستخدمها المشغل فعليًا.",
-        },
-        steps: [
-          {
-            en: "Flow, pressure, level, quality sensors",
-            ar: "حساسات التدفق والضغط والمنسوب والجودة",
-          },
-          { en: "HMI screen design and alarm priorities", ar: "تصميم الشاشات وأولويات الإنذارات" },
-          { en: "Remote access and telemetry", ar: "الوصول عن بعد والقياس عن بعد" },
-        ],
-      },
-      {
-        key: "handover",
-        name: { en: "Documentation & Handover", ar: "التوثيق والتسليم" },
-        detail: {
-          en: "As-built drawings, test sheets, and operator training closing the contract.",
-          ar: "رسومات تنفيذية فعلية وكشوف اختبار وتدريب المشغلين لإغلاق العقد.",
-        },
-        steps: [
-          { en: "As-built single-line diagrams", ar: "مخططات الخط الواحد التنفيذية" },
-          { en: "Loop and functional test records", ar: "سجلات اختبار الحلقات والوظائف" },
-          { en: "Operator control-room training", ar: "تدريب المشغلين بغرفة التحكم" },
-        ],
-      },
-    ],
-    equipment: [
-      {
-        category: { en: "Intake", ar: "المأخذ" },
-        items: {
-          en: "Incoming feeder, transformer interface, changeover and generator sync",
-          ar: "التغذية الرئيسية وواجهة المحول ومفاتيح التحويل ومزامنة المولد",
-        },
-      },
-      {
-        category: { en: "Treatment Train", ar: "خط المعالجة" },
-        items: {
-          en: "Dosing control loops, analyser integration, automatic filter backwash sequencing",
-          ar: "حلقات التحكم في الجرعات ودمج المحللات وتتابع الغسيل العكسي الآلي",
-        },
-      },
-      {
-        category: { en: "Pumping Skids", ar: "وحادت الضخ" },
-        items: {
-          en: "VFD control, duty/standby rotation logic, pressure-based cascade control",
-          ar: "التحكم بمحولات الترددات ومنطق تبديل التشغيل والاحتياطي والتحكم التتابعي بالضغط",
-        },
-      },
-      {
-        category: { en: "SCADA & Controls", ar: "التحكم والسكادا" },
-        items: {
-          en: "PLC racks, HMI, historian trending, alarm annunciation, remote telemetry",
-          ar: "وحدات PLC وشاشات التحكم وتسجيل الاتجاهات وإعلان الإنذارات والقياس عن بعد",
-        },
-      },
-      {
-        category: { en: "O&M", ar: "التشغيل والصيانة" },
-        items: {
-          en: "Thermographic panel inspection, firmware/backup custody, spare card stock",
-          ar: "الفحص الحراري للوحات وحفظ النسخ الاحتياطية للبرامج ومخزون كروت الاحتياطي",
-        },
-      },
-    ],
-  },
-  {
     slug: "infrastructure-networks",
     en: "Infrastructure Networks & Pipelines",
     ar: "شبكات المرافق وخطوط النقل",
@@ -576,8 +453,8 @@ export const SECTORS: Sector[] = [
     icon: "building",
     metric: { en: "Turnkey delivery", ar: "تسليم مفتاح" },
     intro: {
-      en: "We execute full-scope civil and architectural construction for institutional and community developments. Acting as the main contractor, we deliver structural works, high-end finishing, and complete MEP integration, ensuring public facilities are built to last and ready for service.",
-      ar: "نقوم بتنفيذ الأعمال المدنية والمعمارية المتكاملة للمباني المؤسسية والمجتمعية. كمقاول رئيسي، ننفذ الأعمال الإنشائية، والتشطيبات عالية الجودة، والتكامل التام للأنظمة الكهروميكانيكية، لضمان إنشاء مرافق عامة مستدامة وجاهزة للخدمة.",
+      en: "We execute full-scope civil and architectural construction for institutional and community developments. Acting as the main contractor, we deliver structural works, high-end finishing, and integrated building utilities, ensuring public facilities are built to last and ready for service.",
+      ar: "نقوم بتنفيذ الأعمال المدنية والمعمارية المتكاملة للمباني المؤسسية والمجتمعية. كمقاول رئيسي، ننفذ الأعمال الإنشائية، والتشطيبات عالية الجودة، والتكامل التام لمرافق وخدمات المبنى، لضمان إنشاء مرافق عامة مستدامة وجاهزة للخدمة.",
     },
     process: [
       {
@@ -608,7 +485,7 @@ export const SECTORS: Sector[] = [
       },
       {
         key: "mep",
-        name: { en: "MEP Rough-in", ar: "تأسيس الكهروميكانيكا" },
+        name: { en: "Building Utilities Rough-in", ar: "تأسيس مرافق المبنى" },
         detail: {
           en: "Embedded conduit, plumbing pipes, and HVAC ducting installation.",
           ar: "تأسيس المواسير والسباكة وتركيب مجاري التكييف.",
@@ -640,7 +517,7 @@ export const SECTORS: Sector[] = [
           ar: "اختبار الأنظمة، معالجة الملاحظات، والتسليم النهائي للعميل.",
         },
         steps: [
-          { en: "MEP systems commissioning", ar: "تشغيل واختبار الأنظمة الكهروميكانيكية" },
+          { en: "Building utilities commissioning", ar: "تشغيل واختبار مرافق المبنى" },
           { en: "Final cleaning and snag resolution", ar: "النظافة النهائية ومعالجة الملاحظات" },
           { en: "Occupancy and handover certificates", ar: "شهادات الإشغال والتسليم" },
         ],
@@ -662,7 +539,7 @@ export const SECTORS: Sector[] = [
         },
       },
       {
-        category: { en: "MEP Systems", ar: "الأنظمة الكهروميكانيكية" },
+        category: { en: "Building Utilities", ar: "مرافق المبنى" },
         items: {
           en: "Cables, lighting fixtures, sanitary ware, HVAC units",
           ar: "الكابلات، وحدات الإضاءة، الأدوات الصحية، ووحدات التكييف",
