@@ -725,17 +725,27 @@ function AboutPage() {
                   style={{ borderColor: "var(--iw-dark-border)" }}
                 >
                   <img
-                    src="/images/about/houssien-derbaze-chairman.webp"
+                    src="/images/about/houssien-derbaze.webp"
                     alt={t(
                       "Houssien Derbaze — Chairman of the Board",
                       "حسين درباز — رئيس مجلس الإدارة",
                     )}
                     width={600}
                     height={800}
-                    className="w-full h-full object-cover object-top"
+                    className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
                     loading="lazy"
                     decoding="async"
                   />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#070e1b] via-transparent to-transparent opacity-80" />
+
+                  <div className="absolute bottom-6 left-6 right-6 p-4 rounded-lg backdrop-blur-md bg-[#070e1b]/85 border border-white/10">
+                    <h3 className="display-md text-xl font-bold text-white">
+                      {t("Houssien Derbaze", "حسين درباز")}
+                    </h3>
+                    <p className="label-mono text-xs text-[var(--iw-dark-accent)] mt-1 uppercase tracking-wider font-semibold">
+                      {t("Chairman of the Board", "رئيس مجلس الإدارة")}
+                    </p>
+                  </div>
                 </div>
               </Reveal>
             </div>
