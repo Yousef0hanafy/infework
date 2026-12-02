@@ -30,13 +30,19 @@ type ImpactLocation = {
   projects: ImpactProject[];
 };
 
+const GROUP_RADIUS_DEG = 0.15;
+
 function toLocations(projects: PublicProject[]): ImpactLocation[] {
   const map = new Map<string, ImpactLocation>();
   for (const p of projects) {
     if (!p.location) continue;
     const { lat, lng, display_name } = p.location;
-    // Exact match for grouping
-    const id = `${lat.toFixed(4)},${lng.toFixed(4)}`;
+    // Projects within ~15 km share one marker: on a phone, separate markers that
+    // close together sit on top of each other and only one can be tapped.
+    const near = Array.from(map.values()).find(
+      (g) => Math.abs(g.lat - lat) < GROUP_RADIUS_DEG && Math.abs(g.lng - lng) < GROUP_RADIUS_DEG,
+    );
+    const id = near?.id ?? `${lat.toFixed(4)},${lng.toFixed(4)}`;
 
     if (!map.has(id)) {
       map.set(id, {
@@ -322,33 +328,27 @@ export default function ImpactMap({
               </div>
             ) : null}
           </div>
-          <p
-            className="label-mono pointer-events-none absolute bottom-0 w-full px-4 py-3 text-xs"
-            style={{
-              backgroundColor: "rgba(7,14,26,0.82)",
-              color: "var(--iw-dark-text-muted)",
-            }}
+          <div
+            className="label-mono flex flex-wrap items-center gap-x-5 gap-y-1 border-t px-4 py-3 text-xs"
+            style={{ borderColor: "var(--iw-dark-border)", color: "var(--iw-dark-text-muted)" }}
           >
-            <span className="inline-flex flex-wrap items-center gap-x-4 gap-y-1">
-              <span className="inline-flex items-center gap-1.5">
-                <span
-                  className="inline-block h-2 w-2 rounded-full border"
-                  style={{ borderColor: "#00c8d5", backgroundColor: "#070e1a" }}
-                  aria-hidden="true"
-                />
-                {t("Project dossiers", "ملفات المشروعات")}
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span
-                  className="inline-block h-2 w-2 rounded-full"
-                  style={{ backgroundColor: PRESENCE_COLOR }}
-                  aria-hidden="true"
-                />
-                {t("Field presence", "مواقع التنفيذ")}
-              </span>
-              <span>{t("Governorate / city level only", "على مستوى المحافظة أو المدينة فقط")}</span>
+            <span className="inline-flex items-center gap-1.5">
+              <span
+                className="inline-block h-2 w-2 rounded-full border"
+                style={{ borderColor: "#00c8d5", backgroundColor: "#070e1a" }}
+                aria-hidden="true"
+              />
+              {t("Projects", "المشروعات")}
             </span>
-          </p>
+            <span className="inline-flex items-center gap-1.5">
+              <span
+                className="inline-block h-2 w-2 rounded-full"
+                style={{ backgroundColor: PRESENCE_COLOR }}
+                aria-hidden="true"
+              />
+              {t("Field presence", "مواقع التنفيذ")}
+            </span>
+          </div>
         </div>
 
         {/* Detail drawer - constrained height with internal scroll */}
@@ -376,7 +376,14 @@ export default function ImpactMap({
                     {activeLocation.display_name}
                   </p>
                   <p className="mt-1 text-sm text-[var(--iw-dark-text-muted)]">
-                    {activeLocation.projects.length} {isAr ? "مشروعات" : "Projects"}
+                    {activeLocation.projects.length}{" "}
+                    {isAr
+                      ? activeLocation.projects.length === 1
+                        ? "مشروع"
+                        : "مشروعات"
+                      : activeLocation.projects.length === 1
+                        ? "Project"
+                        : "Projects"}
                   </p>
                 </div>
                 <button
