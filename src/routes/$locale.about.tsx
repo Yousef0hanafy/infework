@@ -120,7 +120,7 @@ const PILLARS = [
     en: "Single-Point Accountability",
     ar: "مسؤولية من جهة واحدة",
     body: {
-      en: "Unified coordination between civil structures, treatment units, piping corridors and commissioning teams under one contract.",
+      en: "Unified coordination between civil structures, treatment units, piping corridors, and commissioning teams.",
       ar: "تنسيق موحّد بين الإنشاءات المدنية ووحدات المعالجة وخطوط المواسير وفرق التشغيل التجريبي تحت عقد واحد.",
     },
   },
@@ -129,7 +129,7 @@ const PILLARS = [
     en: "Code & Consultant Compliance",
     ar: "الالتزام بالأكواد ومتطلبات الاستشاري",
     body: {
-      en: "Full technical submittals, calculation notes, shop drawings and laboratory verification to Egyptian and manufacturer codes.",
+      en: "Full technical submittals, calculation notes, shop drawings, and laboratory verification to Egyptian & OEM codes.",
       ar: "مستندات فنية كاملة ومذكرات حسابية ورسومات تنفيذية وتحقق معملي وفق الأكواد المصرية ومواصفات المصنّعين.",
     },
   },
@@ -138,7 +138,7 @@ const PILLARS = [
     en: "Remote Logistics Readiness",
     ar: "الجاهزية للمواقع النائية",
     body: {
-      en: "Proven simultaneous mobilization across North Sinai, Toshka, East Owinat, New Valley and Upper Egypt.",
+      en: "Proven simultaneous mobilization across North Sinai, Toshka, East Owinat, New Valley, and Upper Egypt.",
       ar: "تعبئة متزامنة مثبتة في شمال سيناء وتوشكى وشرق العوينات والوادي الجديد وصعيد مصر.",
     },
   },
@@ -573,8 +573,8 @@ function AboutPage() {
             style={{ color: "var(--iw-dark-text-muted)" }}
           >
             {t(
-              "Integrated engineering and contracting across Egypt — water, wastewater, infrastructure networks and turnkey civil works for state authorities, national development agencies and industry.",
-              "هندسة ومقاولات متكاملة على امتداد مصر — مياه وصرف صحي وشبكات مرافق وأعمال مدنية متكاملة لصالح الجهات السيادية وهيئات التنمية القومية والقطاع الصناعي.",
+              "Integrated Engineering & Contracting Across Egypt.",
+              "هندسة ومقاولات متكاملة على امتداد مصر.",
             )}
           </p>
 
@@ -597,8 +597,8 @@ function AboutPage() {
             </div>
             <p className="body-reading max-w-3xl text-lg leading-relaxed text-[var(--iw-text-primary)]">
               {t(
-                "Infeworks designs, supplies, installs, tests, and operates water and wastewater infrastructure for state, industrial, and agricultural clients in Egypt. Every package is delivered under a single accountable contract — covering process hydraulic design, civil works, equipment installation, statutory testing, and long-term operations & maintenance.",
-                "تقوم إنفيوركس بتصميم وتوريد وتنفيذ واختبار وتشغيل منشآت المياه والصرف الصحي لعملاء القطاع الحكومي والسيادي والصناعي والزراعي في مصر. تُنفَّذ الأعمال تحت عقد واحد مسؤول يغطي التصميم الهيدروليكي، والأعمال المدنية، وتركيب المعدات، والاختبارات الرسمية، ثم التشغيل والصيانة طويلة الأجل.",
+                "Founded in 2006, Infeworks (International for Engineering Works) is an Egyptian multidisciplinary engineering and contracting firm specializing in water purification and desalination plants, municipal and industrial wastewater treatment, pumping stations, infrastructure networks, and turnkey civil construction for sovereign authorities, national development agencies, and leading industrial groups.",
+                "تأسست إنفيوركس (الشركة الدولية للأعمال الهندسية) عام 2006، وهي شركة مصرية متعددة التخصصات للهندسة والمقاولات، متخصصة في محطات تنقية وتحلية المياه، ومعالجة الصرف الصحي والصناعي، ومحطات الرفع، وشبكات البنية التحتية، والإنشاءات المدنية المتكاملة، لصالح الجهات السيادية وهيئات التنمية القومية وكبرى المجموعات الصناعية.",
               )}
             </p>
           </div>
