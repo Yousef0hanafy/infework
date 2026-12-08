@@ -314,7 +314,7 @@ function CapabilityIndex() {
                 {
                   num: "01",
                   icon: PenTool,
-                  image: "/images/about/site-eng-team.jpg",
+                  image: "/images/what-we-do/stage-01-design.webp",
                   stageEn: "Stage 01",
                   stageAr: "المرحلة 01",
                   titleEn: "Engineering & Design",
@@ -329,7 +329,7 @@ function CapabilityIndex() {
                 {
                   num: "02",
                   icon: PackageCheck,
-                  image: "/images/about/consltant-team.jpg",
+                  image: "/images/what-we-do/stage-02-procurement.webp",
                   stageEn: "Stage 02",
                   stageAr: "المرحلة 02",
                   titleEn: "Technical Procurement",
@@ -344,7 +344,7 @@ function CapabilityIndex() {
                 {
                   num: "03",
                   icon: HardHat,
-                  image: "/images/about/site-team.webp",
+                  image: "/images/what-we-do/stage-03-site-execution.webp",
                   stageEn: "Stage 03",
                   stageAr: "المرحلة 03",
                   titleEn: "Site Execution",
@@ -359,7 +359,7 @@ function CapabilityIndex() {
                 {
                   num: "04",
                   icon: Settings,
-                  image: "/images/about/om-team.jpg",
+                  image: "/images/what-we-do/stage-04-commissioning.webp",
                   stageEn: "Stage 04",
                   stageAr: "المرحلة 04",
                   titleEn: "Commissioning & O&M",
