@@ -314,7 +314,7 @@ function CapabilityIndex() {
                 {
                   num: "01",
                   icon: PenTool,
-                  image: "/images/about/site-eng-team.jpg",
+                  image: "/images/what-we-do/stage-01-design.webp",
                   stageEn: "Stage 01",
                   stageAr: "المرحلة 01",
                   titleEn: "Engineering & Design",
