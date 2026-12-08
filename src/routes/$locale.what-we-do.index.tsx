@@ -31,10 +31,10 @@ import { getCapabilities } from "@/lib/public.functions";
 
 const TITLE = "What We Do — Engineering & EPC Capabilities | Infeworks";
 const DESC =
-  "Institutional EPC contractor delivering national water infrastructure, pump stations, treatment plants, pipelines, and industrial electromechanical systems across Egypt.";
+  "Institutional EPC contractor delivering national water infrastructure, treatment plants, wastewater systems, pipelines, and turnkey civil works across Egypt.";
 const TITLE_AR = "ما نقوم به — القدرات والمجالات الهندسية ومقاولات EPC | إنفيوركس";
 const DESC_AR =
-  "المقاول الهندسي المتكامل لتنفيذ مشروعات البنية التحتية القومية للمياه، محطات الرفع والضخ، محطات المعالجة والتحلية، شبكات خطوط الأنابيب، والأنظمة الكهروميكانيكية في مصر.";
+  "المقاول الهندسي المتكامل لتنفيذ مشروعات البنية التحتية القومية للمياه، محطات المعالجة والتحلية، معالجة الصرف الصحي والصناعي، شبكات خطوط الأنابيب، والأعمال المدنية المتكاملة في مصر.";
 
 export const Route = createFileRoute("/$locale/what-we-do/")({
   loader: async () => ({ capabilities: await getCapabilities() }),
@@ -73,8 +73,6 @@ const ICONS: Record<string, LucideIcon> = {
 const SECTOR_IMAGES: Record<string, string> = {
   "water-treatment": "/images/projects/sadat-city-ro/cover.webp",
   wastewater: "/images/projects/shubra-shahab-industrial-wastewater/cover.jpg",
-  "pumping-wells": "/images/projects/qibili-qarun-water-purification/cover.webp",
-  "industrial-mep": "/hero/ameriya-cold-storage/00-cover.webp",
   "infrastructure-networks": "/images/projects/capital-island-infrastructure/cover.webp",
   "civil-buildings": "/images/projects/qabs-min-nour-mosque/cover.webp",
 };
@@ -155,7 +153,7 @@ function CapabilityIndex() {
             >
               {t(
                 "Infeworks delivers critical national and industrial infrastructure across Egypt. We operate as an integrated general and EPC contractor — taking complete ownership of engineering design, procurement, fabrication, civil execution, testing, and multi-year operations.",
-                "تتولى شركة إنفيوركس تنفيذ مشروعات البنية التحتية القومية والصناعية الكبرى في مصر. نعمل كمقاول عام ومقاول تسليم متكامل (EPC) — نتحمل المسؤولية الكاملة عن التصميم الهندسي، والتوريد، والتصنيع، والأعمال المدنية والكهروميكانيكية، والاختبار والتشغيل.",
+                "تتولى شركة إنفيوركس تنفيذ مشروعات البنية التحتية القومية والصناعية الكبرى في مصر. نعمل كمقاول عام ومقاول تسليم متكامل (EPC) — نتحمل المسؤولية الكاملة عن التصميم الهندسي، والتوريد، والتصنيع، والأعمال المدنية وتركيب المعدات، والاختبار والتشغيل.",
               )}
             </p>
           </div>
@@ -514,17 +512,6 @@ function CapabilityIndex() {
                   decoding="async"
                 />
               </div>
-              <div
-                className="absolute -bottom-6 -left-6 p-6 border shadow-md"
-                style={{ backgroundColor: "var(--iw-surface)", borderColor: "var(--iw-border)" }}
-              >
-                <div className="display-md text-4xl text-[var(--iw-text-primary)] font-bold">
-                  1,000,000+
-                </div>
-                <div className="label-mono text-xs text-[var(--iw-text-secondary)] mt-1 uppercase">
-                  {t("m³/day Combined Capacity", "م³/يوم إجمالي طاقات التصرف")}
-                </div>
-              </div>
             </div>
           </div>
         </div>
@@ -764,14 +751,14 @@ function CapabilityIndex() {
               className="border p-8"
               style={{ borderColor: "var(--iw-border)", backgroundColor: "var(--iw-surface)" }}
             >
-              <Cpu className="h-8 w-8 mb-4" style={{ color: "var(--iw-accent)" }} />
+              <FileCheck2 className="h-8 w-8 mb-4" style={{ color: "var(--iw-accent)" }} />
               <h3 className="display-md text-lg text-[var(--iw-text-primary)]">
-                {t("Factory Acceptance Tests (FAT)", "اختبارات القبول بالمصنع للوحات التحكم")}
+                {t("Accredited Laboratory Validation", "التحقق المعملي المعتمد")}
               </h3>
               <p className="body-reading mt-2 text-sm text-[var(--iw-text-secondary)] leading-relaxed">
                 {t(
-                  "Every MCC and PLC automation panel is assembled in-house with full point-to-point wiring checks, thermographic inspection, and interlock simulations.",
-                  "يتم تجميع لوحات MCC وPLC داخلياً مع إجراء فحص كامل للأسلاك، واختبارات حرارية، ومحاكاة دقيقة لبرمجيات التعاشق والحماية قبل التوريد للموقع.",
+                  "Raw water, permeate, and treated effluent are tested by accredited laboratories before committee handover, with results filed in the As-Built dossier.",
+                  "يتم تحليل المياه الخام ومياه المنتج والصرف المعالج في معامل معتمدة قبل الاستلام بواسطة اللجان، وتُحفظ النتائج ضمن ملف As-Built.",
                 )}
               </p>
             </div>

@@ -5,12 +5,11 @@ import {
   COMPANY_PHONE,
   COMPANY_PHONE_HREF,
   COMPANY_WHATSAPP_URL,
-  companyProfile,
+  COMPANY_PROFILE,
   RESPONSE_TIME,
   WORKING_HOURS,
   WORKING_HOURS_SHORT,
 } from "./company-facts";
-import { organizationSchema } from "./site-schema";
 
 const digits = (value: string) => value.replace(/\D/g, "");
 
@@ -27,7 +26,6 @@ it("shows, dials, messages and declares the same number", () => {
   expect(digits(COMPANY_PHONE.display)).toBe(digits(COMPANY_PHONE.e164));
   expect(COMPANY_PHONE_HREF).toBe("tel:" + COMPANY_PHONE.e164);
   expect(COMPANY_WHATSAPP_URL).toBe("https://wa.me/" + digits(COMPANY_PHONE.e164));
-  expect(organizationSchema.contactPoint[0]!.telephone).toBe(COMPANY_PHONE.e164);
 });
 
 it("states the same working hours and response time in both languages", () => {
@@ -53,14 +51,9 @@ it("keeps contact facts in one place instead of per-page copies", () => {
   expect(offenders).toEqual([]);
 });
 
-it("offers a company profile file that exists for each language", () => {
-  expect(companyProfile(false).href).toBe("/downloads/infeworks-company-profile_EN.pdf");
-  expect(companyProfile(true).href).toBe("/downloads/infeworks-company-profile_AR.pdf");
-  for (const isAr of [false, true]) {
-    const { href, download } = companyProfile(isAr);
-    expect(href.endsWith("/" + download)).toBe(true);
-    expect(existsSync("public" + href)).toBe(true);
-  }
+it("offers a company profile file that exists", () => {
+  expect(COMPANY_PROFILE.href.endsWith("/" + COMPANY_PROFILE.download)).toBe(true);
+  expect(existsSync("public" + COMPANY_PROFILE.href)).toBe(true);
 });
 
 it("keeps the static offline page on the same number", () => {

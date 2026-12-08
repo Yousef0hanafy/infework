@@ -12,11 +12,17 @@ export const COMPANY_PHONE = {
 export const COMPANY_PHONE_HREF = `tel:${COMPANY_PHONE.e164}`;
 export const COMPANY_WHATSAPP_URL = `https://wa.me/${COMPANY_PHONE.e164.slice(1)}`;
 
-/** The company profile in the page's language. */
-export function companyProfile(isAr: boolean) {
-  const file = `infeworks-company-profile_${isAr ? "AR" : "EN"}.pdf`;
-  return { href: `/downloads/${file}`, download: file };
-}
+export const COMPANY_SECOND_PHONE = {
+  e164: "+201118660042",
+  display: "+20 111 866 0042",
+} as const;
+export const COMPANY_SECOND_PHONE_HREF = `tel:${COMPANY_SECOND_PHONE.e164}`;
+
+/** The downloadable corporate portfolio, spread onto download links. */
+export const COMPANY_PROFILE = {
+  href: "/downloads/infeworks-company-profile.pdf",
+  download: "infeworks-company-profile.pdf",
+} as const;
 
 export const WORKING_HOURS: Bi = {
   en: "Sunday – Thursday, 09:00 AM – 04:00 PM (Cairo time)",

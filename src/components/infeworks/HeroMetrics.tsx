@@ -25,16 +25,16 @@ export default function HeroMetrics({ className }: { className?: string }) {
       >
         <span className="display-md text-2xl font-bold md:text-3xl text-white">20+</span>
         <span className="label-mono mt-1 text-xs" style={{ color: "var(--iw-dark-text-muted)" }}>
-          {t("Years of Integration", "عاماً من التكامل الهندسي")}
+          {t("Years since 2006", "عامًا منذ 2006")}
         </span>
       </div>
       <div
         className="flex flex-col border-s-2 ps-4"
         style={{ borderColor: "rgba(255, 255, 255, 0.2)" }}
       >
-        <span className="display-md text-2xl font-bold md:text-3xl text-white">6</span>
+        <span className="display-md text-2xl font-bold md:text-3xl text-white">18</span>
         <span className="label-mono mt-1 text-xs" style={{ color: "var(--iw-dark-text-muted)" }}>
-          {t("Specialized Sectors", "قطاعات هندسية متخصصة")}
+          {t("Governorates", "محافظة")}
         </span>
       </div>
       <div
@@ -42,10 +42,10 @@ export default function HeroMetrics({ className }: { className?: string }) {
         style={{ borderColor: "var(--iw-dark-accent)" }}
       >
         <span className="display-md text-2xl font-bold md:text-3xl text-[var(--iw-dark-accent)]">
-          {isAr ? "شاملة" : "Full"}
+          EPC + O&amp;M
         </span>
         <span className="label-mono mt-1 text-xs" style={{ color: "var(--iw-dark-text-muted)" }}>
-          {t("Contract Accountability", "المسؤولية التعاقدية")}
+          {t("Full-scope delivery", "تنفيذ متكامل وتشغيل")}
         </span>
       </div>
     </div>

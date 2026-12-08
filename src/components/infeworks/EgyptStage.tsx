@@ -1,3 +1,5 @@
+import type { MouseEvent } from "react";
+
 // Infeworks — authored SVG vector stage of Egypt.
 // Not a tile map: hand-plotted territory, coastlines, Nile ribbon and coordinate
 // graticule, with illuminated nodes for delivered projects. Governorate / city
@@ -12,6 +14,19 @@ export type StageNode = {
   sublabel?: string | null;
   dimmed?: boolean;
 };
+
+/** Field-presence point: drawn quieter than project nodes and not interactive. */
+export type StagePresence = {
+  id: string;
+  lat: number;
+  lng: number;
+  label: string;
+};
+
+export const PRESENCE_COLOR = "#c9a46a";
+
+/** How far from a project marker a tap still selects it, in screen pixels (finger-sized). */
+const TAP_REACH_PX = 28;
 
 /* ── projection ───────────────────────────────────────────────────────────── */
 const LON0 = 24;
@@ -156,18 +171,42 @@ const CITIES: { lng: number; lat: number; name: string; anchor?: "start" | "end"
 
 export default function EgyptStage({
   nodes = [],
+  presence = [],
   selectedId,
   onSelect,
   onHover,
   ariaLabel = "Map of Infeworks project locations across Egypt",
 }: {
   nodes?: StageNode[];
+  presence?: StagePresence[];
   selectedId?: string | null;
   onSelect?: (id: string) => void;
   /** Reports the hovered node with its position as a percentage of the stage box. */
   onHover?: (id: string | null, pos?: { x: number; y: number }) => void;
   ariaLabel?: string;
 }) {
+  // On phones the whole stage is scaled down, so each marker is only a few pixels
+  // wide. Pick the nearest visible marker (project or field presence) within a
+  // finger's reach instead of requiring a hit on the marker itself.
+  const selectNearest = (e: MouseEvent<SVGSVGElement>) => {
+    if (!onSelect) return;
+    const ctm = e.currentTarget.getScreenCTM();
+    if (!ctm || !ctm.a) return;
+    const pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(ctm.inverse());
+    const reach = Math.max(TAP_REACH_PX / ctm.a, 24);
+    const candidates = [...nodes.filter((n) => !n.dimmed), ...presence];
+    let bestId: string | null = null;
+    let bestDist = Infinity;
+    for (const c of candidates) {
+      const d = Math.hypot(px(c.lng) - pt.x, py(c.lat) - pt.y);
+      if (d < bestDist) {
+        bestDist = d;
+        bestId = c.id;
+      }
+    }
+    if (bestId && bestDist <= reach) onSelect(bestId);
+  };
+
   return (
     <svg
       viewBox={`0 0 ${VW} ${VH}`}
@@ -175,6 +214,7 @@ export default function EgyptStage({
       aria-label={ariaLabel}
       className="h-full w-full"
       preserveAspectRatio="xMidYMid meet"
+      onClick={selectNearest}
     >
       <defs>
         <linearGradient id="iw-land" x1="0" y1="0" x2="0.4" y2="1">
@@ -314,6 +354,33 @@ export default function EgyptStage({
         ))}
       </g>
 
+      {/* field presence (portfolio footprint) */}
+      <g pointerEvents="none" aria-hidden="true">
+        {presence.map((p) => {
+          const x = px(p.lng);
+          const y = py(p.lat);
+          const on = selectedId === p.id;
+          return (
+            <g key={p.id}>
+              {on ? (
+                <circle cx={x} cy={y} r="11" fill="none" stroke="#ffffff" strokeWidth="1.6" />
+              ) : null}
+              <circle
+                cx={x}
+                cy={y}
+                r="6.5"
+                fill="none"
+                stroke={PRESENCE_COLOR}
+                strokeOpacity="0.7"
+                strokeWidth="1.2"
+                pointerEvents="none"
+              />
+              <circle cx={x} cy={y} r="3" fill={PRESENCE_COLOR} pointerEvents="none" />
+            </g>
+          );
+        })}
+      </g>
+
       {/* project nodes */}
       {nodes.map((n) => {
         const x = px(n.lng);
@@ -327,7 +394,6 @@ export default function EgyptStage({
             tabIndex={0}
             aria-label={`${n.label}${n.sublabel ? ` — ${n.sublabel}` : ""}${n.count ? ` (${n.count} projects)` : ""}`}
             aria-pressed={on}
-            onClick={() => onSelect?.(n.id)}
             onMouseEnter={(e) => {
               if (!onHover) return;
               const svg = e.currentTarget.ownerSVGElement;

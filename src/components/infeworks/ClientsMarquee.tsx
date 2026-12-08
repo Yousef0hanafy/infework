@@ -96,11 +96,6 @@ export const CLIENTS: Client[] = [
     ar: "الهيئة القومية لمياه الشرب والصرف الصحي",
     category: "utilities",
     categoryLabel: { en: "Water Authority", ar: "مرفق المياه" },
-    projectHighlight: {
-      en: "Awlad El-Sheikh Potable Water Hub",
-      ar: "محطة رفع وتغذية أولاد الشيخ",
-      slug: "awlad-el-sheikh-pumping",
-    },
   },
   {
     id: "redSeaWater",
@@ -213,8 +208,8 @@ export const CLIENTS: Client[] = [
     category: "contractors",
     categoryLabel: { en: "Industrial Group", ar: "مجموعة صناعية" },
     projectHighlight: {
-      en: "Industrial & Electromechanical Packages",
-      ar: "حزم الأعمال الكهروميكانيكية والمنشآت",
+      en: "Industrial Plant & Utility Packages",
+      ar: "حزم أعمال المحطات والمرافق الصناعية",
     },
   },
   {

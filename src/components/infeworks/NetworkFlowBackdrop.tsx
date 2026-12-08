@@ -100,19 +100,6 @@ export default function NetworkFlowBackdrop() {
           }}
         />
       </div>
-
-      {/* Layer 2: Subtle Precision Grid */}
-      <div
-        className="absolute inset-0 opacity-25"
-        style={{
-          backgroundImage:
-            "linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 1px, transparent 1px)",
-          backgroundSize: "4rem 4rem",
-          maskImage: "radial-gradient(ellipse 90% 70% at 50% 50%, #000 60%, transparent 100%)",
-          WebkitMaskImage:
-            "radial-gradient(ellipse 90% 70% at 50% 50%, #000 60%, transparent 100%)",
-        }}
-      />
     </div>
   );
 }

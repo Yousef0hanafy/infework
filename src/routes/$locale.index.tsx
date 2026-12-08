@@ -12,7 +12,6 @@ import {
   Droplets,
   Gauge,
   Recycle,
-  ShieldCheck,
   Sprout,
   Zap,
   Route as RouteIcon,
@@ -20,15 +19,15 @@ import {
 } from "lucide-react";
 
 import BlueprintBackdrop from "@/components/infeworks/BlueprintBackdrop";
-import NetworkFlowBackdrop from "@/components/infeworks/NetworkFlowBackdrop";
+import HeroShowcase, { HeroAmbientBackdrop } from "@/components/infeworks/HeroShowcase";
 import Reveal from "@/components/infeworks/Reveal";
 import { useSpotlight } from "@/lib/spotlight";
 import LifecycleFlow from "@/components/infeworks/LifecycleFlow";
 import ImpactMap from "@/components/infeworks/ImpactMap";
 import ClientsMarquee from "@/components/infeworks/ClientsMarquee";
 import SuppliersShowcase from "@/components/infeworks/SuppliersShowcase";
-import { getSector, SECTORS } from "@/lib/sectors";
-import { companyProfile } from "@/lib/company-facts";
+import { SECTORS } from "@/lib/sectors";
+import { COMPANY_PROFILE } from "@/lib/company-facts";
 import { getProjectMeta } from "@/lib/project-meta";
 
 import { getPublicProjects, getSiteSettings } from "@/lib/public.functions";
@@ -101,10 +100,6 @@ const SECTOR_BENCHMARKS: Record<string, { en: string; ar: string }> = {
     en: "Food City Industrial Wastewater",
     ar: "محطة معالجة الصرف بالمدينة الغذائية",
   },
-  "pumping-wells": {
-    en: "Toshka Multi-Station System (22 Hubs)",
-    ar: "منظومة محطات رفع توشكى (22 محطة)",
-  },
   "infrastructure-networks": {
     en: "Arish Airport Regional Trunk Lines",
     ar: "خطوط نقل مياه مطار العريش الإقليمية",
@@ -113,52 +108,27 @@ const SECTOR_BENCHMARKS: Record<string, { en: string; ar: string }> = {
     en: "Qabs Min Nour Grand Mosque",
     ar: "جامع ومجمع قبس من نور",
   },
-  "industrial-mep": {
-    en: "Shubra Shahab Industrial Agro-Effluent Plant",
-    ar: "محطة معالجة الصرف الصناعي بشبرا شهاب",
-  },
 };
 
-const METRICS = [
-  {
-    value: "20+",
-    en: "Years of Engineering Delivery",
-    ar: "عاماً من الخبرة والتنفيذ الهندسي",
+const PROJECT_SECTORS: Record<string, { en: string; ar: string }> = {
+  "sadat-city-ro": { en: "Water & Desalination", ar: "المياه والتحلية" },
+  "multi-site-desalination-purification": { en: "Water & Desalination", ar: "المياه والتحلية" },
+  "toshka-pumping-stations": { en: "Water & Wastewater", ar: "المياه والصرف الصحي" },
+  "shubra-shahab-industrial-wastewater": {
+    en: "Industrial Wastewater",
+    ar: "معالجة الصرف الصناعي",
   },
-  {
-    value: "50+",
-    en: "Infrastructure Projects Delivered",
-    ar: "مشروع بنية تحتية منفذ ومشغل",
-  },
-  {
-    value: "100%",
-    en: "Integrated In-House Delivery",
-    ar: "تنفيذ ذاتي متكامل",
-  },
-];
+  "food-city-treatment": { en: "Wastewater Treatment", ar: "معالجة مياه الصرف" },
+  "arish-water-supply": { en: "Infrastructure Networks", ar: "شبكات المرافق والبنية التحتية" },
+  "ameriya-cold-storage": { en: "Civil & Buildings", ar: "الإنشاءات المدنية والمعمارية" },
+  "qabs-min-nour-mosque": { en: "Civil & Buildings", ar: "الإنشاءات المدنية والمعمارية" },
+};
 
-const TELEMETRY = [
-  {
-    icon: ShieldCheck,
-    en: "Civil & Infrastructure Works",
-    ar: "بنية تحتية ومقاولات عامة",
-    subEn: "General contracting for major state infrastructure",
-    subAr: "مقاولات عامة لمشروعات البنية التحتية الكبرى للدولة",
-  },
-  {
-    icon: Droplets,
-    en: "Water, Wastewater & Irrigation",
-    ar: "محطات المعالجة والصرف والري",
-    subEn: "Treatment plants, RO desalination & agri networks",
-    subAr: "محطات معالجة وتحلية وشبكات ري زراعي واستصلاح أراضي",
-  },
-  {
-    icon: Zap,
-    en: "Electromechanical",
-    ar: "كهروميكانيكا",
-    subEn: "Large-scale pumping hubs & automation systems",
-    subAr: "محطات رفع كبرى وأنظمة تحكم آلي متكاملة",
-  },
+const HERO_STATS = [
+  { value: "20+", en: "Years since 2006", ar: "عامًا منذ 2006" },
+  { value: "50+", en: "Delivered projects", ar: "مشروعًا منفذًا" },
+  { value: "18", en: "Governorates", ar: "محافظة" },
+  { value: "EPC + O&M", en: "Full-scope delivery", ar: "تنفيذ متكامل وتشغيل" },
 ];
 
 const TRUST = [
@@ -230,7 +200,7 @@ function LocaleHome() {
     inLanguage: isAr ? "ar-EG" : "en-EG",
     description: isAr
       ? "المقاول الهندسي المتكامل لتنفيذ محطات معالجة المياه والصرف والشبكات في مصر"
-      : "Turnkey EPC contractor for water, wastewater, civil infrastructure, and electromechanical engineering in Egypt.",
+      : "Turnkey EPC contractor for water, wastewater, infrastructure networks, and turnkey civil works in Egypt.",
   };
 
   return (
@@ -243,97 +213,55 @@ function LocaleHome() {
       />
       {/* SECTION A — HERO */}
       <section className="iw-section-dark relative overflow-hidden">
-        <NetworkFlowBackdrop />
-        <div className="relative mx-auto w-full max-w-[1400px] px-6 pt-32 pb-0 md:px-10 md:pt-44">
-          <p className="iw-tag label-mono">
-            {t("Class-A Infrastructure EPC Contractor", "مقاول فئة أولى لمشروعات البنية التحتية")}
-          </p>
-          <h1 className="display-xl mt-8 max-w-5xl text-[clamp(2.25rem,6.4vw,5.5rem)]">
-            {t(
-              "Engineering & Constructing Egypt's Critical Water Infrastructure.",
-              "هندسة وتشييد البنية التحتية القومية للمياه والمشروعات الكهروميكانيكية.",
-            )}
-          </h1>
-          <p
-            className="body-reading mt-8 max-w-3xl text-lg"
-            style={{ color: "var(--iw-dark-text-muted)" }}
-          >
-            {t(
-              "Turnkey EPC contractor delivering Large-scale water treatment, wastewater treatment, civil infrastructure, and industrial electromechanical infrastructure across Egypt.",
-              "المقاول العام لتنفيذ محطات معالجة وتنقية المياه، شبكات المرافق والأعمال المدنية، ومحطات الرفع الكبرى والأنظمة الكهروميكانيكية في مصر منذ عام 2006.",
-            )}
-          </p>
-
-          {/* Command-centre telemetry badges */}
-          <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {TELEMETRY.map((item) => {
-              const Icon = item.icon;
-              return (
-                <div key={item.en} className="iw-reveal">
-                  <div
-                    className="flex items-start gap-4 rounded-lg border px-6 py-5 transition-all duration-300 backdrop-blur-md hover:-translate-y-1 hover:border-[var(--iw-dark-accent)] hover:shadow-[0_8px_32px_-12px_color-mix(in_oklab,var(--iw-dark-accent)_40%,transparent)]"
-                    style={{
-                      backgroundColor: "color-mix(in oklab, var(--iw-dark-bg) 60%, transparent)",
-                      borderColor: "var(--iw-dark-border)",
-                    }}
-                  >
-                    <Icon
-                      className="mt-0.5 h-5 w-5 shrink-0 transition-transform duration-500 group-hover:scale-110"
-                      style={{ color: "var(--iw-dark-accent)" }}
-                      aria-hidden="true"
-                    />
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <span className="relative flex h-2 w-2">
-                          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--iw-dark-accent)] opacity-75"></span>
-                          <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--iw-dark-accent)]"></span>
-                        </span>
-                        <p
-                          className="label-mono text-[13px]"
-                          style={{ color: "var(--iw-dark-text)" }}
-                        >
-                          {t(item.en, item.ar)}
-                        </p>
-                      </div>
-                      <p
-                        className="mt-2 text-xs leading-relaxed"
-                        style={{ color: "var(--iw-dark-text-muted)" }}
-                      >
-                        {t(item.subEn, item.subAr)}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          <div className="mt-14 flex flex-col items-stretch gap-4 pb-24 sm:flex-row sm:items-center sm:gap-5">
-            <Link
-              to="/$locale/contact"
-              params={{ locale }}
-              className="inline-flex w-full justify-center sm:w-auto items-center gap-3 rounded-sm px-8 py-4 text-sm font-semibold tracking-wide uppercase transition-all duration-300 hover:-translate-y-0.5 hover:bg-[var(--iw-accent-hover)] hover:shadow-[0_16px_36px_-12px_color-mix(in_oklab,var(--iw-accent)_75%,transparent)]"
-              style={{ backgroundColor: "var(--iw-accent)", color: "#ffffff" }}
+        <HeroAmbientBackdrop isAr={isAr} />
+        <div className="relative mx-auto grid w-full max-w-[1400px] items-center gap-x-14 gap-y-10 px-6 pt-12 pb-14 md:px-10 md:pt-20 md:pb-20 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <p className="iw-tag label-mono">
+              {t("Class-A Infrastructure EPC Contractor", "مقاول فئة أولى لمشروعات البنية التحتية")}
+            </p>
+            <h1 className="display-xl mt-6 text-[clamp(2.1rem,4.4vw,4.1rem)]">
+              {t(
+                "Engineering & Constructing Egypt's Critical Water Infrastructure.",
+                "هندسة وتشييد البنية التحتية القومية للمياه والصرف الصحي.",
+              )}
+            </h1>
+            <p
+              className="body-reading mt-6 max-w-2xl text-base md:text-lg"
+              style={{ color: "var(--iw-dark-text-muted)" }}
             >
-              {t("Submit Technical Enquiry", "طلب استفسار فني")}
-              <ArrowRight className="h-4 w-4 rtl:rotate-180" />
-            </Link>
-            <Link
-              to="/$locale/work"
-              params={{ locale }}
-              className="inline-flex w-full justify-center sm:w-auto items-center gap-3 rounded-sm border px-8 py-4 text-sm font-semibold tracking-wide uppercase transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--iw-dark-accent)]"
-              style={{
-                backgroundColor: "color-mix(in oklab, var(--iw-dark-bg) 85%, #000)",
-                borderColor: "var(--iw-dark-border)",
-                color: "var(--iw-dark-text)",
-              }}
-            >
-              {t("Explore Portfolio", "استكشف المشروعات")}
-              <ArrowRight className="h-4 w-4 rtl:rotate-180" />
-            </Link>
+              {t(
+                "Turnkey EPC contractor delivering large-scale water treatment, municipal and industrial wastewater treatment, infrastructure networks, and turnkey civil works across Egypt.",
+                "المقاول العام لتنفيذ محطات معالجة وتنقية المياه، ومعالجة الصرف الصحي والصناعي، وشبكات المرافق، والأعمال المدنية المتكاملة في مصر منذ عام 2006.",
+              )}
+            </p>
+
+            <div className="mt-9 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-4">
+              <Link
+                to="/$locale/contact"
+                params={{ locale }}
+                className="inline-flex w-full justify-center sm:w-auto items-center gap-3 rounded-sm px-7 py-4 text-sm font-semibold tracking-wide uppercase transition-all duration-300 hover:-translate-y-0.5 hover:bg-[var(--iw-accent-hover)] hover:shadow-[0_16px_36px_-12px_color-mix(in_oklab,var(--iw-accent)_75%,transparent)]"
+                style={{ backgroundColor: "var(--iw-accent)", color: "#ffffff" }}
+              >
+                {t("Submit Technical Enquiry", "طلب استفسار فني")}
+                <ArrowRight className="h-4 w-4 rtl:rotate-180" />
+              </Link>
+              <Link
+                to="/$locale/work"
+                params={{ locale }}
+                className="inline-flex w-full justify-center sm:w-auto items-center gap-3 rounded-sm border px-7 py-4 text-sm font-semibold tracking-wide uppercase transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--iw-dark-accent)]"
+                style={{
+                  backgroundColor: "color-mix(in oklab, var(--iw-dark-bg) 85%, #000)",
+                  borderColor: "var(--iw-dark-border)",
+                  color: "var(--iw-dark-text)",
+                }}
+              >
+                {t("Explore Portfolio", "استكشف المشروعات")}
+                <ArrowRight className="h-4 w-4 rtl:rotate-180" />
+              </Link>
+            </div>
             <a
-              {...companyProfile(isAr)}
-              className="label-mono inline-flex w-full justify-center sm:w-auto items-center gap-3 px-3 py-4 underline-offset-8 transition-colors hover:underline"
+              {...COMPANY_PROFILE}
+              className="label-mono mt-4 inline-flex items-center gap-2 py-2 text-xs underline-offset-8 transition-colors hover:underline"
               style={{ color: "var(--iw-dark-accent)" }}
             >
               <Download className="h-3.5 w-3.5" aria-hidden="true" />
@@ -341,54 +269,33 @@ function LocaleHome() {
             </a>
           </div>
 
-          {/* Scroll datum cue */}
-          <a
-            href="#clients-section"
-            className="group inline-flex items-center gap-4 pb-14 transition-opacity hover:opacity-100 focus:outline-none"
-            style={{ color: "var(--iw-dark-text-muted)" }}
-            aria-label={t("Scroll to clients section", "الانتقال لقسم العملاء")}
-          >
-            <span className="label-mono text-[10px] tracking-[0.24em] uppercase transition-colors group-hover:text-[var(--iw-dark-accent)]">
-              {t("Scroll", "انزل للأسفل")}
-            </span>
-            <span
-              className="relative h-px w-24 overflow-hidden"
-              style={{
-                backgroundColor: "color-mix(in oklab, var(--iw-dark-text-muted) 35%, transparent)",
-              }}
+          <div className="lg:col-span-5 lg:row-span-2">
+            <HeroShowcase locale={locale} isAr={isAr} />
+          </div>
+          <div className="lg:col-span-7">
+            {/* Evidence strip — figures from the 2026 corporate portfolio */}
+            <dl
+              className="grid grid-cols-2 gap-y-6 border-t pt-8 sm:grid-cols-4"
+              style={{ borderColor: "var(--iw-dark-border)" }}
             >
-              <span
-                className="iw-scroll-trace absolute inset-y-0 w-8"
-                style={{
-                  background:
-                    "linear-gradient(90deg, transparent, var(--iw-dark-accent), transparent)",
-                }}
-              />
-            </span>
-          </a>
-        </div>
-
-        {/* Evidence metrics bar */}
-        <div className="relative border-t" style={{ borderColor: "var(--iw-dark-border)" }}>
-          <div className="mx-auto grid w-full max-w-[1400px] grid-cols-1 md:grid-cols-3">
-            {METRICS.map((item, i) => (
-              <div
-                key={item.value}
-                className={`group relative px-6 py-10 transition-colors duration-500 hover:bg-[color-mix(in_oklab,var(--iw-dark-accent)_6%,transparent)] md:px-10 ${i > 0 ? "border-t md:border-t-0 md:border-s" : ""}`}
-                style={{ borderColor: "var(--iw-dark-border)" }}
-              >
-                <p className="display-lg iw-text-glow text-[clamp(2.5rem,5vw,3.75rem)]">
-                  {item.value}
-                </p>
-                <p className="mt-4 text-sm" style={{ color: "var(--iw-dark-text-muted)" }}>
-                  {t(item.en, item.ar)}
-                </p>
-                <span
-                  className="mt-6 block h-px w-10 origin-left rtl:origin-right transition-transform duration-500 group-hover:scale-x-[4]"
-                  style={{ backgroundColor: "var(--iw-dark-accent)" }}
-                />
-              </div>
-            ))}
+              {HERO_STATS.map((item) => (
+                <div key={item.value} className="pe-4">
+                  <dt className="sr-only">{t(item.en, item.ar)}</dt>
+                  <dd>
+                    <span className="display-lg iw-text-glow block whitespace-nowrap text-[clamp(1.6rem,2.6vw,2.25rem)] leading-none">
+                      {item.value}
+                    </span>
+                    <span
+                      className="mt-2 block text-xs leading-snug md:text-sm"
+                      style={{ color: "var(--iw-dark-text-muted)" }}
+                      aria-hidden="true"
+                    >
+                      {t(item.en, item.ar)}
+                    </span>
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </div>
       </section>
@@ -435,7 +342,7 @@ function LocaleHome() {
             />
           </Reveal>
           <div
-            className="mt-16 grid grid-cols-1 gap-8 border-t-0 border-s-0 sm:gap-0 sm:border-t sm:border-s sm:grid-cols-2 lg:grid-cols-3"
+            className="mt-16 grid grid-cols-1 gap-8 border-t-0 border-s-0 sm:gap-0 sm:border-t sm:border-s sm:grid-cols-2 lg:grid-cols-4"
             style={{ borderColor: "var(--iw-border)" }}
           >
             {SECTORS.map((s) => {
@@ -533,8 +440,7 @@ function LocaleHome() {
           <div className="mt-16 grid grid-cols-1 gap-8 lg:grid-cols-12">
             {featured.map((p, idx) => {
               const meta = getProjectMeta(p.slug);
-              // Same sector the catalogue files this project under, not a per-page label.
-              const sectorInfo = p.capability_slugs?.map(getSector).find(Boolean);
+              const sectorInfo = PROJECT_SECTORS[p.slug];
               const isHeroCard = idx === 0;
               const isCompanionCard = idx === 1;
               const isGrandShowcase = idx === 5;
@@ -873,8 +779,8 @@ function LocaleHome() {
               style={{ color: "var(--iw-text-secondary)" }}
             >
               {t(
-                "Direct partnerships with world-class international manufacturers for high-pressure pumps, RO membranes, valves, electrical panels, and SCADA automation.",
-                "شراكات مباشرة مع كبرى المصانع العالمية المعتمدة لمضخات الضغط العالي، أغشية التناضح العكسي، المحابس، اللوحات الكهربائية، وأنظمة التحكم والسكادا.",
+                "Direct partnerships with world-class international manufacturers for high-pressure pumps, RO membranes, valves, electrical panels, and instrumentation.",
+                "شراكات مباشرة مع كبرى المصانع العالمية المعتمدة لمضخات الضغط العالي، أغشية التناضح العكسي، المحابس، اللوحات الكهربائية، وأجهزة القياس.",
               )}
             </p>
           </Reveal>

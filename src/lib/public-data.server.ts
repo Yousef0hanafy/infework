@@ -11,6 +11,7 @@ import {
   isCatalogueTransportError,
 } from "./published-catalogue";
 import type { Database } from "@/integrations/supabase/types";
+import { remapRetiredSectors, RETIRED_SECTORS } from "./sectors";
 import type {
   PublicCapability,
   PublicClaim,
@@ -23,6 +24,7 @@ import type {
 } from "./public-types";
 
 const publicFetch = createBoundedFetch({ timeoutMs: 2000, backoffMs: 15000 });
+
 function isLegacySchemaError(error: { code?: string }) {
   return error.code === "42703" || error.code === "PGRST204";
 }
@@ -133,10 +135,7 @@ function toProject(
       : { title_en: cleanProjectTitle(row.title) }),
     ...titles,
   };
-  let finalCapabilitySlugs = capability_slugs;
-  if (row.slug === "toshka-pumping-stations") {
-    finalCapabilitySlugs = ["wastewater", ...capability_slugs.filter((s) => s !== "pumping-wells")];
-  }
+  const finalCapabilitySlugs = remapRetiredSectors(row.slug, capability_slugs);
 
   return {
     project_id: row.project_id,
@@ -572,7 +571,7 @@ export async function fetchCapabilities(): Promise<PublicCapability[]> {
       console.error("[Infeworks] fetchCapabilities failed", error.message);
       throw error;
     }
-    return data ?? [];
+    return (data ?? []).filter((c) => !(c.slug in RETIRED_SECTORS));
   } catch (err) {
     console.error("[Infeworks] fetchCapabilities exception", err);
     if (isCatalogueTransportError(err)) return getSnapshotCapabilities();

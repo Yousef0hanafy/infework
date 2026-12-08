@@ -107,8 +107,8 @@ const SCOPE_TYPES = [
   },
   {
     value: "mep",
-    en: "Electromechanical & SCADA Automation",
-    ar: "أعمال كهروميكانيكية وتحكم سكادا",
+    en: "Process Equipment, Panels & Controls",
+    ar: "معدات المحطات واللوحات وأنظمة التحكم",
   },
   { value: "om", en: "Operation & Maintenance (O&M)", ar: "عقود التشغيل والصيانة المتخصصة" },
   {
@@ -138,8 +138,8 @@ const SUPPLIER_CATEGORIES = [
   },
   {
     value: "automation",
-    en: "SCADA, PLC & Instrumentation",
-    ar: "أنظمة سكادا وأجهزة القياس والتحكم",
+    en: "Instrumentation & Control Panels",
+    ar: "أجهزة القياس ولوحات التحكم",
   },
   {
     value: "chemicals",

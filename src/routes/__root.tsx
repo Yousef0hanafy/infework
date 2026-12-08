@@ -139,7 +139,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Infeworks (International for Engineering Works) — turnkey EPC contractor for water, wastewater, civil infrastructure, and electromechanical infrastructure in Egypt since 2006.",
+          "Infeworks (International for Engineering Works) — turnkey EPC contractor for water, wastewater, infrastructure networks, and turnkey civil works in Egypt since 2006.",
       },
       { name: "author", content: "Infeworks" },
       {
@@ -151,7 +151,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         property: "og:description",
         content:
-          "Turnkey engineering contractor delivering water treatment, desalination, wastewater networks, pumping stations, and industrial electromechanical systems across Egypt.",
+          "Turnkey engineering contractor delivering water treatment, desalination, municipal and industrial wastewater treatment, infrastructure networks, and turnkey civil works across Egypt.",
       },
       { property: "og:type", content: "website" },
       { property: "og:image", content: "https://www.infeworks.com/logo.png" },

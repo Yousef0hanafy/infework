@@ -1,4 +1,3 @@
-import { COMPANY_PHONE } from "./company-facts";
 import { COMPANY_SOCIAL_PROFILES } from "./company-media";
 
 export const organizationSchema = {
@@ -12,7 +11,7 @@ export const organizationSchema = {
   logo: "https://www.infeworks.com/logo.png",
   foundingDate: "2006",
   description:
-    "Turnkey EPC contractor for water, wastewater, civil infrastructure, and electromechanical engineering in Egypt.",
+    "Turnkey EPC contractor for water, wastewater, infrastructure networks, and turnkey civil works in Egypt.",
   address: {
     "@type": "PostalAddress",
     streetAddress: "313 Zahraa Nasr City",
@@ -22,7 +21,7 @@ export const organizationSchema = {
   contactPoint: [
     {
       "@type": "ContactPoint",
-      telephone: COMPANY_PHONE.e164,
+      email: "info@infeworks.com",
       contactType: "customer support",
       availableLanguage: ["Arabic", "English"],
     },

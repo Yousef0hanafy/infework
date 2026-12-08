@@ -9,34 +9,34 @@
       "locale": "en",
       "title": "Sadat City RO Desalination Plant",
       "challenge": "High-purity food-grade process water required for the Macaroni and Biscuit Factories Complex, transforming brackish groundwater into strict food-contact standard water without production interruption.",
-      "outcome": "Delivered 1,500 m³/day two-pass RO facility with energy recovery, automated CIP, and continuous SCADA monitoring under full operational management.",
+      "outcome": "Delivered a hygienic twin-train brackish-water RO plant — multimedia and activated-carbon pre-treatment, SS304 membrane skids with DOW FilmTec elements, SS316L product storage, dual UV sterilization and automated CIP under PLC monitoring — followed by two years of plant operation and maintenance.",
       "created_at": "2026-08-26T12:24:31.449519+00:00"
     },
     {
       "project_id": "a1111111-1111-4111-8111-111111111111",
       "slug": "sadat-city-ro",
       "locale": "ar",
-      "title": "محطة تحلية مياه البحر بالسادات (1500 م³/يوم)",
+      "title": "محطة تحلية مياه بالتناضح العكسي — مدينة السادات",
       "challenge": "توفير مياه عمليات عالية النقاوة مطابقة للاشتراطات الغذائية لمجمع مصانع المكرونة والبسكويت، من مصدر مياه جوفية قليلة الملوحة دون توقف لخطوط الإنتاج.",
-      "outcome": "تنفيذ وتشغيل محطة تحلية بطاقة 1,500 م³/يوم بنظام التناضح العكسي ثنائي المراحل، مع استرجاع الطاقة والغسيل الكيميائي الآلي والتحكم الإشرافي SCADA.",
+      "outcome": "تنفيذ محطة تحلية صحية بخطين متوازيين للتناضح العكسي — معالجة أولية بمرشحات متعددة الوسائط والكربون النشط، ووحدات أغشية من الصلب SS304 بعناصر DOW FilmTec، وخزانات منتج من الصلب SS316L، وتعقيم مزدوج بالأشعة فوق البنفسجية، وغسيل كيميائي آلي تحت مراقبة PLC — يعقبها عامان من التشغيل والصيانة.",
       "created_at": "2026-08-26T12:24:31.449519+00:00"
     },
     {
       "project_id": "b2222222-2222-4222-8222-222222222222",
       "slug": "toshka-pumping-stations",
       "locale": "en",
-      "title": "Toshka Agricultural Water & Wastewater Stations",
-      "challenge": "Critical desert climate lifting, pumping, and distribution infrastructure to support strategic agricultural reclamation in Toshka, managing extreme ambient temperatures and high hydraulic heads.",
-      "outcome": "Completed mechanical, electrical, and hydraulic stations with heavy-duty pump sets, basket screens, and automated discharge controls.",
+      "title": "Toshka & East Owinat Potable Water & Wastewater Stations (22 + 22)",
+      "challenge": "Remote agricultural settlements, central farm hubs and the strategic 64,000-tonne potato-seed cold-storage complex across Toshka and East Owinat needed decentralized potable water purification and sewage treatment — engineered for extreme desert temperatures and long supply lines.",
+      "outcome": "Turnkey engineering, factory fabrication, desert mobilization, installation and commissioning of 22 potable water purification stations and 22 biological sewage treatment stations — including a dedicated MBBR plant for the cold-storage complex — with laboratory-verified water quality, As-Built documentation and committee acceptance.",
       "created_at": "2026-08-26T12:24:31.449519+00:00"
     },
     {
       "project_id": "b2222222-2222-4222-8222-222222222222",
       "slug": "toshka-pumping-stations",
       "locale": "ar",
-      "title": "محطات المياه والصرف الزراعي بتوشكى",
-      "challenge": "بنية تحتية استراتيجية للرفع والضخ والتوزيع لدعم مشروعات الاستصلاح الزراعي في توشكى تحت ظروف مناخية صحراوية قاسية وفروق مناسيب هيدروليكية عالية.",
-      "outcome": "استكمال وتدشين محطات ميكانيكية وكهربائية ومحطات رفع مع طلمبات الخدمة الشاقة ومصافي حجز الشوائب وأنظمة التحكم الآلي في التصرف.",
+      "title": "محطات مياه الشرب والصرف الصحي — توشكى وشرق العوينات (22 + 22 محطة)",
+      "challenge": "احتاجت التجمعات الزراعية النائية ومراكز المزارع الرئيسية ومجمع تخزين تقاوي البطاطس المبرد بسعة 64,000 طن في توشكى وشرق العوينات إلى محطات لا مركزية لتنقية مياه الشرب ومعالجة الصرف الصحي، مصممة لدرجات الحرارة الصحراوية القاسية وخطوط الإمداد الطويلة.",
+      "outcome": "تنفيذ متكامل يشمل التصميم والتصنيع بالورش والتعبئة الصحراوية والتركيب والتشغيل التجريبي لعدد 22 محطة تنقية مياه شرب و22 محطة معالجة صرف صحي بيولوجية — منها محطة MBBR مخصصة لمجمع التبريد — مع التحقق المعملي من جودة المياه ومستندات As-Built واستلام اللجان.",
       "created_at": "2026-08-26T12:24:31.449519+00:00"
     },
     {
@@ -97,18 +97,18 @@
       "project_id": "f6666666-6666-4666-8666-666666666666",
       "slug": "awlad-el-sheikh-pumping",
       "locale": "en",
-      "title": "Awlad El-Sheikh Potable Water Pumping Station",
-      "challenge": "A village supply network in Sohag required a pumping station sized for peak demand with redundancy for continuous service.",
-      "outcome": "Station built, electromechanically equipped and commissioned with standby capacity and remote monitoring.",
+      "title": "Awlad El-Sheikh 10.4 km Sewage Force Main & Deep Lift Station",
+      "challenge": "Under the national Hayah Karima (Decent Life) rural sanitation programme, Awlad El-Sheikh and the surrounding villages of Dar El-Salam, Sohag, needed a deep sewage lift station and a pressurized force main to carry flows across agricultural corridors and village roads to the regional treatment outfall — built in high-water-table Nile Valley soils.",
+      "outcome": "Executed 10,400 linear metres of pressurized sewage force main — route survey, trench shoring, sand bedding, thrust blocks, air-release and washout chambers, and witnessed hydrostatic testing — together with a deep circular reinforced-concrete lift station caisson built under controlled dewatering with sulphate-resisting concrete, external hot-applied bitumen insulation and internal acid-resistant lining.",
       "created_at": "2026-08-26T15:33:38.416462+00:00"
     },
     {
       "project_id": "f6666666-6666-4666-8666-666666666666",
       "slug": "awlad-el-sheikh-pumping",
       "locale": "ar",
-      "title": "محطة ضخ مياه الشرب — أولاد الشيخ",
-      "challenge": "احتاجت شبكة تغذية قروية بسوهاج إلى محطة ضخ بسعة تغطي الأحمال القصوى مع احتياطي لاستمرار الخدمة.",
-      "outcome": "تم إنشاء المحطة وتجهيزها كهروميكانيكياً وتشغيلها تجريبياً بوجود وحدات احتياطية ومراقبة عن بُعد.",
+      "title": "خط طرد صرف صحي بطول 10.4 كم ومحطة رفع عميقة — أولاد الشيخ",
+      "challenge": "ضمن المبادرة الرئاسية «حياة كريمة» للصرف الصحي الريفي، احتاجت أولاد الشيخ والقرى المحيطة بمركز دار السلام بمحافظة سوهاج إلى محطة رفع صرف صحي عميقة وخط طرد مضغوط ينقل التصرفات عبر الأراضي الزراعية وطرق القرى حتى مخرج المعالجة الإقليمي، وذلك في تربة وادي النيل ذات منسوب المياه الجوفية المرتفع.",
+      "outcome": "تنفيذ 10,400 متر طولي من خط طرد الصرف الصحي المضغوط — من رفع المسار وسند جوانب الحفر والفرشة الرملية وكتل الارتكاز إلى غرف الهواء والغسيل واختبار الضغط الهيدروليكي بحضور الاستشاري — إلى جانب بيارة رفع دائرية عميقة من الخرسانة المسلحة نُفذت تحت نزح مياه منضبط بخرسانة مقاومة للكبريتات وعزل بيتوميني خارجي على الساخن وتبطين داخلي مقاوم للأحماض.",
       "created_at": "2026-08-26T15:33:38.416462+00:00"
     },
     {
@@ -133,7 +133,7 @@
       "project_id": "841fb61a-c5fd-5e49-b54f-8cfef5f8e421",
       "slug": "sisi-city-wastewater",
       "locale": "en",
-      "title": "Sadat City Gravity Sewer & Storm Drainage Network",
+      "title": "Al-Salam City Gravity Sewer & Storm Drainage Network",
       "challenge": "A major urban development in North Sinai required comprehensive underground utility infrastructure, demanding gravity wastewater collection and stormwater drainage networks built under strict depth and soil compaction tolerances.",
       "outcome": "Turnkey supply, trench excavation, pipe laying, manhole construction, and hydrostatic pressure testing delivered in-house with full engineering supervision sign-off.",
       "created_at": "2026-08-30T12:39:27.677616+00:00"
@@ -142,7 +142,7 @@
       "project_id": "841fb61a-c5fd-5e49-b54f-8cfef5f8e421",
       "slug": "sisi-city-wastewater",
       "locale": "ar",
-      "title": "شبكات الصرف الصحي وتصريف الأمطار — مدينة السادات",
+      "title": "شبكات الصرف الصحي وتصريف الأمطار — مدينة السلام",
       "challenge": "تطلب مشروع التطوير العمراني بشمال سيناء تنفيذ بنية تحتية متكاملة لشبكات الصرف الصحي السطحي والانحداري مع تصريف مياه الأمطار وفق مواصفات هيدروليكية صارمة.",
       "outcome": "تنفيذ أعمال التوريد والحفر وتمديد خطوط الانحدار وبناء غرف التفتيش والمطابق واختبارات الضغط الهيدروليكي بأطقمنا الذاتية وتسليمها لاعتماد الاستشاري.",
       "created_at": "2026-08-30T12:39:27.677616+00:00"
@@ -333,7 +333,7 @@
       "locale": "en",
       "title": "Toshka Agricultural Reclamation Pumping Stations (Contract 39-2022)",
       "challenge": "National strategic wheat and crop cultivation in Toshka called for the turnkey construction of 2 high-capacity booster water pumping and drainage stations under Contract 39-2022.",
-      "outcome": "Completed civil station structures, installed horizontal and vertical pump sets, built intake screening, and commissioned automated SCADA controls.",
+      "outcome": "Completed civil station structures, installed horizontal and vertical pump sets, built intake screening, and commissioned automated control panels.",
       "created_at": "2026-08-30T12:46:57.078538+00:00"
     },
     {
@@ -342,15 +342,15 @@
       "locale": "ar",
       "title": "محطات مياه وصرف توشكى للاستصلاح الزراعي (عقد 39-2022)",
       "challenge": "تطلب مشروع زراعة المحاصيل الاستراتيجية والقمح بتوشكى إنشاء محطتي رفع مياه وصرف زراعي متكاملتين بموجب عقد رقم 39-2022.",
-      "outcome": "إنجاز الأعمال الإنشائية للمحطات وتوريد وتركيب مجموعات الضخ الأفقية والرأسية والمصافي الميكانيكية وأنظمة التحكم سكادا.",
+      "outcome": "إنجاز الأعمال الإنشائية للمحطات وتوريد وتركيب مجموعات الضخ الأفقية والرأسية والمصافي الميكانيكية ولوحات التحكم الآلي.",
       "created_at": "2026-08-30T12:46:57.078538+00:00"
     },
     {
       "project_id": "ab0c289e-7195-54d0-bc61-7670118cf0cd",
       "slug": "sisi-city-water-supply-network",
       "locale": "en",
-      "title": "Sadat City Strategic Potable Water Supply & Distribution Network",
-      "challenge": "Providing permanent potable water supply across the extensive development zones of Sadat City in North Sinai demanded high-pressure transmission mains, storage reservoir interties, and neighborhood distribution loops under Contract 2025-Water.",
+      "title": "Al-Salam City Strategic Potable Water Supply & Distribution Network",
+      "challenge": "Providing permanent potable water supply across the extensive development zones of Al-Salam City in North Sinai demanded high-pressure transmission mains, storage reservoir interties, and neighborhood distribution loops under Contract 2025-Water.",
       "outcome": "Supplied, laid, and hydrostatically tested high-diameter ductile iron and HDPE water mains with air/gate valve chambers and booster connections.",
       "created_at": "2026-08-30T12:47:24.900278+00:00"
     },
@@ -358,8 +358,8 @@
       "project_id": "ab0c289e-7195-54d0-bc61-7670118cf0cd",
       "slug": "sisi-city-water-supply-network",
       "locale": "ar",
-      "title": "شبكة التغذية بمياه الشرب وخطوط النقل — مدينة السادات (عقد المياه)",
-      "challenge": "تطلب إمداد مدينة السادات بشمال سيناء بمياه الشرب تنفيذ خطوط نقل رئيسية وشبكات توزيع فرعية والربط مع الخزانات الاستراتيجية بموجب عقد المياه.",
+      "title": "شبكة التغذية بمياه الشرب وخطوط النقل — مدينة السلام (عقد المياه)",
+      "challenge": "تطلب إمداد مدينة السلام بشمال سيناء بمياه الشرب تنفيذ خطوط نقل رئيسية وشبكات توزيع فرعية والربط مع الخزانات الاستراتيجية بموجب عقد المياه.",
       "outcome": "توريد وتركيب واختبار خطوط مياه الشرب من الزهر المرن وHDPE بأقطار متعددة وإنشاء غرف المحابس والربط مع محطات الضخ.",
       "created_at": "2026-08-30T12:47:24.900278+00:00"
     },
@@ -408,21 +408,21 @@
     "food-city-treatment": ["wastewater"],
     "east-delta-wastewater": ["wastewater"],
     "dairy-effluent-treatment-network": ["wastewater"],
-    "shubra-shahab-industrial-wastewater": ["industrial-mep", "wastewater"],
+    "shubra-shahab-industrial-wastewater": ["wastewater"],
     "beni-suef-water-wastewater": ["wastewater"],
-    "toshka-pumping-stations": ["pumping-wells"],
-    "awlad-el-sheikh-pumping": ["pumping-wells"],
-    "toshka-reclamation-pumping-package": ["pumping-wells"],
-    "toshka-expanded-water-networks": ["pumping-wells"],
-    "rural-egypt-wells-minya": ["pumping-wells"],
-    "abu-minqar-agricultural-farm-utilities": ["pumping-wells"],
+    "toshka-pumping-stations": ["water-treatment", "wastewater"],
+    "awlad-el-sheikh-pumping": ["infrastructure-networks"],
+    "toshka-reclamation-pumping-package": ["infrastructure-networks"],
+    "toshka-expanded-water-networks": ["infrastructure-networks"],
+    "rural-egypt-wells-minya": ["infrastructure-networks"],
+    "abu-minqar-agricultural-farm-utilities": ["infrastructure-networks"],
     "arish-water-supply": ["infrastructure-networks"],
     "sisi-city-water-supply-network": ["infrastructure-networks"],
     "sisi-city-wastewater": ["infrastructure-networks"],
     "qabs-min-nour-mosque": ["civil-buildings"],
     "rafah-bedouin-housing": ["civil-buildings"],
-    "qibili-qarun-goat-farm-utilities": ["industrial-mep"],
-    "ameriya-cold-storage": ["industrial-mep"]
+    "qibili-qarun-goat-farm-utilities": ["civil-buildings"],
+    "ameriya-cold-storage": ["civil-buildings"]
   },
   "locations": {
     "shubra-shahab-industrial-wastewater": {

@@ -31,7 +31,7 @@ export const PROJECT_META: Record<string, ProjectMeta> = {
       "/images/projects/sadat-city-ro/gallery-10.webp",
       "/images/projects/sadat-city-ro/gallery-11.webp",
     ],
-    capacity: { en: "1,500 m³/day", ar: "1,500 م³/يوم" },
+    capacity: { en: "Twin-Train Food-Grade RO", ar: "محطة تناضح عكسي غذائية بخطين" },
     badge: { en: "Industrial RO Desalination", ar: "تحلية مياه بالتناضح العكسي" },
     client: {
       en: "Macaroni & Biscuit Factories Complex — NSPO",
@@ -39,8 +39,8 @@ export const PROJECT_META: Record<string, ProjectMeta> = {
     },
     consultant: { en: "MAST Group", ar: "مجموعة ماست" },
     scope: {
-      en: "Process Design · RO Supply · Skid Assembly · Commissioning · 24/7 O&M",
-      ar: "تصميم العمليات · توريد التناضح العكسي · تجميع الوحدات · تشغيل تجريبي · تشغيل وصيانة",
+      en: "Process Design · RO Supply · Skid Assembly · Commissioning · 2-Year O&M",
+      ar: "تصميم العمليات · توريد التناضح العكسي · تجميع الوحدات · تشغيل تجريبي · تشغيل وصيانة لمدة عامين",
     },
     year: "2021",
     region: { en: "Sadat City, Menoufia", ar: "مدينة السادات، المنوفية" },
@@ -53,12 +53,12 @@ export const PROJECT_META: Record<string, ProjectMeta> = {
       "/images/projects/toshka-pumping-stations/gallery-10.webp",
     ],
     capacity: {
-      en: "22 Irrigation & Water Pumping Stations",
-      ar: "منظومة 22 محطة رفع وضخ مياه",
+      en: "22 Potable Water + 22 Sewage Treatment Stations",
+      ar: "22 محطة مياه شرب + 22 محطة معالجة صرف صحي",
     },
     badge: {
-      en: "22-Station Pumping Complex",
-      ar: "مجمع 22 محطة رفع زراعي استراتيجي",
+      en: "44-Station Water & Wastewater Programme",
+      ar: "برنامج 44 محطة مياه وصرف صحي",
     },
     client: {
       en: "National Service Projects Organization (NSPO)",
@@ -69,11 +69,11 @@ export const PROJECT_META: Record<string, ProjectMeta> = {
       ar: "مجموعة العمار",
     },
     scope: {
-      en: "Turnkey Mechanical & Electrical Pumping · Basket Screens · Automation · Long-Term O&M",
-      ar: "أعمال كهروميكانيكية متكاملة · مصافي شوائب · تحكم آلي · تشغيل وصيانة ممتدة",
+      en: "Purification Trains · Biological STPs & MBBR · Steel Canopies & Slabs · Commissioning & As-Built",
+      ar: "خطوط تنقية مياه الشرب · محطات صرف بيولوجية وMBBR · مظلات معدنية وقواعد · تشغيل تجريبي ومستندات As-Built",
     },
     year: "2022",
-    region: { en: "Toshka, Aswan", ar: "توشكى، أسوان" },
+    region: { en: "Toshka & East Owinat", ar: "توشكى وشرق العوينات" },
   },
   "toshka-farm-potable-water-plant": {
     cover: "/images/projects/toshka-farm-potable-water-plant/cover.webp",
@@ -155,18 +155,22 @@ export const PROJECT_META: Record<string, ProjectMeta> = {
       "/images/projects/awlad-el-sheikh-pumping/gallery-2.webp",
       "/images/projects/awlad-el-sheikh-pumping/gallery-3.webp",
     ],
-    capacity: { en: "Potable Water Lifting Hub", ar: "محطة رفع وتغذية مياه الشرب" },
+    capacity: {
+      en: "10.4 km Sewage Force Main + Deep RC Lift Station",
+      ar: "خط طرد صرف 10.4 كم + بيارة رفع عميقة",
+    },
+    badge: { en: "Hayah Karima Rural Sanitation", ar: "صرف صحي ريفي — حياة كريمة" },
     client: {
-      en: "Potable Water & Sanitation Authority (NOPWASD)",
-      ar: "الهيئة القومية لمياه الشرب والصرف الصحي — سوهاج",
+      en: "Engineering Authority · Hayah Karima",
+      ar: "الهيئة الهندسية · حياة كريمة",
     },
     consultant: { en: "Third Field Army Engineering Department", ar: "شعبة المهندسين العسكريين" },
     scope: {
-      en: "Civil Well Construction · Submersible & Booster Pump Sets · Control Panels · Testing",
-      ar: "الأعمال المدنية للبيارات · مجموعات الضخ الغاطس والرافع · لوحات التشغيل والتحكم",
+      en: "Route Survey · Force Main Laying · Deep RC Caisson & Dewatering · Hydrostatic Testing",
+      ar: "رفع المسار · تنفيذ خط الطرد · بيارة خرسانية عميقة ونزح مياه · اختبار الضغط الهيدروليكي",
     },
     year: "2022",
-    region: { en: "Awlad El-Sheikh, Sohag", ar: "أولاد الشيخ، سوهاج" },
+    region: { en: "Dar El-Salam (Awlad El-Sheikh), Sohag", ar: "دار السلام (أولاد الشيخ)، سوهاج" },
   },
   "east-delta-wastewater": {
     cover: "/images/projects/east-delta-wastewater/cover.webp",
@@ -444,8 +448,8 @@ export const PROJECT_META: Record<string, ProjectMeta> = {
     },
     consultant: { en: "Al-Amar Group", ar: "مجموعة العمار" },
     scope: {
-      en: "Station Civil Works · Heavy Pump Sets · Trash Screens · SCADA Integration",
-      ar: "أعمال مدنية للمحطات · طلمبات خدمة شاقة · مصافي شوائب · تحكم سكادا",
+      en: "Station Civil Works · Heavy Pump Sets · Trash Screens · Control Panels",
+      ar: "أعمال مدنية للمحطات · طلمبات خدمة شاقة · مصافي شوائب · لوحات التحكم",
     },
     year: "2022",
     region: { en: "Toshka, Aswan", ar: "توشكى، أسوان" },
@@ -707,7 +711,7 @@ export const PROJECT_META: Record<string, ProjectMeta> = {
       ar: "إدارة المشروعات الهندسية للتطوير الحضري",
     },
     scope: {
-      en: "Deep Wet Well · Non-Clog Submersibles · Valve Chambers · Ultrasonic Telemetry",
+      en: "Deep Wet Well · Non-Clog Submersibles · Valve Chambers · Ultrasonic Level Control",
       ar: "بيارة عميقة · طلمبات غاطسة · غرف محابس · تحكم بالموجات فوق الصوتية",
     },
     year: "2024",

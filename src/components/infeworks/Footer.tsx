@@ -7,6 +7,7 @@ import {
   Mail,
   MapPin,
   MessageCircle,
+  Phone,
   ShieldCheck,
   Youtube,
 } from "lucide-react";
@@ -14,8 +15,10 @@ import {
 import Logo from "@/components/infeworks/Logo";
 import {
   COMPANY_PHONE,
+  COMPANY_PROFILE,
+  COMPANY_SECOND_PHONE,
+  COMPANY_SECOND_PHONE_HREF,
   COMPANY_WHATSAPP_URL,
-  companyProfile,
   RESPONSE_TIME,
   WORKING_HOURS_SHORT,
 } from "@/lib/company-facts";
@@ -50,18 +53,12 @@ function FacebookIcon({
 const SECTORS = [
   { slug: "water-treatment", en: "Water Treatment", ar: "معالجة المياه والتحلية" },
   { slug: "wastewater", en: "Wastewater & Effluent", ar: "الصرف الصحي والصناعي" },
-  { slug: "pumping-wells", en: "Pumping & Deep Wells", ar: "محطات الرفع والآبار العميقة" },
   {
     slug: "infrastructure-networks",
     en: "Infrastructure Networks",
     ar: "شبكات المرافق وخطوط النقل",
   },
   { slug: "civil-buildings", en: "Civil & Institutional", ar: "الأعمال المدنية والمباني الخدمية" },
-  {
-    slug: "industrial-mep",
-    en: "Industrial & Electromechanical",
-    ar: "الأنظمة الصناعية والكهروميكانيكية",
-  },
 ] as const;
 
 const NAV = [
@@ -113,7 +110,7 @@ export function Footer() {
               )}
             </p>
             <a
-              {...companyProfile(isAr)}
+              {...COMPANY_PROFILE}
               className="iw-glass-dark mt-5 inline-flex items-center gap-2 rounded-sm px-4 py-2.5 text-xs font-semibold uppercase tracking-wider transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_-10px_color-mix(in_oklab,var(--iw-dark-accent)_60%,transparent)]"
               style={{ color: "var(--iw-dark-text)", ...(isAr ? arabicFont : {}) }}
             >
@@ -271,6 +268,19 @@ export function Footer() {
               >
                 <MessageCircle className="h-4 w-4" aria-hidden="true" />
                 <span dir="ltr">{COMPANY_PHONE.display}</span>
+              </a>
+
+              <a
+                href={COMPANY_SECOND_PHONE_HREF}
+                className="flex items-center gap-2.5 text-sm transition-opacity hover:opacity-70"
+                style={{ color: "var(--iw-dark-text)" }}
+              >
+                <Phone
+                  className="h-4 w-4 shrink-0"
+                  style={{ color: "var(--iw-dark-accent)" }}
+                  aria-hidden="true"
+                />
+                <span dir="ltr">{COMPANY_SECOND_PHONE.display}</span>
               </a>
 
               <a

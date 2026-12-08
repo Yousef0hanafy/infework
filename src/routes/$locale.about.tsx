@@ -3,8 +3,8 @@ import { safeJsonLd } from "@/lib/safe-json-ld";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ShieldCheck,
+  Building2,
   CheckCircle2,
-  Cpu,
   Layers,
   Wrench,
   Activity,
@@ -12,8 +12,6 @@ import {
   ArrowRight,
   Sparkles,
   Linkedin,
-  Target,
-  Eye,
   Quote,
 } from "lucide-react";
 
@@ -80,68 +78,68 @@ const VERTICAL_CAPABILITIES = [
   },
   {
     icon: Wrench,
-    en: "Equipment Procurement & Skid Fabrication",
-    ar: "التوريد وتصنيع الوحدات المجمعة",
+    en: "Equipment Procurement & Installation",
+    ar: "توريد وتركيب المعدات",
     scopeEn:
-      "In-house pipe prefabrication, modular skid assembly, pressure vessel fabrication, and tier-1 membrane sourcing.",
+      "Certified pumps, membranes, filtration and dosing units sourced from approved OEMs, then installed, piped and tested by our own crews.",
     scopeAr:
-      "تصنيع خطوط المواسير داخلياً، تجميع الوحدات المدمجة على شاسيهات، وتوريد المكونات والأغشية المعتمدة عالمياً.",
+      "توريد المضخات والأغشية ووحدات الترشيح والحقن من موردين معتمدين، وتركيبها وتوصيل مواسيرها واختبارها بأطقمنا.",
   },
   {
-    icon: Cpu,
-    en: "Heavy Electromechanical Installations",
-    ar: "الأعمال الكهروميكانيكية التخصصية",
+    icon: Building2,
+    en: "Civil Works & Reservoirs",
+    ar: "الأعمال المدنية والخزانات",
     scopeEn:
-      "Large pump sets, ATEX-rated power, motor control centres (MCC), variable frequency drives (VFD), and surge protection vessels.",
+      "Reinforced-concrete reservoirs, valve chambers, lift-station caissons, pump halls and slabs, with sulphate-resisting concrete and full waterproofing.",
     scopeAr:
-      "مجموعات الضخ الكبرى، منظومات القوى المقاومة للانفجار، مراكز التحكم بالمحركات (MCC)، ومحابس وخزانات الحماية من الصدمات.",
+      "خزانات من الخرسانة المسلحة، وغرف محابس، وبيارات رفع، ومباني طلمبات وقواعد، بخرسانة مقاومة للكبريتات وعزل كامل.",
   },
   {
     icon: Activity,
-    en: "SCADA & Telemetry Automation",
-    ar: "أنظمة التحكم والسكادا والمراقبة",
+    en: "Pipelines & Utility Networks",
+    ar: "خطوط المواسير وشبكات المرافق",
     scopeEn:
-      "Industrial PLC programming, telemetry data loggers, remote station monitoring, and automated fault interlocks.",
+      "HDPE, UPVC and ductile-iron transmission mains, gravity sewers and force mains, valve chambers, and witnessed hydrostatic testing.",
     scopeAr:
-      "برمجة أجهزة التحكم المنطقي (PLC)، أجهزة تسجيل وتلمتري عن بُعد، وشاشات المراقبة والتحكم الآلي.",
+      "خطوط نقل من HDPE وUPVC والزهر المرن، وشبكات صرف بالانحدار وخطوط طرد، وغرف محابس، واختبارات ضغط بحضور الاستشاري.",
   },
   {
     icon: ShieldCheck,
     en: "Commissioning & Long-Term O&M",
     ar: "التشغيل التجريبي والصيانة طويلة الأجل",
     scopeEn:
-      "72-hour continuous performance testing, statutory water quality verification, operator training, and 24/7 technical O&M.",
+      "Witnessed commissioning, laboratory water-quality verification, operator training, and multi-year O&M programmes.",
     scopeAr:
-      "اختبارات الأداء المتواصل 72 ساعة، التحاليل المعملية لمطابقة المياه، تدريب الكوادر، والتشغيل والصيانة 24/7.",
+      "تشغيل تجريبي بحضور الاستشاري، وتحقق معملي من جودة المياه، وتدريب الكوادر، وبرامج تشغيل وصيانة ممتدة.",
   },
 ];
 
 const PILLARS = [
   {
     num: "01",
-    en: "Execution-Driven Design",
-    ar: "التصميم الموجّه للتنفيذ",
+    en: "Single-Point Accountability",
+    ar: "مسؤولية من جهة واحدة",
     body: {
-      en: "Engineering is more than drafting models. We bridge the gap between theoretical calculations and site reality, adapting designs to ensure practical constructability.",
-      ar: "الهندسة ليست مجرد تصميمات نظرية. نحن نربط دائماً بين النمذجة الهيدروليكية ومتغيرات الواقع الميداني لضمان قابلية التنفيذ واستقرار التشغيل.",
+      en: "Unified coordination between civil structures, treatment units, piping corridors, and commissioning teams.",
+      ar: "تنسيق موحّد بين الإنشاءات المدنية ووحدات المعالجة وخطوط المواسير وفرق التشغيل التجريبي تحت عقد واحد.",
     },
   },
   {
     num: "02",
-    en: "System Reliability",
-    ar: "موثوقية الأنظمة",
+    en: "Code & Consultant Compliance",
+    ar: "الالتزام بالأكواد ومتطلبات الاستشاري",
     body: {
-      en: "Water infrastructure is critical. We prioritize robust material selection and appropriate redundancy to sustain operations efficiently over the long term.",
-      ar: "البنية التحتية للمياه قطاع حيوي. نولي اهتماماً بالغاً باختيار خامات هندسية متينة وأنظمة احتياطية لضمان استدامة العمل على المدى الطويل.",
+      en: "Full technical submittals, calculation notes, shop drawings, and laboratory verification to Egyptian & OEM codes.",
+      ar: "مستندات فنية كاملة ومذكرات حسابية ورسومات تنفيذية وتحقق معملي وفق الأكواد المصرية ومواصفات المصنّعين.",
     },
   },
   {
     num: "03",
-    en: "Unified Execution",
-    ar: "تكامل آليات العمل",
+    en: "Remote Logistics Readiness",
+    ar: "الجاهزية للمواقع النائية",
     body: {
-      en: "By aligning civil, mechanical, electrical, and control disciplines early, we streamline delivery, reduce interface risks, and maintain clear accountability.",
-      ar: "من خلال دمج التخصصات المدنية والميكانيكية والكهربائية تحت إدارة تنفيذية واحدة، نقلص مخاطر التعارض ونسرّع الإنجاز بمسؤولية واضحة.",
+      en: "Proven simultaneous mobilization across North Sinai, Toshka, East Owinat, New Valley, and Upper Egypt.",
+      ar: "تعبئة متزامنة مثبتة في شمال سيناء وتوشكى وشرق العوينات والوادي الجديد وصعيد مصر.",
     },
   },
 ];
@@ -163,8 +161,7 @@ const LEADERSHIP: {
       ar: "يشرف على التصميم والنمذجة الهيدروليكية، واعتماد مواصفات المحطات والمراجعات الفنية للمشروعات.",
     },
     initials: "AE",
-    image: "/images/team/abdlaziz.webp",
-    imageScale: "scale-[1.02] translate-y-1",
+    image: "/images/team/abdlaziz-studio.webp",
     linkedin: "https://www.linkedin.com/in/abdelaziz-abdallah-elwaily-1aa922286/",
   },
   {
@@ -175,20 +172,18 @@ const LEADERSHIP: {
       ar: "يقود الإدارة التنفيذية للشركة، وحوكمة التعاقدات والشراكات مع الهيئات الحكومية وكبرى جهات التطوير.",
     },
     initials: "AH",
-    image: "/images/team/ahmed-houssien.webp",
-    imageScale: "scale-[1.08] translate-y-1",
+    image: "/images/team/ahmed-houssien-studio.webp",
     linkedin: "https://www.linkedin.com/in/ahmed-houssien-derbaz/",
   },
   {
     name: { en: "Eslam Tarek", ar: "إسلام طارق" },
     title: { en: "Head of Mechanical Engineering", ar: "رئيس القطاع الميكانيكي" },
     bio: {
-      en: "Oversees workshop steel prefabrication, high-pressure piping manifolds, and electromechanical pump skid assembly.",
-      ar: "يتولى إدارة التصنيع الميكانيكي بالورش، وتجميع شاسيهات الطلمبات ومجمعات الأنابيب عالية الضغط.",
+      en: "Oversees workshop steel prefabrication, high-pressure piping manifolds, and pump-set installation.",
+      ar: "يتولى إدارة التصنيع الميكانيكي بالورش، ومجمعات الأنابيب عالية الضغط، وتركيب مجموعات الطلمبات.",
     },
     initials: "ET",
-    image: "/images/team/islam-tarek.webp",
-    imageScale: "scale-[1.12] translate-y-2",
+    image: "/images/team/islam-tarek-studio.webp",
     linkedin: "https://www.linkedin.com/in/isllamtarekk/",
   },
   {
@@ -199,8 +194,7 @@ const LEADERSHIP: {
       ar: "يدير الأعمال المدنية والإنشائية للمحطات والبيارات العميقة وشبكات المرافق والانحدار في مواقع العمل.",
     },
     initials: "AM",
-    image: "/images/team/mahmoud-adham.webp",
-    imageScale: "scale-[1.12] translate-y-2",
+    image: "/images/team/mahmoud-adham-studio.webp",
     linkedin: "https://www.linkedin.com/in/mahmoud-adham-b2b405140",
   },
 ];
@@ -220,6 +214,30 @@ type TimelineMilestone = {
     slugLabel?: { en: string; ar: string };
   }[];
 };
+
+const MISSION_POINTS = [
+  {
+    en: "Integrate in-house process design, civil works, and certified global equipment under single-point accountability.",
+    ar: "دمج التصميم العملياتي الداخلي والأعمال المدنية والمعدات العالمية المعتمدة تحت مسؤولية واحدة شاملة.",
+  },
+  {
+    en: "Deliver water, wastewater, and pipeline assets that meet strict laboratory and hydraulic performance targets on schedule.",
+    ar: "تسليم أصول المياه والصرف الصحي وخطوط المواسير مطابقةً لمستهدفات الأداء المعملية والهيدروليكية الصارمة وفي مواعيدها.",
+  },
+  {
+    en: "Sustain long-term asset reliability through disciplined commissioning, As-Built documentation, and O&M support.",
+    ar: "الحفاظ على موثوقية الأصول على المدى الطويل من خلال تشغيل تجريبي منضبط وتوثيق As-Built ودعم التشغيل والصيانة.",
+  },
+];
+
+const CORE_VALUES = [
+  { en: "Trust & Transparency", ar: "الثقة والشفافية" },
+  { en: "Sustained Quality", ar: "جودة مستدامة" },
+  { en: "Schedule Discipline", ar: "الالتزام بالجدول الزمني" },
+  { en: "Engineering Rigor", ar: "الدقة الهندسية" },
+  { en: "Lifecycle Efficiency", ar: "كفاءة دورة حياة الأصل" },
+  { en: "People First", ar: "الإنسان أولًا" },
+];
 
 const TIMELINE: TimelineMilestone[] = [
   {
@@ -273,23 +291,23 @@ const TIMELINE: TimelineMilestone[] = [
     en: "Regional Potable Pumping Infrastructure",
     ar: "محطات وشبكات ضخ مياه الشرب الإقليمية",
     detail: {
-      en: "Expansion into regional potable water booster stations with in-house electromechanical installation, LV motor control centers (MCC), and surge protection systems.",
-      ar: "التوسع في محطات الرفع والضخ الإقليمية بتنفيذ كهروميكانيكي داخلي متكامل، وتصنيع لوحات الجهد المنخفض وغرف الحماية من المطرقة المائية.",
+      en: "Expansion into regional potable water booster stations with in-house equipment installation, LV motor control centers (MCC), and surge protection systems.",
+      ar: "التوسع في محطات الرفع والضخ الإقليمية بتركيب داخلي متكامل للمعدات، وتصنيع لوحات الجهد المنخفض وغرف الحماية من المطرقة المائية.",
     },
     meta: "Pumping Stations",
     image: "/images/projects/manshiyat-nasser-pumping-station/cover.webp",
     entries: [
       {
-        en: "Awlad El-Sheikh potable water pumping station delivery",
-        ar: "تنفيذ محطة ضخ مياه الشرب المتكاملة — أولاد الشيخ",
-        note: { en: "Municipal Pumping", ar: "محطة ضخ مياه شرب" },
+        en: "Awlad El-Sheikh deep sewage lift station & 10.4 km force main",
+        ar: "محطة رفع صرف صحي عميقة وخط طرد 10.4 كم — أولاد الشيخ",
+        note: { en: "Hayah Karima Sanitation", ar: "صرف صحي — حياة كريمة" },
         slug: "awlad-el-sheikh-pumping",
         slugLabel: { en: "View Awlad El-Sheikh Dossier", ar: "استعراض ملف أولاد الشيخ" },
       },
       {
         en: "In-house LV switchgear and motor control panel assembly",
         ar: "تصنيع وتجميع لوحات الجهد المنخفض ومراكز التحكم بالمحركات",
-        note: { en: "Electromechanical", ar: "كهروميكانيك" },
+        note: { en: "Panels & Controls", ar: "اللوحات والتحكم" },
       },
     ],
   },
@@ -399,18 +417,18 @@ const TIMELINE: TimelineMilestone[] = [
   },
   {
     years: "2023",
-    en: "Toshka — 22 Pumping Stations & Long-Term O&M",
-    ar: "توشكى — منظومة 22 محطة رفع وتشغيل وصيانة مستمرة",
+    en: "Toshka & East Owinat — 22 Water + 22 Wastewater Stations",
+    ar: "توشكى وشرق العوينات — 22 محطة مياه شرب و22 محطة صرف صحي",
     detail: {
-      en: "Full turnkey execution of 22 irrigation pumping stations across Toshka's desert footprint, followed by an ongoing long-term operations and maintenance mandate ensuring 100% duty availability.",
-      ar: "التنفيذ الشامل لـ 22 محطة رفع لمياه الري على امتداد مشروع توشكى القومي، يعقبه تكليف تشغيل وصيانة شامل لضمان جاهزية المنظومة على مدار الساعة.",
+      en: "Turnkey engineering, factory fabrication, desert mobilization and commissioning of 22 potable water purification stations and 22 biological sewage treatment stations serving remote settlements, central farm hubs and the 64,000-tonne cold-storage complex.",
+      ar: "تنفيذ متكامل للتصميم والتصنيع والتعبئة الصحراوية والتشغيل لعدد 22 محطة تنقية مياه شرب و22 محطة معالجة صرف صحي بيولوجية تخدم التجمعات النائية ومراكز المزارع ومجمع التبريد بسعة 64,000 طن.",
     },
     meta: "National Programme",
     image: "/images/projects/toshka-farm-potable-water-plant/cover.webp",
     entries: [
       {
-        en: "22 Irrigation pumping stations built & commissioned under 1 contract",
-        ar: "22 محطة رفع ري منجزة ومُشغَّلة بعقد واحد ومسؤولية شاملة",
+        en: "22 potable water + 22 sewage treatment stations commissioned",
+        ar: "22 محطة مياه شرب و22 محطة معالجة صرف منفذة ومُشغَّلة",
         note: { en: "100% In-House Delivery", ar: "تنفيذ ذاتي 100%" },
         slug: "toshka-pumping-stations",
         slugLabel: { en: "View Toshka 22 Stations Dossier", ar: "استعراض ملف منظومة توشكى" },
@@ -506,17 +524,6 @@ function AboutPage() {
         className="iw-section-dark relative overflow-hidden border-b"
         style={{ borderColor: "var(--iw-dark-border)" }}
       >
-        {/* Subtle engineering grid backdrop */}
-        <div
-          className="pointer-events-none absolute inset-0 opacity-[0.03]"
-          style={{
-            backgroundImage:
-              "linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px)",
-            backgroundSize: "48px 48px",
-          }}
-          aria-hidden="true"
-        />
-
         <div className="relative mx-auto w-full max-w-[1400px] px-6 pt-28 pb-16 md:px-10 md:pt-36 md:pb-20">
           <p
             className="label-mono font-semibold uppercase tracking-wider"
@@ -561,6 +568,15 @@ function AboutPage() {
               </>
             )}
           </h1>
+          <p
+            className="body-reading mt-6 max-w-2xl text-lg"
+            style={{ color: "var(--iw-dark-text-muted)" }}
+          >
+            {t(
+              "Integrated Engineering & Contracting Across Egypt.",
+              "هندسة ومقاولات متكاملة على امتداد مصر.",
+            )}
+          </p>
 
           {/* Institutional Trust & Credential Ribbon */}
           <HeroMetrics />
@@ -581,8 +597,8 @@ function AboutPage() {
             </div>
             <p className="body-reading max-w-3xl text-lg leading-relaxed text-[var(--iw-text-primary)]">
               {t(
-                "Infeworks designs, supplies, fabricates, installs, tests, and operates water and wastewater infrastructure for state, industrial, and agricultural clients in Egypt. Every package is delivered under a single accountable contract — covering process hydraulic design, in-house mechanical prefabrication, electromechanical installations, SCADA automation, statutory testing, and long-term operations & maintenance.",
-                "تقوم إنفيوركس بتصميم وتوريد وتصنيع وتنفيذ واختبار وتشغيل منشآت المياه والصرف الصحي لعملاء القطاع الحكومي والسيادي والصناعي والزراعي في مصر. تُنفَّذ الأعمال تحت عقد واحد مسؤول يغطي التصميم الهيدروليكي، والتصنيع الميكانيكي الداخلي، والأعمال الكهروميكانيكية، وأنظمة التحكم والسكادا، والتشغيل التجريبي ثم التشغيل والصيانة طويلة الأجل.",
+                "Founded in 2006, Infeworks (International for Engineering Works) is an Egyptian multidisciplinary engineering and contracting firm specializing in water purification and desalination plants, municipal and industrial wastewater treatment, pumping stations, infrastructure networks, and turnkey civil construction for sovereign authorities, national development agencies, and leading industrial groups.",
+                "تأسست إنفيوركس (الشركة الدولية للأعمال الهندسية) عام 2006، وهي شركة مصرية متعددة التخصصات للهندسة والمقاولات، متخصصة في محطات تنقية وتحلية المياه، ومعالجة الصرف الصحي والصناعي، ومحطات الرفع، وشبكات البنية التحتية، والإنشاءات المدنية المتكاملة، لصالح الجهات السيادية وهيئات التنمية القومية وكبرى المجموعات الصناعية.",
               )}
             </p>
           </div>
@@ -591,151 +607,95 @@ function AboutPage() {
 
       <CompanyFilm key={locale} locale={locale} />
 
-      {/* 3. Mission & Vision */}
+      {/* 3. Vision, Mission & Values */}
       <section
         className="iw-section-surface border-b bg-[var(--iw-bg)]"
         style={{ borderColor: "var(--iw-border)" }}
       >
         <div className="mx-auto w-full max-w-[1400px] px-6 py-16 md:px-10 md:py-24">
-          <Reveal className="border-t border-[var(--iw-border)] pt-8">
+          <Reveal>
             <p className="label-mono font-semibold uppercase text-[var(--iw-accent)]">
-              {t("Our Guiding Purpose", "الميثاق والغاية الهندسية")}
+              {t("Vision, Mission & Values", "الرؤية والرسالة والقيم")}
             </p>
             <h2 className="display-lg mt-3 max-w-4xl text-[clamp(1.75rem,4vw,3rem)] font-bold text-[var(--iw-text-primary)]">
-              {t("Why Infeworks Exists", "لماذا وُجدت إنفيوركس")}
+              {t("What We Stand For", "ما نلتزم به")}
             </h2>
-            <p className="body-reading mt-3 max-w-3xl text-base text-[var(--iw-text-secondary)]">
+          </Reveal>
+
+          {/* Vision — one clear statement */}
+          <Reveal
+            delay={60}
+            className="mt-12 grid gap-6 border-t pt-10 md:grid-cols-[minmax(0,14rem)_minmax(0,1fr)] md:gap-12"
+            style={{ borderColor: "var(--iw-border)" }}
+          >
+            <p className="label-mono pt-2 text-sm font-semibold uppercase text-[var(--iw-accent)]">
+              {t("Our Vision", "رؤيتنا")}
+            </p>
+            <p className="display-md max-w-4xl text-[clamp(1.35rem,2.4vw,2rem)] font-semibold leading-snug text-[var(--iw-text-primary)]">
               {t(
-                "In an industry often fragmented by diluted accountability and disputed handovers, we exist to deliver enduring water security with complete single-contract ownership.",
-                "في قطاع مقاولات يعاني غالباً من تشتت المسؤوليات وتبادل الأعذار، وُجدت إنفيوركس لتتحمل المسؤولية الهندسية الكاملة وتبني أصولاً مائية تدوم لأجيال.",
+                "To be the benchmark engineering contractor for mission-critical water treatment, industrial effluent reuse, and regional infrastructure across Egypt—recognized for technical accountability and dependable execution across all sites.",
+                "أن نكون المقاول الهندسي المرجعي لمشروعات معالجة المياه الحيوية، وإعادة استخدام الصرف الصناعي، والبنية التحتية الإقليمية في مصر — مشهودًا لنا بالمسؤولية الفنية والتنفيذ الموثوق في جميع المواقع.",
               )}
             </p>
           </Reveal>
 
-          {/* Dual-Pillar Manifesto Grid */}
-          <div className="mt-12 grid gap-8 lg:grid-cols-2">
-            {/* The Mission */}
-            <Reveal
-              delay={60}
-              className="flex flex-col justify-between rounded-xl border bg-[var(--iw-surface)] p-8 md:p-12 shadow-xs transition-all duration-300 hover:border-[var(--iw-accent)] hover:shadow-md"
-              style={{ borderColor: "var(--iw-border)" }}
-            >
-              <div>
-                <div
-                  className="flex items-center justify-between pb-6 border-b"
+          {/* Mission — three commitments */}
+          <Reveal
+            delay={90}
+            className="mt-12 grid gap-6 border-t pt-10 md:grid-cols-[minmax(0,14rem)_minmax(0,1fr)] md:gap-12"
+            style={{ borderColor: "var(--iw-border)" }}
+          >
+            <p className="label-mono pt-2 text-sm font-semibold uppercase text-[var(--iw-accent)]">
+              {t("Our Mission", "رسالتنا")}
+            </p>
+            <ol className="grid gap-8 md:grid-cols-3">
+              {MISSION_POINTS.map((point, i) => (
+                <li
+                  key={point.en}
+                  className="border-t-2 pt-5"
+                  style={{ borderColor: "var(--iw-accent)" }}
+                >
+                  <span className="label-mono text-sm font-bold text-[var(--iw-accent)]">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <p className="body-reading mt-3 text-base leading-relaxed text-[var(--iw-text-primary)]">
+                    {t(point.en, point.ar)}
+                  </p>
+                </li>
+              ))}
+            </ol>
+          </Reveal>
+
+          {/* Values — the six corporate values */}
+          <Reveal
+            delay={120}
+            className="mt-12 grid gap-6 border-t pt-10 md:grid-cols-[minmax(0,14rem)_minmax(0,1fr)] md:gap-12"
+            style={{ borderColor: "var(--iw-border)" }}
+          >
+            <p className="label-mono pt-2 text-sm font-semibold uppercase text-[var(--iw-accent)]">
+              {t("Core Values", "قيمنا")}
+            </p>
+            <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+              {CORE_VALUES.map((value, i) => (
+                <li
+                  key={value.en}
+                  className="flex flex-col justify-between rounded-md border bg-[var(--iw-surface)] p-4 md:min-h-[7.5rem]"
                   style={{ borderColor: "var(--iw-border)" }}
                 >
-                  <div className="flex items-center gap-3">
-                    <div
-                      className="flex h-10 w-10 items-center justify-center rounded-sm border bg-[var(--iw-bg)]"
-                      style={{ borderColor: "var(--iw-border)" }}
-                    >
-                      <Target className="h-5 w-5" style={{ color: "var(--iw-accent)" }} />
-                    </div>
-                    <span
-                      className="label-mono font-bold uppercase tracking-widest text-xs"
-                      style={{ color: "var(--iw-accent)" }}
-                    >
-                      {t("Our Mission", "رسالتنا")}
-                    </span>
-                  </div>
-                  <span className="label-mono text-[11px] text-[var(--iw-text-muted)] uppercase tracking-wider">
-                    {t("Single Accountability", "مسؤولية شاملة")}
+                  <span className="label-mono text-xs font-bold text-[var(--iw-accent)]">
+                    {String(i + 1).padStart(2, "0")}
                   </span>
-                </div>
-
-                <h3 className="display-md mt-6 text-xl font-bold md:text-2xl text-[var(--iw-text-primary)] leading-snug">
-                  {t(
-                    "We translate complex water requirements into functioning, long-lasting assets.",
-                    "نترجم متطلبات مشاريع المياه والصرف الصحي المعقدة إلى أصول ملموسة تدوم طويلاً.",
-                  )}
-                </h3>
-
-                <p className="body-reading mt-5 text-base leading-relaxed text-[var(--iw-text-secondary)]">
-                  {t(
-                    "By tightly binding process design with mechanical execution, we deliver facilities that operate predictably, bridging the gap between theoretical engineering and on-site reality.",
-                    "من خلال الربط المحكم بين التصميم العملياتي والتنفيذ الميكانيكي، نسد الفجوة بين النظريات الهندسية وتحديات المواقع، لنسلم محطات تعمل باستقرار وموثوقية.",
-                  )}
-                </p>
-              </div>
-
-              <div
-                className="mt-8 pt-6 border-t flex items-center gap-3 text-xs font-semibold text-[var(--iw-accent)]"
-                style={{ borderColor: "var(--iw-border)" }}
-              >
-                <span className="h-1.5 w-1.5 rounded-full bg-[var(--iw-accent)]" />
-                <span className="label-mono tracking-wider uppercase">
-                  {t(
-                    "Measured by verified flow, not promises",
-                    "معيارنا قياس التدفق الفعلي لا الوعود",
-                  )}
-                </span>
-              </div>
-            </Reveal>
-
-            {/* The Vision */}
-            <Reveal
-              delay={120}
-              className="flex flex-col justify-between rounded-xl border bg-[var(--iw-surface)] p-8 md:p-12 shadow-xs transition-all duration-300 hover:border-[var(--iw-accent)] hover:shadow-md"
-              style={{ borderColor: "var(--iw-border)" }}
-            >
-              <div>
-                <div
-                  className="flex items-center justify-between pb-6 border-b"
-                  style={{ borderColor: "var(--iw-border)" }}
-                >
-                  <div className="flex items-center gap-3">
-                    <div
-                      className="flex h-10 w-10 items-center justify-center rounded-sm border bg-[var(--iw-bg)]"
-                      style={{ borderColor: "var(--iw-border)" }}
-                    >
-                      <Eye className="h-5 w-5" style={{ color: "var(--iw-accent)" }} />
-                    </div>
-                    <span
-                      className="label-mono font-bold uppercase tracking-widest text-xs"
-                      style={{ color: "var(--iw-accent)" }}
-                    >
-                      {t("Our Vision", "رؤيتنا")}
-                    </span>
-                  </div>
-                  <span className="label-mono text-[11px] text-[var(--iw-text-muted)] uppercase tracking-wider">
-                    {t("National Benchmark", "المرجع الوطني")}
+                  <span className="mt-4 text-base font-bold leading-snug text-[var(--iw-text-primary)]">
+                    {t(value.en, value.ar)}
                   </span>
-                </div>
-
-                <h3 className="display-md mt-6 text-xl font-bold md:text-2xl text-[var(--iw-text-primary)] leading-snug">
-                  {t(
-                    "To push the boundaries of localized water engineering and infrastructure delivery.",
-                    "تجاوز الأساليب التقليدية للمقاولات، لنتحول إلى مركز هندسي يطور حلولاً هيدروليكية تتكيف مع أصعب البيئات.",
-                  )}
-                </h3>
-
-                <p className="body-reading mt-5 text-base leading-relaxed text-[var(--iw-text-secondary)]">
-                  {t(
-                    "We aim to transition from conventional delivery to developing specialized, adaptive hydraulic facilities that answer the region's most unforgiving demands. We strive to be the definitive choice for un-standardized challenges.",
-                    "رؤيتنا لا تتعلق بأن نكون الأكبر حجماً، بل أن نكون الخيار الهندسي الأكثر كفاءة وموثوقية للمشروعات التي لا تتحمل الحلول النمطية الجاهزة.",
-                  )}
-                </p>
-              </div>
-
-              <div
-                className="mt-8 pt-6 border-t flex items-center gap-3 text-xs font-semibold text-[var(--iw-accent)]"
-                style={{ borderColor: "var(--iw-border)" }}
-              >
-                <span className="h-1.5 w-1.5 rounded-full bg-[var(--iw-accent)]" />
-                <span className="label-mono tracking-wider uppercase">
-                  {t(
-                    "Every delivered plant is evidence for the next",
-                    "كل محطة نسلّمها برهان على نزاهتنا",
-                  )}
-                </span>
-              </div>
-            </Reveal>
-          </div>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
         </div>
       </section>
 
-      {/* 3.5. Founder's Address */}
+      {/* 3.5. Chairman's Message */}
       <section
         className="iw-section-dark border-b relative overflow-hidden bg-[#070e1b]"
         style={{ borderColor: "var(--iw-dark-border)" }}
@@ -748,14 +708,11 @@ function AboutPage() {
             <div className="flex items-center gap-3">
               <span className="h-2 w-2 rounded-full bg-[var(--iw-dark-accent)]" />
               <p className="label-mono font-semibold uppercase text-xs tracking-widest text-[var(--iw-dark-accent)]">
-                {t("Founder's Vision", "رؤية المؤسس")}
+                {t("Chairman's Message", "كلمة رئيس مجلس الإدارة")}
               </p>
             </div>
             <h2 className="display-lg mt-3 text-[clamp(1.75rem,4vw,2.75rem)] font-bold text-white max-w-4xl">
-              {t(
-                '"Building infrastructure is about delivering engineered solutions that stand the test of time, adapting to challenges with practical resilience."',
-                "«بناء البنية التحتية يعتمد على تقديم حلول هندسية تصمد أمام الزمن، والتكيف مع تحديات التنفيذ بمرونة وواقعية.»",
-              )}
+              {t("Executive Commitment", "الالتزام التنفيذي")}
             </h2>
           </Reveal>
 
@@ -769,7 +726,10 @@ function AboutPage() {
                 >
                   <img
                     src="/images/about/houssien-derbaze.webp"
-                    alt={t("Houssien Derbaze — Founder", "حسين درباز — المؤسس")}
+                    alt={t(
+                      "Houssien Derbaze — Chairman of the Board",
+                      "حسين درباز — رئيس مجلس الإدارة",
+                    )}
                     width={600}
                     height={800}
                     className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
@@ -783,7 +743,7 @@ function AboutPage() {
                       {t("Houssien Derbaze", "حسين درباز")}
                     </h3>
                     <p className="label-mono text-xs text-[var(--iw-dark-accent)] mt-1 uppercase tracking-wider font-semibold">
-                      {t("Founder", "المؤسس")}
+                      {t("Chairman of the Board", "رئيس مجلس الإدارة")}
                     </p>
                   </div>
                 </div>
@@ -796,30 +756,23 @@ function AboutPage() {
                 <div className="flex items-center gap-3 mb-6 text-[var(--iw-dark-accent)] opacity-80">
                   <Quote className="h-8 w-8" />
                   <span className="label-mono text-xs tracking-widest uppercase text-white/50">
-                    {t("Corporate Philosophy · Founded 2006", "الفلسفة المؤسسية · تأسست عام 2006")}
+                    {t(
+                      "Chairman's Message · Executive Commitment",
+                      "كلمة رئيس مجلس الإدارة · الالتزام التنفيذي",
+                    )}
                   </span>
                 </div>
 
-                <div className="body-reading space-y-5 text-base md:text-lg leading-relaxed text-slate-300">
+                <blockquote
+                  className={`body-reading text-lg md:text-xl leading-relaxed text-slate-200 ${isAr ? "" : "italic"}`}
+                >
                   <p>
                     {t(
-                      "Water infrastructure contracting is rarely straightforward. Ground conditions change, and technical complexities are inevitable.",
-                      "مقاولات البنية التحتية للمياه نادراً ما تخلو من التعقيدات الفنية. فالمتغيرات الهندسية وظروف الموقع تفرض تحديات مستمرة تتطلب واقعية في التعامل.",
+                      "“For twenty years, Infeworks has built its reputation on a straightforward principle: take full ownership of complex water, wastewater, and infrastructure scopes—especially in remote and demanding environments—and stand behind every plant and pipeline long after handover. Our engineers and field teams are the backbone of that commitment.”",
+                      "«على مدار عشرين عامًا، بنت إنفيوركس سمعتها على مبدأ واضح: أن نتحمل المسؤولية الكاملة عن نطاقات المياه والصرف الصحي والبنية التحتية المعقدة — خاصةً في البيئات النائية والصعبة — وأن نقف خلف كل محطة وكل خط مواسير لفترة طويلة بعد التسليم. مهندسونا وفرق مواقعنا هم العمود الفقري لهذا الالتزام.»",
                     )}
                   </p>
-                  <p>
-                    {t(
-                      "At International for Engineering Works, we understand that complex projects require adaptive responses. Our approach is to leverage our in-house engineering and fabrication capabilities to provide practical, reliable solutions.",
-                      "في الشركة الدولية للأعمال الهندسية، ندرك أن المشاريع الكبرى تتطلب استجابة مرنة. منهجيتنا تعتمد على تسخير إمكانياتنا المتكاملة في التصميم والتنفيذ لتقديم حلول فنية مدروسة وقابلة للتطبيق.",
-                    )}
-                  </p>
-                  <p>
-                    {t(
-                      "By combining civil execution with electromechanical assembly, we maintain a clear line of technical accountability. We focus on transparent communication and precise engineering to deliver facilities that operate with long-term stability.",
-                      "من خلال الجمع بين الأعمال المدنية والكهروميكانيكية في مسار تنفيذي واحد، نحافظ على خط واضح من المسؤولية الفنية. نركز على الدقة الهندسية والشفافية التامة لتسليم محطات تعمل بكفاءة واستدامة.",
-                    )}
-                  </p>
-                </div>
+                </blockquote>
 
                 {/* Signature Block */}
                 <div
@@ -832,8 +785,8 @@ function AboutPage() {
                     </span>
                     <span className="label-mono text-xs text-white/60 mt-0.5 block">
                       {t(
-                        "Founder · International for Engineering Works",
-                        "المؤسس · الشركة الدولية للأعمال الهندسية",
+                        "Chairman of the Board · International for Engineering Works",
+                        "رئيس مجلس الإدارة · الشركة الدولية للأعمال الهندسية",
                       )}
                     </span>
                   </div>
@@ -873,8 +826,8 @@ function AboutPage() {
                 style={{ color: "var(--iw-dark-text-muted)" }}
               >
                 {t(
-                  "Single-contract accountability across process design, equipment procurement, workshop fabrication, electromechanical installation, SCADA telemetry, and long-term O&M. One partner holds every milestone — from hydraulic calculation sheets to final handover certificate.",
-                  "مسؤولية موحدة بعقد واحد تغطي التصميم العملياتي، وتوريد المعدات، والتصنيع بالورش الداخلية، والأعمال الكهروميكانيكية، وأنظمة التحكم والسكادا، والتشغيل والصيانة طويلة الأجل. شريك واحد يتحمل كل مرحلة — من الحسابات الهيدروليكية حتى محضر الاستلام النهائي.",
+                  "Single-contract accountability across process design, equipment procurement, civil works, equipment installation, testing, and long-term O&M. One partner holds every milestone — from hydraulic calculation sheets to final handover certificate.",
+                  "مسؤولية موحدة بعقد واحد تغطي التصميم العملياتي، وتوريد المعدات، والأعمال المدنية، وتركيب المعدات، والاختبارات، والتشغيل والصيانة طويلة الأجل. شريك واحد يتحمل كل مرحلة — من الحسابات الهيدروليكية حتى محضر الاستلام النهائي.",
                 )}
               </p>
               <div
@@ -887,8 +840,8 @@ function AboutPage() {
                 }}
               >
                 {t(
-                  "Unlike fragmented multi-contractor delivery, Infeworks eliminates the interface risk. Process, mechanical, electrical, and control disciplines are engineered and built by the same accountable team, ensuring performance guarantees are enforceable and plant commissioning is predictable.",
-                  "على عكس التنفيذ المقسَّم بين عدة مقاولين، تلغي إنفيوركس مخاطر تعارض الواجهات. يتم تصميم وتنفيذ الأعمال العملياتية والميكانيكية والكهربائية وأنظمة التحكم من قِبل نفس الفريق المسؤول، مما يجعل ضمانات الأداء ملزمة ومؤكدة والتشغيل التجريبي دقيقاً وموثوقاً.",
+                  "Unlike fragmented multi-contractor delivery, Infeworks eliminates the interface risk. Process design, civil works, and equipment installation are managed by the same accountable team, ensuring performance guarantees are enforceable and plant commissioning is predictable.",
+                  "على عكس التنفيذ المقسَّم بين عدة مقاولين، تلغي إنفيوركس مخاطر تعارض الواجهات. يدير نفس الفريق المسؤول التصميم العملياتي والأعمال المدنية وتركيب المعدات، مما يجعل ضمانات الأداء ملزمة ومؤكدة والتشغيل التجريبي دقيقاً وموثوقاً.",
                 )}
               </div>
             </div>
@@ -937,10 +890,10 @@ function AboutPage() {
         <div className="mx-auto w-full max-w-[1400px] px-6 py-16 md:px-10 md:py-24">
           <div className="mb-12 border-t pt-8" style={{ borderColor: "var(--iw-border)" }}>
             <p className="label-mono font-semibold uppercase" style={{ color: "var(--iw-accent)" }}>
-              {t("Strategic Pillars", "المبادئ الاستراتيجية")}
+              {t("Why Infeworks", "لماذا إنفيوركس")}
             </p>
             <h2 className="display-lg mt-3 text-[clamp(1.75rem,4vw,3rem)] font-bold">
-              {t("What Defines Our Engineering", "ما يميز هندستنا")}
+              {t("What Sets Our Delivery Apart", "ما يميز تنفيذنا")}
             </h2>
           </div>
 
@@ -983,8 +936,8 @@ function AboutPage() {
             </h2>
             <p className="body-reading mt-3 max-w-2xl text-base text-[var(--iw-text-secondary)]">
               {t(
-                "Building on two decades of institutional legacy, our dynamic management team brings modern engineering practices, technical precision, and on-site delivery to our infrastructure projects.",
-                "بالبناء على إرث مؤسسي يمتد لعقدين، يقود فريقنا الإداري الشاب عمليات التنفيذ الميداني برؤية هندسية حديثة ودقة فنية عالية في قطاعات البنية التحتية والمياه.",
+                "Building on two decades of institutional legacy, our management team leads field execution with modern engineering practice and technical precision across water and infrastructure projects.",
+                "بالبناء على إرث مؤسسي يمتد لعقدين، يقود فريق الإدارة عمليات التنفيذ الميداني بممارسات هندسية حديثة ودقة فنية في مشروعات المياه والبنية التحتية.",
               )}
             </p>
           </Reveal>
@@ -998,27 +951,10 @@ function AboutPage() {
               >
                 <div>
                   {/* Portrait / Avatar Container */}
-                  <div className="relative aspect-[4/5] w-full overflow-hidden rounded-md bg-[#070e1a] border border-white/10 mb-6 flex flex-col items-center justify-end text-center transition-all duration-500 group-hover:border-[var(--iw-accent)] group-hover:shadow-[0_12px_32px_-10px_rgba(0,0,0,0.5)]">
-                    {/* Engineering grid backdrop */}
-                    <div
-                      className="pointer-events-none absolute inset-0 opacity-[0.12]"
-                      style={{
-                        backgroundImage:
-                          "linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px)",
-                        backgroundSize: "24px 24px",
-                      }}
-                      aria-hidden="true"
-                    />
-                    {/* Studio spotlight glow */}
-                    <div
-                      className="pointer-events-none absolute inset-0"
-                      style={{
-                        background:
-                          "radial-gradient(ellipse at 50% 30%, rgba(0, 200, 213, 0.16) 0%, rgba(176, 94, 42, 0.10) 50%, transparent 80%)",
-                      }}
-                      aria-hidden="true"
-                    />
-
+                  <div
+                    className="relative aspect-[4/5] w-full overflow-hidden rounded-md bg-[#cfc9c1] border mb-6 flex flex-col items-center justify-end text-center transition-all duration-500 group-hover:shadow-[0_12px_32px_-10px_rgba(0,0,0,0.35)]"
+                    style={{ borderColor: "var(--iw-border)" }}
+                  >
                     {leader.image ? (
                       <>
                         <img
@@ -1026,18 +962,7 @@ function AboutPage() {
                           alt={isAr ? leader.name.ar : leader.name.en}
                           loading="lazy"
                           decoding="async"
-                          className={`relative z-10 h-full w-full object-contain object-bottom transition-transform duration-700 ease-out group-hover:scale-105 ${
-                            leader.imageScale ?? ""
-                          }`}
-                        />
-                        {/* Seamless bottom fade */}
-                        <div
-                          className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-16"
-                          style={{
-                            background:
-                              "linear-gradient(to top, rgba(7, 14, 26, 0.95) 0%, rgba(7, 14, 26, 0.4) 60%, transparent 100%)",
-                          }}
-                          aria-hidden="true"
+                          className="h-full w-full object-cover object-top"
                         />
                       </>
                     ) : (
@@ -1168,54 +1093,52 @@ function AboutPage() {
                 {t("Engineering Standards", "المعايير الهندسية")}
               </p>
               <h2 className="display-lg mt-3 text-[clamp(1.5rem,3vw,2.25rem)] font-bold">
-                {t("Quality, Health & Safety Governance", "حوكمة الجودة والسلامة والبيئة")}
+                {t("Quality Governance Standard", "معيار حوكمة الجودة")}
               </h2>
             </div>
             <div className="max-w-3xl">
               <p className="body-reading text-lg leading-relaxed text-[var(--iw-text-primary)]">
                 {t(
-                  "Infeworks strictly adheres to Egyptian Engineering Codes, ISO management systems, and stringent hygienic and hydraulic safeguards. Every project is handed over with traceable hydrostatic test certificates, calibrated water quality analyses, and comprehensive operator training manuals.",
-                  "تلتزم إنفيوركس بصرامة بالكود المصري للهندسة الصحية، وأنظمة إدارة الجودة والسلامة الدولية (ISO)، وحماية الأنظمة الهيدروليكية من الصدمات. تُسلَّم كل محطة بشهادات اختبارات الضغط الهيدروستاتيكي، والتحاليل المعملية المعتمدة، وأدلة تشغيل شاملة.",
+                  "Infeworks works to Egyptian codes of practice and the supervising consultant\u2019s specifications. Every stage requires formal consultant inspection sign-off before the next begins, and every project is handed over with hydrostatic test reports, accredited laboratory results, As-Built drawings and operating manuals.",
+                  "تعمل إنفيوركس وفق الأكواد المصرية ومواصفات الاستشاري المشرف. لا تبدأ أي مرحلة قبل اعتماد الاستشاري رسميًا للمرحلة السابقة، ويُسلَّم كل مشروع بتقارير اختبارات الضغط، ونتائج المعامل المعتمدة، ورسومات As-Built، وأدلة التشغيل.",
                 )}
               </p>
 
               <div className="mt-10 grid gap-6 sm:grid-cols-2">
                 {[
                   {
-                    icon: Award,
-                    en: "Rigorous Quality Management",
-                    ar: "إدارة صارمة للجودة",
+                    icon: CheckCircle2,
+                    en: "Consultant Sign-Off at Every Stage",
+                    ar: "اعتماد الاستشاري لكل مرحلة",
                     descEn:
-                      "Integrated management procedures ensuring traceable quality and on-site workforce safety.",
-                    descAr:
-                      "نظام إدارة متكامل يضمن ضبط الجودة الصارم وسلامة الكوادر التنفيذية في المواقع.",
+                      "No stage advances without formal inspection and approval by the supervising consultant.",
+                    descAr: "لا تنتقل أي مرحلة للتالية دون فحص واعتماد رسمي من الاستشاري المشرف.",
                   },
                   {
                     icon: Activity,
-                    en: "Hydraulic Surge & Transient Protection",
-                    ar: "الحماية الهيدروليكية من المطرقة المائية",
+                    en: "Witnessed Pressure & Leakage Testing",
+                    ar: "اختبارات ضغط وتسريب بحضور الاستشاري",
                     descEn:
-                      "Engineered air vessels, kinetic air valves, and transient simulation compliance.",
+                      "Hydrostatic pressure tests and infiltration/exfiltration checks on pipelines, chambers and reservoirs.",
+                    descAr: "اختبارات ضغط هيدروستاتيكي وفحص تسريب لخطوط المواسير والغرف والخزانات.",
+                  },
+                  {
+                    icon: Award,
+                    en: "Accredited Laboratory Validation",
+                    ar: "تحقق معملي معتمد",
+                    descEn:
+                      "Raw water, permeate and treated effluent are tested by accredited laboratories before handover.",
                     descAr:
-                      "خزانات هواء متخصصة، ومحابس هواء ديناميكية، ونمذجة دقيقة لتفادي الصدمات.",
+                      "تحليل المياه الخام ومياه المنتج والصرف المعالج في معامل معتمدة قبل التسليم.",
                   },
                   {
                     icon: ShieldCheck,
-                    en: "ATEX & Specialized Spec Readiness",
-                    ar: "الجاهزية لمواصفات ATEX والاشتراطات الخاصة",
+                    en: "As-Built Handover & Operator Training",
+                    ar: "تسليم As-Built وتدريب المشغلين",
                     descEn:
-                      "Capability to deliver explosion-proof grounding and specialized hygiene compliance for specific projects.",
+                      "Complete As-Built drawings, manuals and operator training, closed with a committee handover.",
                     descAr:
-                      "القدرة على تلبية متطلبات الأنظمة المضادة للانفجار، والاشتراطات الصحية الخاصة حسب المشروع.",
-                  },
-                  {
-                    icon: CheckCircle2,
-                    en: "Documented Handover & 72-Hour Testing",
-                    ar: "التشغيل التجريبي 72 ساعة والتسليم المنظم",
-                    descEn:
-                      "Continuous load testing, water laboratory certification, and formal client sign-off.",
-                    descAr:
-                      "اختبارات تشغيل متواصلة، وشهادات فحص معملي معتمدة، ومحاضر استلام موثقة.",
+                      "رسومات As-Built كاملة وأدلة تشغيل وتدريب للمشغلين، وصولًا للاستلام بواسطة اللجان.",
                   },
                 ].map((g) => {
                   const IconComp = g.icon;
@@ -1284,8 +1207,8 @@ function AboutPage() {
               style={{ color: "var(--iw-dark-text-muted)" }}
             >
               {t(
-                "Whether you are planning a municipal utility network, a mega agricultural pumping scheme, or an industrial RO plant, our engineering team is ready to review your project brief.",
-                "سواء كنت تخطط لشبكة مرافق كبرى، أو منظومة ضخ زراعي قومية، أو محطة تحلية متخصصة، فريقنا الهندسي جاهز لمراجعة المتطلبات الفنية لمشروعكم.",
+                "Whether you are planning a utility network, a water or wastewater treatment plant, or a turnkey facility, our engineering team is ready to review your project brief.",
+                "سواء كنت تخطط لشبكة مرافق، أو محطة معالجة مياه أو صرف، أو منشأة تسليم مفتاح، فريقنا الهندسي جاهز لمراجعة المتطلبات الفنية لمشروعكم.",
               )}
             </p>
 
@@ -1295,9 +1218,9 @@ function AboutPage() {
                 params={{ locale }}
                 className="label-mono inline-flex items-center gap-2 rounded-sm border px-8 py-4 text-xs font-bold tracking-widest uppercase transition-all duration-300 hover:scale-105"
                 style={{
-                  backgroundColor: "var(--iw-dark-accent)",
-                  borderColor: "var(--iw-dark-accent)",
-                  color: "#070e1a",
+                  backgroundColor: "var(--iw-accent)",
+                  borderColor: "var(--iw-accent)",
+                  color: "#ffffff",
                 }}
               >
                 <span>{t("Explore All 50+ Projects", "استعراض كافة المشروعات (+50)")}</span>

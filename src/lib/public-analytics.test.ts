@@ -75,8 +75,8 @@ describe("public conversion signals", () => {
 });
 describe("contact and document click intent", () => {
   it.each([
-    ["https://wa.me/201006249420?text=secret", "whatsapp"],
-    ["tel:+201006249420", "phone"],
+    ["https://wa.me/201044794499?text=secret", "whatsapp"],
+    ["tel:+201044794499", "phone"],
     ["mailto:private@example.test?body=secret", "email"],
   ])("classifies %s without sending its destination or text", (href, method) => {
     const link = document.createElement("a");
