@@ -13,6 +13,15 @@ import {
 } from "lucide-react";
 
 import Logo from "@/components/infeworks/Logo";
+import {
+  COMPANY_PHONE,
+  COMPANY_PROFILE,
+  COMPANY_SECOND_PHONE,
+  COMPANY_SECOND_PHONE_HREF,
+  COMPANY_WHATSAPP_URL,
+  RESPONSE_TIME,
+  WORKING_HOURS_SHORT,
+} from "@/lib/company-facts";
 import { COMPANY_SOCIAL_PROFILES } from "@/lib/company-media";
 
 type Locale = "en" | "ar";
@@ -101,8 +110,7 @@ export function Footer() {
               )}
             </p>
             <a
-              href="/downloads/infeworks-company-profile.pdf"
-              download="infeworks-company-profile.pdf"
+              {...COMPANY_PROFILE}
               className="iw-glass-dark mt-5 inline-flex items-center gap-2 rounded-sm px-4 py-2.5 text-xs font-semibold uppercase tracking-wider transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_-10px_color-mix(in_oklab,var(--iw-dark-accent)_60%,transparent)]"
               style={{ color: "var(--iw-dark-text)", ...(isAr ? arabicFont : {}) }}
             >
@@ -151,7 +159,7 @@ export function Footer() {
                 <Youtube className="h-4 w-4" aria-hidden="true" />
               </a>
               <a
-                href="https://wa.me/201044794499"
+                href={COMPANY_WHATSAPP_URL}
                 onClick={() => trackMetaContact("whatsapp")}
                 target="_blank"
                 rel="noreferrer"
@@ -247,7 +255,7 @@ export function Footer() {
               </p>
 
               <a
-                href="https://wa.me/201044794499"
+                href={COMPANY_WHATSAPP_URL}
                 onClick={() => trackMetaContact("whatsapp")}
                 target="_blank"
                 rel="noreferrer"
@@ -259,11 +267,11 @@ export function Footer() {
                 }}
               >
                 <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                <span dir="ltr">+20 104 479 4499</span>
+                <span dir="ltr">{COMPANY_PHONE.display}</span>
               </a>
 
               <a
-                href="tel:+201118660042"
+                href={COMPANY_SECOND_PHONE_HREF}
                 className="flex items-center gap-2.5 text-sm transition-opacity hover:opacity-70"
                 style={{ color: "var(--iw-dark-text)" }}
               >
@@ -272,7 +280,7 @@ export function Footer() {
                   style={{ color: "var(--iw-dark-accent)" }}
                   aria-hidden="true"
                 />
-                <span dir="ltr">+20 111 866 0042</span>
+                <span dir="ltr">{COMPANY_SECOND_PHONE.display}</span>
               </a>
 
               <a
@@ -299,8 +307,8 @@ export function Footer() {
                   aria-hidden="true"
                 />
                 {t(
-                  "Sun–Thu, 09:00 AM – 04:00 PM — Official Working Hours",
-                  "الأحد–الخميس، 09:00 ص – 04:00 م — ساعات العمل الرسمية",
+                  `${WORKING_HOURS_SHORT.en} — Official Working Hours`,
+                  `${WORKING_HOURS_SHORT.ar} — ساعات العمل الرسمية`,
                 )}
               </p>
 
@@ -314,8 +322,8 @@ export function Footer() {
                   aria-hidden="true"
                 />
                 {t(
-                  "Replies within 1 business day · Direct Technical Dispatch",
-                  "الرد خلال يوم عمل واحد · تواصل فني مباشر وموثق",
+                  `Replies ${RESPONSE_TIME.en} · Direct Technical Dispatch`,
+                  `الرد ${RESPONSE_TIME.ar} · تواصل فني مباشر وموثق`,
                 )}
               </p>
             </div>

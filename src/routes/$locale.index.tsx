@@ -27,6 +27,7 @@ import ImpactMap from "@/components/infeworks/ImpactMap";
 import ClientsMarquee from "@/components/infeworks/ClientsMarquee";
 import SuppliersShowcase from "@/components/infeworks/SuppliersShowcase";
 import { SECTORS } from "@/lib/sectors";
+import { COMPANY_PROFILE } from "@/lib/company-facts";
 import { getProjectMeta } from "@/lib/project-meta";
 
 import { getPublicProjects, getSiteSettings } from "@/lib/public.functions";
@@ -259,8 +260,7 @@ function LocaleHome() {
               </Link>
             </div>
             <a
-              href="/downloads/infeworks-company-profile.pdf"
-              download="infeworks-company-profile.pdf"
+              {...COMPANY_PROFILE}
               className="label-mono mt-4 inline-flex items-center gap-2 py-2 text-xs underline-offset-8 transition-colors hover:underline"
               style={{ color: "var(--iw-dark-accent)" }}
             >
@@ -752,7 +752,6 @@ function LocaleHome() {
           </Reveal>
           <CatalogueSnapshotNotice
             mediaUnavailable={projects.some((p) => p.media_unavailable)}
-            date={projects.find((p) => p.catalogue_snapshot_date)?.catalogue_snapshot_date}
             locale={locale}
           />
           <ImpactMap projects={projects} locale={locale} isAr={isAr} />
